@@ -7,7 +7,10 @@ import {
   ShoppingBag,
   CalendarCheck,
   QrCode,
-  Layers
+  Layers,
+  Users,
+  GraduationCap,
+  BookOpen
 } from 'lucide-vue-next'
 import SkillBadge from '@/components/common/SkillBadge.vue'
 
@@ -30,7 +33,10 @@ const iconMap = {
   ShoppingBag,
   CalendarCheck,
   QrCode,
-  Layers
+  Layers,
+  Users,
+  GraduationCap,
+  BookOpen
 }
 
 const projectIcon = computed(() => iconMap[props.project.iconName] || Layers)

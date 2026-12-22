@@ -99,6 +99,7 @@ const contributors = computed(() => {
 
         <div class="flex flex-wrap items-center gap-3 pt-2">
           <a
+            v-if="project.demoUrl"
             :href="project.demoUrl"
             target="_blank"
             rel="noopener noreferrer"
@@ -108,10 +109,16 @@ const contributors = computed(() => {
             <span>Live Demo</span>
           </a>
           <a
+            v-if="project.repoUrl"
             :href="project.repoUrl"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 rounded-lg border border-rule dark:border-ruleDark bg-cardstock dark:bg-folio px-5 py-2.5 text-sm font-semibold text-ink dark:text-chalk hover:border-ink/40 dark:hover:border-pewter/50 transition-colors"
+            :class="[
+              'inline-flex items-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold transition-colors',
+              project.demoUrl
+                ? 'border border-rule dark:border-ruleDark bg-cardstock dark:bg-folio text-ink dark:text-chalk hover:border-ink/40 dark:hover:border-pewter/50'
+                : 'bg-accent hover:bg-accent-hover dark:bg-accent-dark dark:hover:bg-accent-darkHover text-paper dark:text-obsidian'
+            ]"
           >
             <Github class="h-4 w-4" aria-hidden="true" />
             <span>Repository GitHub</span>
