@@ -16,11 +16,11 @@ Website **Team Portfolio & Project Showcase** resmi **Kelompok 2 — Kelas SI-23
 ## Fitur Utama
 - **Responsive Modern UI + Dark/Light Mode** persisten di `localStorage`.
 - **6 Kartu Profil Anggota** dengan halaman detail dinamis (`/member/:id`).
-- **6 Proyek Sistem Informasi** dengan **Search Bar**, **Filter Kategori** (`All`, `Web App`, `UI/UX`, `Mobile`, `Data`), **Filter per Anggota**, dan halaman detail proyek (`/project/:id`).
+- **Katalog Proyek Sistem Informasi** dengan **Search Bar**, **Filter Kategori** (`All`, `Web App`, `UI/UX`, `Mobile`, `Data`), **Filter per Anggota**, dan halaman detail proyek (`/project/:id`).
 - **Contact / Collaboration Form** dengan validasi real-time, tombol loading, HTTP POST API, dan `ToastNotification`.
 - **Panel Demo Presentasi di Footer** (*Simulasi Loading / Error API*) untuk mendemonstrasikan `SkeletonCard` dan `ErrorState` + tombol **Coba Lagi** secara langsung saat presentasi kelas.
 - **Automated Unit Testing** menggunakan Vitest & Vue Test Utils (**13/13 PASS**).
-- **Dokumentasi Pitch Deck Lengkap** di [`docs/PRD.md`](docs/PRD.md) dan [`docs/PITCH_DECK_OUTLINE.md`](docs/PITCH_DECK_OUTLINE.md).
+- **Dokumentasi & Panduan Belajar** di [`docs/PRD.md`](docs/PRD.md), [`docs/PITCH_DECK_OUTLINE.md`](docs/PITCH_DECK_OUTLINE.md), dan [`docs/PANDUAN_BELAJAR.md`](docs/PANDUAN_BELAJAR.md).
 
 ## Menjalankan Proyek Secara Lokal
 
@@ -37,3 +37,68 @@ npm run test
 # 4. Build versi produksi
 npm run build
 ```
+
+## Cara Menambahkan Proyek Pribadi (Anggota Kelompok 2)
+
+Setiap anggota cukup mengedit satu file saja: **`src/data/projectsData.js`**. Proyek akan otomatis muncul di **Katalog Proyek** (halaman utama) sekaligus di **halaman profil anggota** masing-masing.
+
+### 1. Ambil update terbaru & buat branch sendiri
+```bash
+git checkout main
+git pull origin main
+git checkout -b feat/projects-namakamu
+```
+
+### 2. Tambahkan proyek ke `TEAM_PROJECTS` di `src/data/projectsData.js`
+Salin template berikut dan masukkan ke dalam array `TEAM_PROJECTS`:
+
+```js
+{
+  id: 'slug-proyek-unik',
+  title: 'Judul Proyek — Deskripsi Singkat',
+  category: 'Web App', // Pilihan: 'Web App' | 'UI/UX' | 'Mobile' | 'Data'
+  year: '2026',
+  status: 'Web Platform',
+  iconName: 'Layers', // Pilihan: 'Package' | 'BarChart3' | 'ShoppingBag' | 'CalendarCheck' | 'QrCode' | 'Layers' | 'Users' | 'GraduationCap' | 'BookOpen'
+  summary: 'Ringkasan singkat proyek (1-2 kalimat).',
+  problem: 'Masalah utama yang diselesaikan proyek ini.',
+  solution: 'Solusi yang dibangun.',
+  techStack: ['Vue 3', 'Tailwind CSS'],
+  memberIds: ['farhan'], // Gunakan ID anggota dari tabel di bawah (bisa lebih dari 1)
+  features: [
+    'Fitur utama 1.',
+    'Fitur utama 2.'
+  ],
+  metrics: [
+    { label: 'Platform', value: 'Web' },
+    { label: 'Status', value: 'Selesai' }
+  ],
+  demoUrl: '', // Isi URL live demo jika ada, kosongkan '' jika hanya repo GitHub
+  repoUrl: 'https://github.com/username/nama-repo'
+}
+```
+
+**Daftar `memberIds` Anggota:**
+
+| Nama Anggota | `memberIds` |
+| :--- | :--- |
+| Farhan | `'farhan'` |
+| Muhammad Rayhan Garcia Lubis | `'rayhan'` |
+| Muhamad Fahry Ar Raafi | `'fahry'` |
+| Yonatahan Hezron | `'yonatahan'` |
+| Muhammad Fathir Arhaj | `'fathir'` |
+| Charles Prayoga Sanjaya | `'charles'` |
+
+### 3. Uji lokal sebelum push
+```bash
+npm run test
+npm run build
+```
+
+### 4. Commit, push & buat Pull Request
+```bash
+git add src/data/projectsData.js
+git commit -m "feat(projects): add projects for NamaKamu"
+git push -u origin feat/projects-namakamu
+```
+Setelah push, buka link Pull Request di GitHub untuk di-merge ke `main`.
