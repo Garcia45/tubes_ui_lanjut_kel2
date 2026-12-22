@@ -24,24 +24,28 @@ const emit = defineEmits(['retry'])
   <div
     role="alert"
     data-testid="error-state"
-    class="rounded-2xl border border-rose-200 dark:border-rose-900/60 bg-rose-50/70 dark:bg-rose-950/30 p-8 sm:p-10 text-center max-w-2xl mx-auto"
+    class="rounded-card border border-crimson/30 dark:border-crimson-dark/35 bg-crimson-soft/70 dark:bg-crimson-darkSoft p-8 sm:p-10 max-w-2xl"
   >
-    <div
-      class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-rose-100 text-rose-600 dark:bg-rose-500/20 dark:text-rose-400"
-    >
-      <AlertTriangle class="h-7 w-7" aria-hidden="true" />
-    </div>
-    <h3 class="text-lg font-bold text-slate-900 dark:text-white">
-      {{ title }}
-    </h3>
-    <p class="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed max-w-lg mx-auto">
-      {{ message }}
-    </p>
-    <div class="mt-6 flex justify-center">
-      <BaseButton variant="danger" size="md" @click="emit('retry')">
-        <RotateCcw class="h-4 w-4" aria-hidden="true" />
-        <span>{{ retryLabel }}</span>
-      </BaseButton>
+    <div class="flex items-start gap-4">
+      <div
+        class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-cardstock dark:bg-folio text-crimson dark:text-crimson-dark border border-crimson/20 dark:border-crimson-dark/30"
+      >
+        <AlertTriangle class="h-5 w-5" aria-hidden="true" />
+      </div>
+      <div class="space-y-2">
+        <h3 class="text-base font-bold text-ink dark:text-chalk">
+          {{ title }}
+        </h3>
+        <p class="text-sm text-muted dark:text-pewter leading-relaxed max-w-[56ch]">
+          {{ message }}
+        </p>
+        <div class="pt-3">
+          <BaseButton variant="danger" size="md" @click="emit('retry')">
+            <RotateCcw class="h-4 w-4" aria-hidden="true" />
+            <span>{{ retryLabel }}</span>
+          </BaseButton>
+        </div>
+      </div>
     </div>
   </div>
 </template>

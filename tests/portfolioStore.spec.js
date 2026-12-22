@@ -3,7 +3,25 @@ import { setActivePinia, createPinia } from 'pinia'
 import { usePortfolioStore } from '@/stores/usePortfolioStore'
 import apiService from '@/services/apiService'
 import { TEAM_MEMBERS } from '@/data/teamData'
-import { TEAM_PROJECTS } from '@/data/projectsData'
+
+const MOCK_PROJECTS = [
+  {
+    id: 'simba-inventaris',
+    title: 'SIMBA — Sistem Manajemen Inventaris',
+    category: 'Web App',
+    summary: 'Pelacakan aset laboratorium SI.',
+    techStack: ['Vue 3', 'Pinia', 'PostgreSQL'],
+    memberIds: ['farhan', 'fahry']
+  },
+  {
+    id: 'si-pulse-analytics',
+    title: 'SI-Pulse — Dashboard Analitik',
+    category: 'Data',
+    summary: 'Visualisasi data akademik.',
+    techStack: ['Vue 3', 'FastAPI', 'SQL'],
+    memberIds: ['fathir', 'rayhan']
+  }
+]
 
 describe('usePortfolioStore', () => {
   beforeEach(() => {
@@ -15,7 +33,7 @@ describe('usePortfolioStore', () => {
   it('mengambil data anggota dan proyek melalui fetchPortfolioData', async () => {
     vi.spyOn(apiService, 'fetchPortfolioData').mockResolvedValue({
       members: TEAM_MEMBERS,
-      projects: TEAM_PROJECTS,
+      projects: MOCK_PROJECTS,
       meta: {
         status: 'synced',
         httpStatus: 200,
@@ -32,7 +50,7 @@ describe('usePortfolioStore', () => {
     expect(store.isLoading).toBe(false)
     expect(store.error).toBeNull()
     expect(store.members).toHaveLength(6)
-    expect(store.projects).toHaveLength(6)
+    expect(store.projects).toHaveLength(2)
     expect(store.apiMeta.status).toBe('synced')
   })
 
@@ -52,17 +70,17 @@ describe('usePortfolioStore', () => {
   it('memfilter proyek berdasarkan kategori, searchQuery, dan anggota (filteredProjects)', () => {
     const store = usePortfolioStore()
     store.members = [...TEAM_MEMBERS]
-    store.projects = [...TEAM_PROJECTS]
+    store.projects = [...MOCK_PROJECTS]
 
     // Filter kategori 'Web App'
     store.selectedCategory = 'Web App'
-    expect(store.filteredProjects.length).toBeGreaterThan(0)
+    expect(store.filteredProjects).toHaveLength(1)
     expect(store.filteredProjects.every((p) => p.category === 'Web App')).toBe(true)
 
     // Filter searchQuery berdasarkan tech stack 'Pinia'
     store.selectedCategory = 'All'
     store.searchQuery = 'Pinia'
-    expect(store.filteredProjects.length).toBeGreaterThan(0)
+    expect(store.filteredProjects).toHaveLength(1)
     expect(
       store.filteredProjects.every((p) =>
         p.techStack.some((t) => t.toLowerCase().includes('pinia'))
@@ -72,7 +90,7 @@ describe('usePortfolioStore', () => {
     // Filter per anggota (Farhan)
     store.searchQuery = ''
     store.selectedMemberId = 'farhan'
-    expect(store.filteredProjects.length).toBeGreaterThan(0)
+    expect(store.filteredProjects).toHaveLength(1)
     expect(store.filteredProjects.every((p) => p.memberIds.includes('farhan'))).toBe(true)
 
     // Pencarian yang tidak cocok menghasilkan array kosong
@@ -83,7 +101,7 @@ describe('usePortfolioStore', () => {
   it('mengembalikan seluruh state filter ke default saat resetFilters dipanggil', () => {
     const store = usePortfolioStore()
     store.members = [...TEAM_MEMBERS]
-    store.projects = [...TEAM_PROJECTS]
+    store.projects = [...MOCK_PROJECTS]
 
     store.selectedCategory = 'Data'
     store.selectedMemberId = 'fathir'
@@ -96,7 +114,7 @@ describe('usePortfolioStore', () => {
     expect(store.selectedMemberId).toBe('all')
     expect(store.searchQuery).toBe('')
     expect(store.hasActiveFilters).toBe(false)
-    expect(store.filteredProjects).toHaveLength(TEAM_PROJECTS.length)
+    expect(store.filteredProjects).toHaveLength(MOCK_PROJECTS.length)
   })
 
   it('menyimpan preferensi Dark Mode ke localStorage saat toggleDarkMode dipanggil', () => {

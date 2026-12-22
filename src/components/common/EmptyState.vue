@@ -10,7 +10,7 @@ defineProps({
   description: {
     type: String,
     default:
-      'Coba ubah kata kunci pencarian, kategori, atau pilihan anggota untuk melihat seluruh karya Kelompok 2.'
+      'Ubah kata kunci pencarian, kategori, atau pilihan anggota untuk melihat seluruh karya Kelompok 2.'
   },
   actionLabel: {
     type: String,
@@ -24,17 +24,17 @@ const emit = defineEmits(['reset'])
 <template>
   <div
     data-testid="empty-state"
-    class="rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 bg-white/70 dark:bg-slate-900/50 p-10 text-center max-w-xl mx-auto"
+    class="rounded-card border border-dashed border-rule dark:border-ruleDark bg-cardstock/60 dark:bg-folio/60 p-10 text-center max-w-xl mx-auto"
   >
     <div
-      class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400"
+      class="mx-auto mb-4 flex h-11 w-11 items-center justify-center rounded-lg bg-stonewarm text-muted dark:bg-surfaceDark dark:text-pewter"
     >
-      <SearchX class="h-7 w-7" aria-hidden="true" />
+      <SearchX class="h-5 w-5" aria-hidden="true" />
     </div>
-    <h3 class="text-lg font-bold text-slate-900 dark:text-white">
+    <h3 class="text-base font-bold text-ink dark:text-chalk">
       {{ title }}
     </h3>
-    <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+    <p class="mt-2 text-sm text-muted dark:text-pewter leading-relaxed">
       {{ description }}
     </p>
     <div class="mt-6 flex justify-center">

@@ -2,24 +2,16 @@
 import { reactive, ref, computed } from 'vue'
 import { useRouter } from 'vue-router'
 import {
-  Sparkles,
-  Users,
-  FolderKanban,
-  Code2,
   ArrowRight,
-  CheckCircle2,
+  ArrowUpRight,
   AlertCircle,
-  ShieldCheck,
   Send,
   Mail,
-  Github,
-  Compass,
-  Lightbulb
+  Github
 } from 'lucide-vue-next'
 import { usePortfolioStore } from '@/stores/usePortfolioStore'
 import { TEAM_IDENTITY } from '@/data/teamData'
 import BaseButton from '@/components/common/BaseButton.vue'
-import SkillBadge from '@/components/common/SkillBadge.vue'
 import SkeletonCard from '@/components/common/SkeletonCard.vue'
 import ErrorState from '@/components/common/ErrorState.vue'
 import EmptyState from '@/components/common/EmptyState.vue'
@@ -30,7 +22,6 @@ import ProjectFilterBar from '@/components/features/ProjectFilterBar.vue'
 const router = useRouter()
 const store = usePortfolioStore()
 
-// Contact Form State & Real-time Validation
 const contactForm = reactive({
   name: '',
   email: '',
@@ -44,7 +35,6 @@ const touched = reactive({
 })
 
 const isSubmitting = ref(false)
-
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 const fieldErrors = computed(() => ({
@@ -74,9 +64,7 @@ function goToProject(project) {
 }
 
 function getContributors(memberIds) {
-  return memberIds
-    .map((id) => store.getMemberById(id))
-    .filter(Boolean)
+  return memberIds.map((id) => store.getMemberById(id)).filter(Boolean)
 }
 
 async function handleContactSubmit() {
@@ -103,263 +91,186 @@ async function handleContactSubmit() {
     touched.email = false
     touched.message = false
   } catch {
-    // Error toast is already dispatched by the store
+    // Error toast is already handled in store
   } finally {
     isSubmitting.value = false
   }
 }
 
-const heuristicsHighlights = [
+const usabilityPrinciples = [
   {
     title: 'Visibility of System Status',
-    desc: 'Skeleton loader, indikator sync API, tombol loading spinner, dan toast notifikasi.'
+    desc: 'Skeleton loader, indikator sync API, spinner tombol, dan notifikasi toast selalu memberi tahu kondisi sistem.'
   },
   {
     title: 'User Control & Freedom',
-    desc: 'Tombol Reset Filter cepat, navigasi breadcrumb, serta toggle Dark/Light Mode persisten.'
+    desc: 'Reset filter instan, breadcrumb navigasi, tombol kembali, serta pengalih tema gelap/terang yang tersimpan.'
   },
   {
     title: 'Error Prevention & Recovery',
-    desc: 'Validasi formulir real-time serta ErrorState interaktif dengan tombol Coba Lagi.'
+    desc: 'Validasi formulir secara langsung serta tampilan ErrorState dengan tombol Coba Lagi yang memulihkan data.'
   },
   {
     title: 'Consistency & Standards',
-    desc: 'Design system modular dengan BaseButton, SkillBadge, dan tipografi terukur.'
+    desc: 'Tipografi terukur, komponen tombol dan label seragam, serta kontras warna yang ramah mata di dua mode.'
   }
 ]
 </script>
 
 <template>
   <div>
-    <!-- ================= HERO SECTION ================= -->
-    <section
-      class="relative overflow-hidden border-b border-slate-200/80 dark:border-slate-800/80 bg-grid-pattern"
-    >
-      <div
-        class="pointer-events-none absolute -top-28 left-1/2 -translate-x-1/2 h-96 w-[44rem] rounded-full bg-brand-500/15 dark:bg-brand-500/20 blur-3xl"
-      />
-
-      <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <!-- Hero Left -->
+    <!-- ================= EDITORIAL HERO ================= -->
+    <section class="border-b border-rule dark:border-ruleDark">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-start">
+          <!-- Hero Statement (Left 7 cols) -->
           <div class="lg:col-span-7 space-y-6">
-            <div class="inline-flex flex-wrap items-center gap-2">
-              <span
-                class="inline-flex items-center gap-2 rounded-full border border-brand-200 dark:border-brand-500/40 bg-brand-50/90 dark:bg-brand-500/15 px-3.5 py-1 text-xs font-semibold text-brand-700 dark:text-brand-300"
-              >
-                <Sparkles class="h-3.5 w-3.5" aria-hidden="true" />
-                {{ TEAM_IDENTITY.groupName }} · {{ TEAM_IDENTITY.program }}
-              </span>
-              <span
-                class="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 dark:border-emerald-800/70 bg-emerald-50/90 dark:bg-emerald-500/10 px-3 py-1 font-mono text-[11px] font-medium text-emerald-700 dark:text-emerald-300"
-              >
-                <span class="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-                Vue 3 + Pinia + Vitest
-              </span>
-            </div>
-
             <h1
-              class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.1]"
+              class="font-editorial text-4xl sm:text-5xl lg:text-[3.5rem] font-medium text-ink dark:text-chalk leading-[1.08]"
             >
-              {{ TEAM_IDENTITY.brandName.split(' (')[0] }}
-              <span
-                class="block mt-1 bg-gradient-to-r from-brand-600 via-indigo-500 to-cyan-500 bg-clip-text text-transparent"
-              >
-                Team Portfolio & Showcase
-              </span>
+              SI-23-02 Collective —
+              <em class="italic text-accent dark:text-accent-dark font-normal">Portofolio Tim</em>
+              &amp; Katalog Karya.
             </h1>
 
-            <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
-              {{ TEAM_IDENTITY.tagline }} Kami menyatukan keahlian Product Management, UI/UX Design,
-              Frontend Engineering, Integrasi API, dan QA Automation dalam satu platform kolaboratif.
+            <p class="text-base sm:text-lg text-muted dark:text-pewter leading-relaxed max-w-[54ch]">
+              {{ TEAM_IDENTITY.tagline }} Kami adalah enam mahasiswa S1 Sistem Informasi kelas
+              SI-23-02 yang menghimpun profil, riset antarmuka, dan rekayasa perangkat lunak dalam
+              satu arsip bersama.
             </p>
 
-            <!-- Hero CTAs -->
             <div class="flex flex-wrap items-center gap-3 pt-2">
               <BaseButton
                 variant="primary"
                 size="lg"
                 @click="router.push({ path: '/', hash: '#tim' })"
               >
-                <Users class="h-4 w-4" aria-hidden="true" />
-                <span>Kenali 6 Anggota Tim</span>
+                <span>Kenali 6 Anggota</span>
               </BaseButton>
               <BaseButton
                 variant="outline"
                 size="lg"
                 @click="router.push({ path: '/', hash: '#proyek' })"
               >
-                <FolderKanban class="h-4 w-4" aria-hidden="true" />
                 <span>Jelajahi Proyek</span>
                 <ArrowRight class="h-4 w-4" aria-hidden="true" />
               </BaseButton>
             </div>
 
-            <!-- Stats Row -->
-            <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-200/80 dark:border-slate-800/80 max-w-xl">
-              <div>
-                <p class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">6</p>
-                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Anggota SI-23-02</p>
-              </div>
-              <div>
-                <p class="text-2xl sm:text-3xl font-extrabold text-brand-600 dark:text-brand-400">
-                  {{ store.projects.length || 6 }}+
-                </p>
-                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Proyek Sistem Informasi</p>
-              </div>
-              <div>
-                <p class="text-2xl sm:text-3xl font-extrabold text-emerald-600 dark:text-emerald-400">
-                  100%
-                </p>
-                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Responsive & Tested</p>
-              </div>
-            </div>
+            <p class="pt-6 border-t border-rule dark:border-ruleDark text-xs sm:text-sm text-muted dark:text-pewter tabular-nums-strict">
+              Kelompok 2 (SI-23-02) · 6 Anggota<template v-if="store.projects.length > 0"> · {{ store.projects.length }} Proyek Sistem Informasi</template> · Vue 3, Pinia &amp; Vitest
+            </p>
           </div>
 
-          <!-- Hero Right Visual Bento Card -->
-          <div class="lg:col-span-5">
-            <div
-              class="rounded-3xl border border-slate-200/90 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md p-6 shadow-xl shadow-slate-900/5 dark:shadow-black/30 space-y-5"
-            >
-              <div class="flex items-center justify-between">
-                <div>
-                  <p class="text-xs font-semibold uppercase tracking-wider text-brand-600 dark:text-brand-400">
-                    Squad Roster
-                  </p>
-                  <h2 class="text-lg font-bold text-slate-900 dark:text-white">
-                    Kelompok 2 — SI-23-02
-                  </h2>
-                </div>
-                <span class="rounded-xl bg-brand-50 dark:bg-brand-500/15 p-2.5 text-brand-600 dark:text-brand-400">
-                  <Code2 class="h-5 w-5" aria-hidden="true" />
-                </span>
-              </div>
+          <!-- Editorial Member Index (Right 5 cols — hairline list, not a nested card) -->
+          <div class="lg:col-span-5 lg:pl-6 lg:border-l border-rule dark:border-ruleDark">
+            <div class="flex items-baseline justify-between pb-3 border-b border-ink/20 dark:border-chalk/20">
+              <h2 class="text-sm font-bold text-ink dark:text-chalk">
+                Indeks Anggota Kelompok 2
+              </h2>
+              <span class="font-mono text-xs text-muted dark:text-pewter">SI-23-02</span>
+            </div>
 
-              <!-- Mini Member Roster List -->
-              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5">
+            <ul class="divide-y divide-rule dark:divide-ruleDark">
+              <li v-for="member in store.members" :key="member.id">
                 <button
-                  v-for="member in store.members"
-                  :key="member.id"
                   type="button"
-                  class="flex items-center gap-3 rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-2.5 text-left hover:border-brand-300 dark:hover:border-brand-500/50 hover:bg-white dark:hover:bg-slate-800/80 transition-all"
+                  class="group w-full py-3.5 flex items-center justify-between gap-3 text-left transition-colors"
                   @click="goToMember(member)"
                 >
-                  <span
-                    :class="[
-                      'flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br text-xs font-extrabold text-white',
-                      member.avatarGradient
-                    ]"
-                  >
-                    {{ member.initials }}
-                  </span>
-                  <div class="min-w-0 flex-1">
-                    <p class="truncate text-xs sm:text-sm font-bold text-slate-900 dark:text-white">
-                      {{ member.name }}
-                    </p>
-                    <p class="truncate text-[11px] text-slate-500 dark:text-slate-400">
-                      {{ member.shortRole }} · <span class="font-mono">{{ member.nim }}</span>
-                    </p>
+                  <div class="flex items-center gap-3 min-w-0">
+                    <span
+                      class="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-rule dark:border-ruleDark bg-cardstock dark:bg-folio font-editorial text-xs font-medium text-ink dark:text-chalk group-hover:border-accent dark:group-hover:border-accent-dark group-hover:text-accent dark:group-hover:text-accent-dark transition-colors"
+                    >
+                      {{ member.initials }}
+                    </span>
+                    <div class="min-w-0">
+                      <p class="truncate text-sm font-semibold text-ink dark:text-chalk group-hover:text-accent dark:group-hover:text-accent-dark transition-colors">
+                        {{ member.name }}
+                      </p>
+                      <p class="font-mono tabular-nums-strict text-[11px] text-muted dark:text-pewter">
+                        NIM {{ member.nim }}
+                      </p>
+                    </div>
                   </div>
+                  <ArrowUpRight
+                    class="h-4 w-4 shrink-0 text-muted dark:text-pewter transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent dark:group-hover:text-accent-dark"
+                    aria-hidden="true"
+                  />
                 </button>
-              </div>
-
-              <!-- Tech Stack Strip -->
-              <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-1.5">
-                <SkillBadge label="Vue 3" variant="primary" />
-                <SkillBadge label="Tailwind CSS" variant="primary" />
-                <SkillBadge label="Pinia" variant="mono" />
-                <SkillBadge label="Vue Router" variant="mono" />
-                <SkillBadge label="Axios" variant="default" />
-                <SkillBadge label="Vitest" variant="success" />
-              </div>
-            </div>
+              </li>
+            </ul>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ================= ABOUT & PROBLEM-SOLUTION SECTION ================= -->
-    <section id="tentang" class="py-16 sm:py-20 bg-white dark:bg-slate-950/60 border-b border-slate-200/70 dark:border-slate-800/70">
-      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="max-w-3xl">
-          <span class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">
-            Tentang Proyek Ini
-          </span>
-          <h2 class="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-            Menyatukan Profil & Karya 6 Mahasiswa SI-23-02 dalam Satu Platform Terpusat
-          </h2>
-          <p class="mt-3 text-slate-600 dark:text-slate-300 leading-relaxed">
-            Website ini dibangun sebagai solusi nyata untuk kebutuhan dokumentasi tim, evaluasi akademik,
-            dan kolaborasi proyek digital di Program Studi Sistem Informasi.
-          </p>
-        </div>
-
-        <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
-          <!-- Problem Card -->
-          <div class="rounded-2xl border border-rose-200/70 dark:border-rose-900/50 bg-rose-50/40 dark:bg-rose-950/20 p-6 sm:p-7">
-            <div class="flex items-center gap-3">
-              <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-rose-100 text-rose-600 dark:bg-rose-500/20 dark:text-rose-400">
-                <Compass class="h-5 w-5" aria-hidden="true" />
-              </div>
-              <h3 class="text-lg font-bold text-slate-900 dark:text-white">
-                Masalah yang Dihadapi (User Problem)
-              </h3>
-            </div>
-            <ul class="mt-4 space-y-2.5 text-sm text-slate-600 dark:text-slate-300">
-              <li class="flex items-start gap-2.5">
-                <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-rose-500 shrink-0" />
-                <span>Profil keahlian dan karya 6 anggota tim sebelumnya tersebar di berbagai dokumen CV, repositori pribadi, dan slide presentasi terpisah.</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-rose-500 shrink-0" />
-                <span>Dosen, rekan mahasiswa, maupun mitra kolaborasi kesulitan menelusuri proyek berdasarkan kategori, tech stack, atau peran masing-masing anggota.</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-rose-500 shrink-0" />
-                <span>Tidak adanya standar tampilan responsif dan dokumentasi teknis yang mudah dipresentasikan secara langsung.</span>
-              </li>
-            </ul>
+    <!-- ================= ABOUT & PROBLEM-SOLUTION (EDITORIAL SPREAD) ================= -->
+    <section id="tentang" class="py-16 sm:py-24 border-b border-rule dark:border-ruleDark bg-cardstock dark:bg-folio">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-14">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+          <!-- Left Heading -->
+          <div class="lg:col-span-4">
+            <h2 class="font-editorial text-3xl sm:text-4xl font-medium text-ink dark:text-chalk leading-tight">
+              Menyatukan profil &amp; karya dalam satu ruang.
+            </h2>
+            <p class="mt-4 text-sm text-muted dark:text-pewter leading-relaxed">
+              Dibangun untuk mempermudah dokumentasi kolaboratif, penelusuran karya, dan evaluasi
+              akademik Kelompok 2 kelas SI-23-02.
+            </p>
           </div>
 
-          <!-- Solution Card -->
-          <div class="rounded-2xl border border-emerald-200/70 dark:border-emerald-900/50 bg-emerald-50/40 dark:bg-emerald-950/20 p-6 sm:p-7">
-            <div class="flex items-center gap-3">
-              <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-100 text-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-400">
-                <Lightbulb class="h-5 w-5" aria-hidden="true" />
-              </div>
-              <h3 class="text-lg font-bold text-slate-900 dark:text-white">
-                Solusi SI-23-02 Collective
+          <!-- Right Problem / Solution Editorial Columns -->
+          <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-8 sm:gap-10">
+            <div class="space-y-3">
+              <h3 class="text-sm font-bold text-ink dark:text-chalk pb-2 border-b border-rule dark:border-ruleDark">
+                Masalah yang Dihadapi
               </h3>
+              <ul class="space-y-3 text-sm text-muted dark:text-pewter leading-relaxed">
+                <li>
+                  Profil keahlian dan karya enam anggota sebelumnya terpencar di CV, repositori
+                  pribadi, dan berkas presentasi terpisah.
+                </li>
+                <li>
+                  Dosen maupun rekan kolaborasi kesulitan menelusuri proyek berdasarkan kategori
+                  solusi atau teknologi yang digunakan.
+                </li>
+                <li>
+                  Belum adanya standar antarmuka responsif dengan penanganan status jaringan yang
+                  transparan.
+                </li>
+              </ul>
             </div>
-            <ul class="mt-4 space-y-2.5 text-sm text-slate-600 dark:text-slate-300">
-              <li class="flex items-start gap-2.5">
-                <CheckCircle2 class="mt-0.5 h-4 w-4 text-emerald-500 shrink-0" aria-hidden="true" />
-                <span>Menyajikan direktori 6 anggota lengkap dengan NIM, peran, bio, keahlian, dan halaman detail profil interaktif.</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <CheckCircle2 class="mt-0.5 h-4 w-4 text-emerald-500 shrink-0" aria-hidden="true" />
-                <span>Katalog proyek Sistem Informasi dilengkapi pencarian real-time, filter kategori, dan filter kontributor per anggota.</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <CheckCircle2 class="mt-0.5 h-4 w-4 text-emerald-500 shrink-0" aria-hidden="true" />
-                <span>Menerapkan arsitektur Vue 3 modular, manajemen state Pinia, integrasi HTTP API, Dark/Light Mode, dan automated testing Vitest.</span>
-              </li>
-            </ul>
+
+            <div class="space-y-3">
+              <h3 class="text-sm font-bold text-ink dark:text-chalk pb-2 border-b border-accent dark:border-accent-dark">
+                Pendekatan SI-23-02 Collective
+              </h3>
+              <ul class="space-y-3 text-sm text-muted dark:text-pewter leading-relaxed">
+                <li>
+                  Menyajikan direktori profil terpusat untuk enam anggota beserta keahlian dan
+                  halaman detail masing-masing.
+                </li>
+                <li>
+                  Menyediakan katalog proyek Sistem Informasi dengan pencarian langsung, filter
+                  kategori, dan penyaringan per anggota.
+                </li>
+                <li>
+                  Menerapkan arsitektur Vue 3 modular, manajemen state Pinia, integrasi HTTP API,
+                  serta pengujian otomatis Vitest.
+                </li>
+              </ul>
+            </div>
           </div>
         </div>
 
-        <!-- Nielsen's Usability Heuristics Bar -->
-        <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div
-            v-for="item in heuristicsHighlights"
-            :key="item.title"
-            class="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/70 p-4"
-          >
-            <div class="flex items-center gap-2 text-brand-600 dark:text-brand-400">
-              <ShieldCheck class="h-4 w-4 shrink-0" aria-hidden="true" />
-              <h4 class="text-xs font-bold uppercase tracking-wide">{{ item.title }}</h4>
-            </div>
-            <p class="mt-2 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+        <!-- Usability Principles Strip (Typographic hairlines, no boxed cards) -->
+        <div class="pt-10 border-t border-rule dark:border-ruleDark grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div v-for="item in usabilityPrinciples" :key="item.title" class="space-y-2">
+            <h3 class="text-sm font-bold text-ink dark:text-chalk">
+              {{ item.title }}
+            </h3>
+            <p class="text-xs sm:text-sm text-muted dark:text-pewter leading-relaxed">
               {{ item.desc }}
             </p>
           </div>
@@ -367,31 +278,23 @@ const heuristicsHighlights = [
       </div>
     </section>
 
-    <!-- ================= TEAM SHOWCASE SECTION ================= -->
-    <section id="tim" class="py-16 sm:py-20">
-      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-          <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">
-              Tim Kami · 6 Mahasiswa SI-23-02
-            </span>
-            <h2 class="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-              Anggota Kelompok 2
-            </h2>
-            <p class="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-2xl">
-              Klik salah satu kartu anggota untuk melihat profil lengkap, daftar keahlian, kontribusi
-              dalam proyek ini, serta katalog proyek yang dikerjakannya.
-            </p>
-          </div>
-          <SkillBadge label="6 Role Spesialis" variant="primary" />
+    <!-- ================= TEAM SHOWCASE ================= -->
+    <section id="tim" class="py-16 sm:py-24 border-b border-rule dark:border-ruleDark">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-10">
+          <h2 class="font-editorial text-3xl sm:text-4xl font-medium text-ink dark:text-chalk">
+            Anggota Kelompok 2
+          </h2>
+          <p class="mt-3 text-sm sm:text-base text-muted dark:text-pewter leading-relaxed">
+            Pilih salah satu kartu anggota untuk membaca profil lengkap, daftar keahlian, dan
+            kontribusi mereka pada platform ini.
+          </p>
         </div>
 
-        <!-- Loading State -->
-        <div v-if="store.isLoading" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div v-if="store.isLoading" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           <SkeletonCard v-for="n in 6" :key="`member-skeleton-${n}`" type="member" />
         </div>
 
-        <!-- Error State -->
         <ErrorState
           v-else-if="store.error"
           title="Gagal Memuat Profil Tim Kelompok 2"
@@ -399,42 +302,31 @@ const heuristicsHighlights = [
           @retry="store.fetchPortfolioData({ simulateMode: 'normal' })"
         />
 
-        <!-- Team Cards Grid -->
-        <div v-else class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div v-else class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           <MemberCard
             v-for="member in store.members"
             :key="member.id"
             :member="member"
-            :project-count="store.getProjectsByMemberId(member.id).length"
             @select="goToMember"
           />
         </div>
       </div>
     </section>
 
-    <!-- ================= PROJECT SHOWCASE SECTION ================= -->
-    <section
-      id="proyek"
-      class="py-16 sm:py-20 bg-white dark:bg-slate-950/60 border-y border-slate-200/70 dark:border-slate-800/70"
-    >
-      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-          <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">
-              Project Showcase · Sistem Informasi
-            </span>
-            <h2 class="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-              Katalog Proyek Unggulan
-            </h2>
-            <p class="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-2xl">
-              Eksplorasi karya digital Kelompok 2 berdasarkan kata kunci, kategori solusi, maupun
-              keterlibatan masing-masing anggota tim.
-            </p>
-          </div>
+    <!-- ================= PROJECT SHOWCASE ================= -->
+    <section id="proyek" class="py-16 sm:py-24 border-b border-rule dark:border-ruleDark bg-cardstock dark:bg-folio">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-8">
+          <h2 class="font-editorial text-3xl sm:text-4xl font-medium text-ink dark:text-chalk">
+            Katalog Proyek Sistem Informasi
+          </h2>
+          <p class="mt-3 text-sm sm:text-base text-muted dark:text-pewter leading-relaxed">
+            Telusuri karya Kelompok 2 berdasarkan kata kunci, kategori solusi, atau kontributor yang
+            terlibat.
+          </p>
         </div>
 
-        <!-- Search & Filter Bar -->
-        <div class="mb-8">
+        <div v-if="store.projects.length > 0" class="mb-8">
           <ProjectFilterBar
             :search-query="store.searchQuery"
             :selected-category="store.selectedCategory"
@@ -451,12 +343,10 @@ const heuristicsHighlights = [
           />
         </div>
 
-        <!-- Loading State -->
-        <div v-if="store.isLoading" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div v-if="store.isLoading" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           <SkeletonCard v-for="n in 6" :key="`project-skeleton-${n}`" type="project" />
         </div>
 
-        <!-- Error State -->
         <ErrorState
           v-else-if="store.error"
           title="Gagal Memuat Katalog Proyek"
@@ -464,14 +354,26 @@ const heuristicsHighlights = [
           @retry="store.fetchPortfolioData({ simulateMode: 'normal' })"
         />
 
-        <!-- Empty State -->
+        <div
+          v-else-if="store.projects.length === 0"
+          data-testid="projects-placeholder-empty"
+          class="rounded-card border border-dashed border-rule dark:border-ruleDark bg-paper/60 dark:bg-obsidian/60 px-6 py-14 text-center"
+        >
+          <p class="font-editorial text-2xl font-medium text-ink dark:text-chalk">
+            Belum Ada Proyek yang Ditambahkan
+          </p>
+          <p class="mt-2.5 text-sm text-muted dark:text-pewter leading-relaxed max-w-md mx-auto">
+            Katalog proyek masih dikosongkan sementara agar setiap anggota Kelompok 2 (SI-23-02)
+            dapat mengisi proyek nyata mereka masing-masing.
+          </p>
+        </div>
+
         <EmptyState
           v-else-if="store.filteredProjects.length === 0"
           @reset="store.resetFilters()"
         />
 
-        <!-- Projects Grid -->
-        <div v-else class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div v-else class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           <ProjectCard
             v-for="project in store.filteredProjects"
             :key="project.id"
@@ -483,32 +385,26 @@ const heuristicsHighlights = [
       </div>
     </section>
 
-    <!-- ================= CONTACT / COLLABORATION FORM SECTION ================= -->
-    <section id="kontak" class="py-16 sm:py-20">
-      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+    <!-- ================= CONTACT / COLLABORATION FORM ================= -->
+    <section id="kontak" class="py-16 sm:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           <!-- Left Info -->
-          <div class="lg:col-span-5 space-y-5">
-            <span class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">
-              Kontak & Kolaborasi
-            </span>
-            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-              Tertarik Berkolaborasi dengan Kelompok 2?
+          <div class="lg:col-span-5 space-y-6">
+            <h2 class="font-editorial text-3xl sm:text-4xl font-medium text-ink dark:text-chalk leading-tight">
+              Diskusi &amp; Kolaborasi bersama Kelompok 2
             </h2>
-            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-              Kirimkan pesan terkait kolaborasi proyek Sistem Informasi, masukan untuk aplikasi kami,
-              atau diskusi teknis. Formulir ini dilengkapi validasi real-time dan terintegrasi
-              dengan layanan HTTP POST API.
+            <p class="text-sm sm:text-base text-muted dark:text-pewter leading-relaxed max-w-[46ch]">
+              Sampaikan ide proyek Sistem Informasi, masukan teknis, atau ajakan kolaborasi. Pesan
+              divalidasi langsung di sisi klien dan dikirimkan melalui layanan HTTP POST API.
             </p>
 
-            <div class="space-y-3 pt-2">
-              <div class="flex items-center gap-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
-                <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-500/15 dark:text-brand-400">
-                  <Mail class="h-5 w-5" aria-hidden="true" />
-                </div>
+            <div class="pt-4 border-t border-rule dark:border-ruleDark divide-y divide-rule dark:divide-ruleDark">
+              <div class="py-3.5 flex items-center gap-3">
+                <Mail class="h-4 w-4 text-accent dark:text-accent-dark shrink-0" aria-hidden="true" />
                 <div>
-                  <p class="text-xs text-slate-500 dark:text-slate-400">Email Tim</p>
-                  <p class="text-sm font-semibold text-slate-900 dark:text-white">
+                  <p class="text-xs text-muted dark:text-pewter">Email Tim</p>
+                  <p class="text-sm font-semibold text-ink dark:text-chalk">
                     team02@si2302-collective.id
                   </p>
                 </div>
@@ -518,14 +414,12 @@ const heuristicsHighlights = [
                 :href="TEAM_IDENTITY.repositoryUrl"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="flex items-center gap-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 hover:border-brand-300 dark:hover:border-brand-500/50 transition-colors"
+                class="group py-3.5 flex items-center gap-3"
               >
-                <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-200">
-                  <Github class="h-5 w-5" aria-hidden="true" />
-                </div>
+                <Github class="h-4 w-4 text-ink dark:text-chalk shrink-0" aria-hidden="true" />
                 <div class="min-w-0">
-                  <p class="text-xs text-slate-500 dark:text-slate-400">Repositori Proyek</p>
-                  <p class="truncate text-sm font-semibold text-slate-900 dark:text-white">
+                  <p class="text-xs text-muted dark:text-pewter">Repositori GitHub</p>
+                  <p class="truncate text-sm font-semibold text-ink dark:text-chalk group-hover:text-accent dark:group-hover:text-accent-dark transition-colors">
                     github.com/Garcia45/tubes_ui_lanjut_kel2
                   </p>
                 </div>
@@ -533,20 +427,19 @@ const heuristicsHighlights = [
             </div>
           </div>
 
-          <!-- Right Form Card -->
+          <!-- Right Form -->
           <div class="lg:col-span-7">
             <form
               novalidate
-              class="rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-soft space-y-5"
+              class="rounded-card border border-rule dark:border-ruleDark bg-cardstock dark:bg-folio p-6 sm:p-8 space-y-5"
               @submit.prevent="handleContactSubmit"
             >
-              <!-- Nama -->
               <div>
                 <label
                   for="contact-name"
-                  class="block text-sm font-semibold text-slate-800 dark:text-slate-200 mb-1.5"
+                  class="block text-sm font-semibold text-ink dark:text-chalk mb-1.5"
                 >
-                  Nama Lengkap <span class="text-rose-500">*</span>
+                  Nama Lengkap <span class="text-accent dark:text-accent-dark">*</span>
                 </label>
                 <input
                   id="contact-name"
@@ -555,30 +448,29 @@ const heuristicsHighlights = [
                   placeholder="Contoh: Budi Santoso"
                   :aria-invalid="touched.name && !!fieldErrors.name"
                   :class="[
-                    'w-full rounded-xl border px-4 py-2.5 text-sm bg-slate-50/70 dark:bg-slate-950/60 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 transition-all',
+                    'w-full rounded-lg border px-3.5 py-2.5 text-sm bg-paper/60 dark:bg-obsidian text-ink dark:text-chalk placeholder:text-muted/75 dark:placeholder:text-pewter/65 transition-colors',
                     touched.name && fieldErrors.name
-                      ? 'border-rose-400 focus:border-rose-500 focus:ring-rose-500/20'
-                      : 'border-slate-200 dark:border-slate-700 focus:border-brand-500 focus:ring-brand-500/20'
+                      ? 'border-crimson dark:border-crimson-dark'
+                      : 'border-rule dark:border-ruleDark focus:border-accent dark:focus:border-accent-dark focus:bg-cardstock dark:focus:bg-folio'
                   ]"
                   @blur="touched.name = true"
                   @input="touched.name = true"
                 />
                 <p
                   v-if="touched.name && fieldErrors.name"
-                  class="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-rose-600 dark:text-rose-400"
+                  class="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-crimson dark:text-crimson-dark"
                 >
                   <AlertCircle class="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   {{ fieldErrors.name }}
                 </p>
               </div>
 
-              <!-- Email -->
               <div>
                 <label
                   for="contact-email"
-                  class="block text-sm font-semibold text-slate-800 dark:text-slate-200 mb-1.5"
+                  class="block text-sm font-semibold text-ink dark:text-chalk mb-1.5"
                 >
-                  Alamat Email <span class="text-rose-500">*</span>
+                  Alamat Email <span class="text-accent dark:text-accent-dark">*</span>
                 </label>
                 <input
                   id="contact-email"
@@ -587,33 +479,32 @@ const heuristicsHighlights = [
                   placeholder="contoh: budi.santoso@kampus.ac.id"
                   :aria-invalid="touched.email && !!fieldErrors.email"
                   :class="[
-                    'w-full rounded-xl border px-4 py-2.5 text-sm bg-slate-50/70 dark:bg-slate-950/60 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 transition-all',
+                    'w-full rounded-lg border px-3.5 py-2.5 text-sm bg-paper/60 dark:bg-obsidian text-ink dark:text-chalk placeholder:text-muted/75 dark:placeholder:text-pewter/65 transition-colors',
                     touched.email && fieldErrors.email
-                      ? 'border-rose-400 focus:border-rose-500 focus:ring-rose-500/20'
-                      : 'border-slate-200 dark:border-slate-700 focus:border-brand-500 focus:ring-brand-500/20'
+                      ? 'border-crimson dark:border-crimson-dark'
+                      : 'border-rule dark:border-ruleDark focus:border-accent dark:focus:border-accent-dark focus:bg-cardstock dark:focus:bg-folio'
                   ]"
                   @blur="touched.email = true"
                   @input="touched.email = true"
                 />
                 <p
                   v-if="touched.email && fieldErrors.email"
-                  class="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-rose-600 dark:text-rose-400"
+                  class="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-crimson dark:text-crimson-dark"
                 >
                   <AlertCircle class="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   {{ fieldErrors.email }}
                 </p>
               </div>
 
-              <!-- Pesan -->
               <div>
                 <div class="flex items-center justify-between mb-1.5">
                   <label
                     for="contact-message"
-                    class="block text-sm font-semibold text-slate-800 dark:text-slate-200"
+                    class="block text-sm font-semibold text-ink dark:text-chalk"
                   >
-                    Pesan Kolaborasi <span class="text-rose-500">*</span>
+                    Pesan Kolaborasi <span class="text-accent dark:text-accent-dark">*</span>
                   </label>
-                  <span class="font-mono text-[11px] text-slate-400">
+                  <span class="font-mono tabular-nums-strict text-[11px] text-muted dark:text-pewter">
                     {{ contactForm.message.trim().length }} karakter
                   </span>
                 </div>
@@ -621,30 +512,29 @@ const heuristicsHighlights = [
                   id="contact-message"
                   v-model="contactForm.message"
                   rows="4"
-                  placeholder="Ceritakan ide proyek, pertanyaan teknis, atau rencana kolaborasi bersama Kelompok 2 SI-23-02..."
+                  placeholder="Ceritakan ide proyek, pertanyaan teknis, atau rencana kolaborasi bersama Kelompok 2..."
                   :aria-invalid="touched.message && !!fieldErrors.message"
                   :class="[
-                    'w-full rounded-xl border px-4 py-2.5 text-sm bg-slate-50/70 dark:bg-slate-950/60 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 transition-all resize-y',
+                    'w-full rounded-lg border px-3.5 py-2.5 text-sm bg-paper/60 dark:bg-obsidian text-ink dark:text-chalk placeholder:text-muted/75 dark:placeholder:text-pewter/65 transition-colors resize-y',
                     touched.message && fieldErrors.message
-                      ? 'border-rose-400 focus:border-rose-500 focus:ring-rose-500/20'
-                      : 'border-slate-200 dark:border-slate-700 focus:border-brand-500 focus:ring-brand-500/20'
+                      ? 'border-crimson dark:border-crimson-dark'
+                      : 'border-rule dark:border-ruleDark focus:border-accent dark:focus:border-accent-dark focus:bg-cardstock dark:focus:bg-folio'
                   ]"
                   @blur="touched.message = true"
                   @input="touched.message = true"
                 />
                 <p
                   v-if="touched.message && fieldErrors.message"
-                  class="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-rose-600 dark:text-rose-400"
+                  class="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-crimson dark:text-crimson-dark"
                 >
                   <AlertCircle class="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   {{ fieldErrors.message }}
                 </p>
               </div>
 
-              <!-- Submit Action -->
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
-                <p class="text-xs text-slate-500 dark:text-slate-400">
-                  Validasi aktif secara real-time untuk mencegah kesalahan input.
+                <p class="text-xs text-muted dark:text-pewter">
+                  Validasi aktif otomatis saat Anda mengetik.
                 </p>
                 <BaseButton
                   type="submit"

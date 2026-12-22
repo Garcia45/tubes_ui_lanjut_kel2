@@ -26,23 +26,11 @@ const iconComponent = computed(() => {
   return CheckCircle2
 })
 
-const styleClasses = computed(() => {
-  const map = {
-    success:
-      'border-emerald-200 bg-white text-slate-900 dark:border-emerald-800/70 dark:bg-slate-900 dark:text-slate-100',
-    error:
-      'border-rose-200 bg-white text-slate-900 dark:border-rose-800/70 dark:bg-slate-900 dark:text-slate-100',
-    info:
-      'border-brand-200 bg-white text-slate-900 dark:border-brand-800/70 dark:bg-slate-900 dark:text-slate-100'
-  }
-  return map[props.type] || map.success
-})
-
 const iconClasses = computed(() => {
   const map = {
-    success: 'text-emerald-500 bg-emerald-50 dark:bg-emerald-500/15',
-    error: 'text-rose-500 bg-rose-50 dark:bg-rose-500/15',
-    info: 'text-brand-500 bg-brand-50 dark:bg-brand-500/15'
+    success: 'text-pine dark:text-pine-dark',
+    error: 'text-crimson dark:text-crimson-dark',
+    info: 'text-accent dark:text-accent-dark'
   }
   return map[props.type] || map.success
 })
@@ -58,19 +46,16 @@ const iconClasses = computed(() => {
       class="fixed bottom-5 right-5 z-50 w-[calc(100vw-2.5rem)] max-w-md"
     >
       <div
-        :class="[
-          'flex items-start gap-3.5 rounded-2xl border p-4 shadow-xl shadow-slate-900/10 dark:shadow-black/40',
-          styleClasses
-        ]"
+        class="flex items-start gap-3 rounded-card border border-rule dark:border-ruleDark bg-cardstock dark:bg-folio p-4 shadow-lift dark:shadow-liftDark"
       >
-        <div
-          :class="['flex h-9 w-9 shrink-0 items-center justify-center rounded-xl', iconClasses]"
-        >
-          <component :is="iconComponent" class="h-5 w-5" aria-hidden="true" />
-        </div>
+        <component
+          :is="iconComponent"
+          :class="['h-5 w-5 shrink-0 mt-0.5', iconClasses]"
+          aria-hidden="true"
+        />
 
-        <div class="flex-1 pt-0.5">
-          <p class="text-sm font-semibold leading-snug">
+        <div class="flex-1 min-w-0">
+          <p class="text-sm font-semibold text-ink dark:text-chalk leading-snug">
             {{
               type === 'error'
                 ? 'Terjadi Kendala'
@@ -79,7 +64,7 @@ const iconClasses = computed(() => {
                   : 'Berhasil'
             }}
           </p>
-          <p class="mt-0.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+          <p class="mt-0.5 text-xs sm:text-sm text-muted dark:text-pewter leading-relaxed">
             {{ message }}
           </p>
         </div>
@@ -87,7 +72,7 @@ const iconClasses = computed(() => {
         <button
           type="button"
           aria-label="Tutup notifikasi"
-          class="rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-slate-800 dark:hover:text-slate-200 transition-colors"
+          class="rounded-md p-1 text-muted hover:bg-stonewarm hover:text-ink dark:text-pewter dark:hover:bg-surfaceDark dark:hover:text-chalk transition-colors"
           @click="emit('close')"
         >
           <X class="h-4 w-4" aria-hidden="true" />

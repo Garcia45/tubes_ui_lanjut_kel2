@@ -17,17 +17,17 @@ const props = defineProps({
 const variantClasses = computed(() => {
   const map = {
     default:
-      'bg-slate-100 text-slate-700 border border-slate-200/80 dark:bg-slate-800/80 dark:text-slate-300 dark:border-slate-700/80',
+      'bg-stonewarm/80 text-muted border border-rule/80 dark:bg-surfaceDark dark:text-pewter dark:border-ruleDark',
     primary:
-      'bg-brand-50 text-brand-700 border border-brand-200/80 dark:bg-brand-500/15 dark:text-brand-300 dark:border-brand-500/30',
+      'bg-accent-soft text-accent border border-accent/25 dark:bg-accent-darkSoft dark:text-accent-dark dark:border-accent-dark/30',
     success:
-      'bg-emerald-50 text-emerald-700 border border-emerald-200/80 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/30',
+      'bg-pine-soft text-pine border border-pine/20 dark:bg-pine-darkSoft dark:text-pine-dark dark:border-pine-dark/25',
     warning:
-      'bg-amber-50 text-amber-700 border border-amber-200/80 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-500/30',
+      'bg-stonewarm text-ink border border-rule dark:bg-surfaceDark dark:text-chalk dark:border-ruleDark',
     outline:
-      'bg-transparent text-slate-600 border border-slate-300 dark:text-slate-300 dark:border-slate-700',
+      'bg-transparent text-muted border border-rule dark:text-pewter dark:border-ruleDark',
     mono:
-      'font-mono bg-slate-900/5 text-slate-700 border border-slate-200 dark:bg-slate-800 dark:text-cyan-300 dark:border-slate-700'
+      'font-mono tabular-nums-strict bg-paper text-ink/80 border border-rule dark:bg-obsidian dark:text-chalk/85 dark:border-ruleDark'
   }
   return map[props.variant] || map.default
 })
@@ -37,7 +37,7 @@ const variantClasses = computed(() => {
   <span
     :data-variant="variant"
     :class="[
-      'inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium leading-none tracking-tight transition-colors',
+      'inline-flex items-center px-2.5 py-1 rounded-md text-xs font-medium leading-none tracking-tight transition-colors',
       variantClasses
     ]"
   >

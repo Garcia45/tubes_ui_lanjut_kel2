@@ -17,7 +17,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors duration-300">
+  <div class="min-h-screen flex flex-col bg-paper dark:bg-obsidian text-ink dark:text-chalk transition-colors duration-200">
     <AppNavbar />
 
     <main class="flex-1">

@@ -6,11 +6,10 @@ import { TEAM_MEMBERS } from '@/data/teamData'
 describe('MemberCard.vue', () => {
   const sampleMember = TEAM_MEMBERS[1] // Muhammad Rayhan Garcia Lubis (102042300187)
 
-  it('merender nama, NIM, dan role anggota secara akurat', () => {
+  it('merender nama dan NIM anggota secara akurat tanpa menampilkan role atau jumlah proyek', () => {
     const wrapper = mount(MemberCard, {
       props: {
-        member: sampleMember,
-        projectCount: 4
+        member: sampleMember
       }
     })
 
@@ -18,10 +17,8 @@ describe('MemberCard.vue', () => {
       'Muhammad Rayhan Garcia Lubis'
     )
     expect(wrapper.get('[data-testid="member-nim"]').text()).toContain('102042300187')
-    expect(wrapper.get('[data-testid="member-role"]').text()).toBe(
-      'UI/UX Designer & Design System Lead'
-    )
-    expect(wrapper.text()).toContain('4 Proyek')
+    expect(wrapper.find('[data-testid="member-role"]').exists()).toBe(false)
+    expect(wrapper.text()).not.toContain('Proyek ·')
   })
 
   it('merender seluruh skill badges milik anggota', () => {

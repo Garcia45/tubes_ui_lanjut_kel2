@@ -34,15 +34,15 @@ const isButtonDisabled = computed(() => props.disabled || props.isLoading)
 const variantClasses = computed(() => {
   const map = {
     primary:
-      'bg-brand-600 text-white hover:bg-brand-700 active:bg-brand-800 shadow-sm hover:shadow-glow focus-visible:ring-brand-500 dark:bg-brand-500 dark:hover:bg-brand-400 dark:text-white',
+      'bg-accent text-paper hover:bg-accent-hover active:bg-accent-hover dark:bg-accent-dark dark:text-obsidian dark:hover:bg-accent-darkHover',
     secondary:
-      'bg-slate-900 text-white hover:bg-slate-800 focus-visible:ring-slate-500 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white',
+      'bg-ink text-paper hover:bg-ink/90 dark:bg-chalk dark:text-obsidian dark:hover:bg-chalk/90',
     outline:
-      'border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 hover:border-brand-400 hover:text-brand-700 focus-visible:ring-brand-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 dark:hover:border-brand-400',
+      'border border-rule bg-cardstock text-ink hover:border-ink/40 hover:bg-stonewarm/60 dark:border-ruleDark dark:bg-folio dark:text-chalk dark:hover:border-pewter/50 dark:hover:bg-surfaceDark',
     ghost:
-      'bg-transparent text-slate-700 hover:bg-slate-100 hover:text-slate-900 focus-visible:ring-slate-400 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white',
+      'bg-transparent text-muted hover:bg-stonewarm/70 hover:text-ink dark:text-pewter dark:hover:bg-surfaceDark dark:hover:text-chalk',
     danger:
-      'bg-rose-600 text-white hover:bg-rose-700 focus-visible:ring-rose-500 dark:bg-rose-500 dark:hover:bg-rose-600'
+      'bg-crimson text-paper hover:bg-crimson/90 dark:bg-crimson-dark dark:text-obsidian dark:hover:bg-crimson-dark/90'
   }
   return map[props.variant] || map.primary
 })
@@ -50,8 +50,8 @@ const variantClasses = computed(() => {
 const sizeClasses = computed(() => {
   const map = {
     sm: 'px-3 py-1.5 text-xs gap-1.5 rounded-lg',
-    md: 'px-4 py-2.5 text-sm gap-2 rounded-xl',
-    lg: 'px-6 py-3 text-base gap-2.5 rounded-xl'
+    md: 'px-4 py-2.5 text-sm gap-2 rounded-lg',
+    lg: 'px-5 py-3 text-sm sm:text-base gap-2 rounded-lg'
   }
   return map[props.size] || map.md
 })
@@ -73,10 +73,10 @@ function handleClick(event) {
     :data-variant="variant"
     :data-size="size"
     :class="[
-      'inline-flex items-center justify-center font-semibold transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950 select-none',
+      'inline-flex items-center justify-center font-semibold tracking-tight transition-colors duration-150 select-none',
       variantClasses,
       sizeClasses,
-      isButtonDisabled ? 'opacity-60 cursor-not-allowed pointer-events-none' : 'cursor-pointer'
+      isButtonDisabled ? 'opacity-55 cursor-not-allowed pointer-events-none' : 'cursor-pointer'
     ]"
     @click="handleClick"
   >
