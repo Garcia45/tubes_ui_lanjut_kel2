@@ -13,6 +13,7 @@ import { usePortfolioStore } from '@/stores/usePortfolioStore'
 import BaseButton from '@/components/common/BaseButton.vue'
 import SkillBadge from '@/components/common/SkillBadge.vue'
 import SkeletonCard from '@/components/common/SkeletonCard.vue'
+import ProjectCard from '@/components/features/ProjectCard.vue'
 
 const route = useRoute()
 const router = useRouter()
@@ -20,10 +21,23 @@ const store = usePortfolioStore()
 
 const member = computed(() => store.getMemberById(route.params.id))
 
+const memberProjects = computed(() => {
+  if (!member.value) return []
+  return store.getProjectsByMemberId(member.value.id)
+})
+
 const otherMembers = computed(() => {
   if (!member.value) return store.members
   return store.members.filter((m) => m.id !== member.value.id)
 })
+
+function getContributors(memberIds) {
+  return memberIds.map((id) => store.getMemberById(id)).filter(Boolean)
+}
+
+function goToProject(project) {
+  router.push({ name: 'project-detail', params: { id: project.id } })
+}
 </script>
 
 <template>
@@ -169,6 +183,25 @@ const otherMembers = computed(() => {
               <span>{{ item }}</span>
             </li>
           </ul>
+        </div>
+      </section>
+
+      <!-- Projects by This Member (shown only when member has added projects) -->
+      <section v-if="memberProjects.length > 0" class="pt-10 border-t border-rule dark:border-ruleDark space-y-6">
+        <div class="flex items-baseline justify-between gap-4">
+          <h2 class="font-editorial text-2xl sm:text-3xl font-medium text-ink dark:text-chalk">
+            Proyek yang Pernah Dikerjakan ({{ memberProjects.length }})
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <ProjectCard
+            v-for="project in memberProjects"
+            :key="project.id"
+            :project="project"
+            :contributors="getContributors(project.memberIds)"
+            @select="goToProject"
+          />
         </div>
       </section>
 
