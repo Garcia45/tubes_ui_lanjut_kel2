@@ -1,21 +1,22 @@
-export const PROJECT_CATEGORIES = ['All', 'Web App', 'UI/UX', 'Mobile', 'Data']
+export const PROJECT_CATEGORIES = ['Semua', 'Web App', 'UI/UX', 'Mobile', 'Game', 'Data']
 
 /**
  * Daftar proyek Kelompok 2 (SI-23-02).
  * Setiap anggota menambahkan proyek nyata mereka dengan mencantumkan ID anggota di `memberIds`.
- * ID pertama adalah pemiliknya dan menentukan warna proyek.
+ * Satu ID berarti proyek pribadi dan memakai warna anggota itu. Lebih dari satu ID berarti
+ * proyek kelompok, yang memakai warna netral dan tidak dianggap milik satu orang.
  *
  * `flow` menggambar cara kerja proyek. Pilih bentuk yang sesuai prosesnya:
  *   'stairs' untuk tahapan, 'line' untuk serah terima, 'box' untuk yang berjalan sendiri atau
  *   offline, dan 'split' untuk satu sumber (`source`) ke beberapa tujuan (`steps`).
  * `contributions` berisi peran dan tugas tiap anggota di proyek itu.
+ * `problem`, `solution`, `demoUrl`, dan `repoUrl` boleh kosong; bagiannya tidak ditampilkan.
  */
 export const TEAM_PROJECTS = [
   {
     id: 'hrms-antara',
     title: 'HRMS Antara — Human Resource Management System',
     category: 'Web App',
-    year: '2026',
     status: 'HRIS Platform',
     summary:
       'Sistem Manajemen SDM terintegrasi untuk pengelolaan data pegawai, rotasi departemen, pemantauan kontrak, rekrutmen pelamar, serta ekspor laporan Excel dengan keamanan 2FA dan enkripsi NIP.',
@@ -31,11 +32,6 @@ export const TEAM_PROJECTS = [
       'Sistem notifikasi otomatis untuk kontrak berakhir/kritis, jadwal interview mendatang, dan pelamar baru.',
       'Keamanan berlapis menggunakan Two-Factor Authentication (2FA), enkripsi NIP, CSRF helper, serta ekspor Excel.'
     ],
-    metrics: [
-      { label: 'Keamanan Akses', value: '2FA + CSRF' },
-      { label: 'Ekspor Laporan', value: 'Excel (.xlsx)' },
-      { label: 'Modul Inti', value: 'Pegawai & Rekrutmen' }
-    ],
     flow: {
       shape: 'stairs',
       steps: ['Lowongan', 'Administrasi', 'Tes', 'Interview', 'Offering']
@@ -44,13 +40,12 @@ export const TEAM_PROJECTS = [
       rayhan: { role: '', tasks: [] }
     },
     demoUrl: '',
-    repoUrl: 'https://github.com/Garcia45/Hrms-antara'
+    repoUrl: ''
   },
   {
     id: 'e-simpati',
     title: 'E-SIMPATI — Sistem Informasi Manajemen Pendidikan & Bantuan Terintegrasi',
     category: 'Web App',
-    year: '2026',
     status: 'Web Platform',
     summary:
       'Platform web yang menghubungkan donatur dengan siswa kurang mampu melalui sekolah-sekolah terdaftar, dibangun menggunakan Laravel 11, React, Inertia.js, dan Tailwind CSS.',
@@ -66,11 +61,6 @@ export const TEAM_PROJECTS = [
       'Pengelolaan tabel data terstruktur dengan fitur sorting & filtering menggunakan TanStack Table v8.',
       'Sistem autentikasi aman memakai Laravel Sanctum serta dukungan login Google OAuth (Socialite).'
     ],
-    metrics: [
-      { label: 'Backend', value: 'Laravel 11' },
-      { label: 'Frontend', value: 'React + Inertia' },
-      { label: 'Autentikasi', value: 'Sanctum & OAuth' }
-    ],
     flow: {
       shape: 'line',
       steps: ['Donatur', 'Sekolah', 'Siswa']
@@ -85,7 +75,6 @@ export const TEAM_PROJECTS = [
     id: 'buku-tamu-digital',
     title: 'Buku Tamu Digital — Aplikasi Android Offline-First',
     category: 'Mobile',
-    year: '2026',
     status: 'Android App',
     summary:
       'Aplikasi Android offline-first berbahasa Kotlin dengan Room Persistence Library (SQLite) yang menggantikan buku tamu kertas bagi resepsionis dan staf kantor dengan isolasi data privat per pengguna.',
@@ -101,11 +90,6 @@ export const TEAM_PROJECTS = [
       'Timestamp kunjungan otomatis serta rekapitulasi jumlah tamu harian secara instan.',
       'Isolasi privasi data antar pengguna melalui relasi foreign key user_id.'
     ],
-    metrics: [
-      { label: 'Platform', value: 'Android Native' },
-      { label: 'Mode Operasi', value: 'Offline-First' },
-      { label: 'Database Lokal', value: 'Room SQLite' }
-    ],
     flow: {
       shape: 'box',
       steps: ['Tamu dicatat', 'Tersimpan di HP', 'Rekap harian']
@@ -120,8 +104,7 @@ export const TEAM_PROJECTS = [
     id: 'lichick-preorder',
     title: 'LiChick by LUCUIH — Platform Pre-Order Kuliner',
     category: 'Web App',
-    year: '2026',
-    status: 'Pre-Order Web',
+    status: 'Proyek kelompok',
     summary:
       'Website pre-order kuliner Friesmoy & Macmoy berbasis Next.js App Router + TypeScript + Tailwind CSS v4 dengan pencatatan otomatis ke Google Sheets, bukti QRIS ke Google Drive, dan konfirmasi WhatsApp.',
     problem:
@@ -129,17 +112,14 @@ export const TEAM_PROJECTS = [
     solution:
       'Merancang web pre-order tanpa server backend terpisah menggunakan Next.js App Router, TypeScript, dan Google Apps Script yang menyinkronkan pesanan ke Google Sheets, menyimpan bukti bayar QRIS ke Google Drive, serta mengarahkan struk konfirmasi ke WhatsApp Admin.',
     techStack: ['Next.js', 'TypeScript', 'Tailwind CSS v4', 'Google Sheets API', 'Vercel'],
-    memberIds: ['rayhan'],
+    memberIds: ['farhan', 'rayhan', 'fahry', 'yonathan', 'fathir'],
     features: [
       'Menu Highlight Stage interaktif untuk 4 varian menu (Friesmoy & Macmoy varian Gerah & Original).',
       'Drawer keranjang belanja dengan pelacakan kuota porsi global secara real-time.',
       'Alur pembayaran QRIS terintegrasi unggah bukti transfer otomatis tersimpan ke Google Drive.',
-      'Pencatatan pesanan otomatis ke Google Sheets serta konfirmasi struk langsung ke WhatsApp Admin.'
-    ],
-    metrics: [
-      { label: 'Framework', value: 'Next.js + TS' },
-      { label: 'Integrasi', value: 'Sheets & Drive' },
-      { label: 'Deployment', value: 'Vercel Ready' }
+      'Pencatatan pesanan otomatis ke Google Sheets serta konfirmasi struk langsung ke WhatsApp Admin.',
+      'Pelacakan status pesanan untuk pembeli, dari verifikasi pembayaran sampai selesai.',
+      'Dashboard admin dengan mode kasir, rekap dapur, dan ekspor Excel.'
     ],
     flow: {
       shape: 'split',
@@ -147,9 +127,307 @@ export const TEAM_PROJECTS = [
       steps: ['Google Sheets', 'Google Drive', 'WhatsApp']
     },
     contributions: {
-      rayhan: { role: '', tasks: [] }
+      fahry: {
+        role: 'Full-Stack Web Developer, proyek kelompok',
+        tasks: [
+          'Membangun ulang aplikasi dari Laravel ke Next.js App Router, TypeScript, dan Tailwind CSS.',
+          'Mengintegrasikan Google Sheets dan Google Drive untuk pencatatan pesanan dan bukti pembayaran QRIS.',
+          'Mengembangkan dashboard admin, mode kasir, pelacakan pesanan, dan ekspor Excel.',
+          'Menerapkan validasi harga dan kuota di server, pembatasan permintaan, dan header keamanan.'
+        ]
+      }
+    },
+    demoUrl: 'https://lichick.vercel.app/',
+    repoUrl: 'https://github.com/Garcia45/lichick'
+  },
+  {
+    id: 'traffic-performance',
+    title: 'Traffic Performance — KPI Web Dashboard',
+    category: 'Data',
+    status: 'Web Dashboard',
+    summary:
+      'Dashboard interaktif full-stack untuk memantau performa trafik bulanan dan pencapaian KPI lintas proyek, segmen, layanan, dan kategori, dengan data yang ditarik otomatis dari Google Sheets.',
+    techStack: ['Next.js', 'TypeScript', 'Laravel', 'PHP', 'REST API', 'Google Sheets'],
+    memberIds: ['fahry'],
+    features: [
+      'Analisis Year-to-Date (YTD) dan Month-over-Month (MoM).',
+      'Perankingan proyek, filter interaktif, pencarian, sorting, dan pagination.',
+      'Sinkronisasi otomatis tiap 60 detik, dengan refresh manual.'
+    ],
+    flow: {
+      shape: 'line',
+      steps: ['Google Sheets', 'Laravel API', 'Dashboard']
+    },
+    contributions: {
+      fahry: {
+        role: 'Full-Stack Web Developer, proyek individu',
+        tasks: [
+          'Membangun pipeline Laravel API untuk menarik, membersihkan, dan mengagregasi data Google Sheets.',
+          'Mengimplementasikan analisis YTD dan MoM, perankingan proyek, filter, pencarian, dan caching.',
+          'Menyiapkan penanganan error dan pengujian backend API.'
+        ]
+      }
+    },
+    demoUrl: 'https://traffic-performance-web.vercel.app/',
+    repoUrl: ''
+  },
+  {
+    id: 'makeu',
+    title: 'MakeU — Android Personal Finance Application',
+    category: 'Mobile',
+    status: 'Android App',
+    summary:
+      'Aplikasi keuangan pribadi native Android untuk mencatat transaksi lewat pindai struk, mengatur jatah bulanan per kategori, dan memantau kesehatan keuangan dalam satu skor.',
+    techStack: ['Kotlin', 'Jetpack Compose', 'Material 3', 'MVVM', 'Room Database', 'DataStore', 'CameraX', 'ML Kit OCR', 'Biometric', 'GitHub Actions'],
+    memberIds: ['fahry'],
+    features: [
+      'Pindai struk di perangkat untuk mengambil total belanja, lalu tinjau sebelum disimpan.',
+      'Jatah bulanan per kategori, dengan saran jatah dari kebiasaan belanja.',
+      'Skor kesehatan keuangan dari 0 sampai 100, lengkap dengan laporan jatah.',
+      'Beberapa dompet, transfer saldo, dan target tabungan.',
+      'Pengingat transaksi bulanan dan widget di layar utama.',
+      'Kunci aplikasi dengan biometrik atau PIN perangkat, serta cadangan data terenkripsi.',
+      'Ekspor riwayat ke Excel atau CSV, dan pilihan tema terang atau gelap.',
+      'Semua data tersimpan di perangkat, tanpa akses internet.'
+    ],
+    flow: {
+      shape: 'stairs',
+      steps: ['Foto struk', 'Tinjau total', 'Catat transaksi', 'Skor keuangan']
+    },
+    contributions: {
+      fahry: {
+        role: 'Native Android Developer, proyek individu',
+        tasks: [
+          'Membangun aplikasi native dengan Kotlin, Jetpack Compose, Material 3, MVVM, Repository Pattern, dan Room Database.',
+          'Mengintegrasikan CameraX dan ML Kit OCR untuk mengambil total belanja dari struk fisik.',
+          'Merancang perhitungan jatah, saran jatah, dan skor kesehatan keuangan.',
+          'Menerapkan kunci aplikasi, perlindungan layar, dan enkripsi AES-GCM untuk cadangan data.',
+          'Menyiapkan unit test, tes antarmuka di emulator, Android lint, dan pemeriksaan otomatis dengan GitHub Actions.'
+        ]
+      }
     },
     demoUrl: '',
-    repoUrl: 'https://github.com/Garcia45/lichick'
+    repoUrl: ''
+  },
+  {
+    id: 'itungin',
+    title: 'Itungin — Mobile-First Split Bill Platform',
+    category: 'Web App',
+    status: 'Web Platform',
+    summary:
+      'Aplikasi web pembagian tagihan yang mengutamakan tampilan HP. Pengguna menghitung bersama tanpa login, cukup dengan kode sesi unik.',
+    techStack: ['Next.js App Router', 'TypeScript', 'Prisma', 'PostgreSQL (Neon)', 'Tailwind CSS', 'Playwright'],
+    memberIds: ['fahry'],
+    features: [
+      'Sesi yang bisa dibagikan tanpa login lewat kode unik.',
+      'Unggah struk dan pembagian item dengan drag-and-drop atau ketukan.',
+      'Pajak dan biaya layanan dihitung proporsional untuk tiap orang.',
+      'Ekspor hasil hitungan sebagai gambar.'
+    ],
+    flow: {
+      shape: 'line',
+      steps: ['Kode sesi', 'Unggah struk', 'Bagi item', 'Hasil']
+    },
+    contributions: {
+      fahry: {
+        role: 'Full-Stack Developer, proyek individu',
+        tasks: [
+          'Merancang alur sesi tanpa login, unggah struk, manajemen partisipan, dan kalkulasi proporsional.',
+          'Membangun aplikasi dengan Next.js App Router, Server Actions, Prisma ORM, dan PostgreSQL.',
+          'Menguji alur dari awal sampai akhir dengan Playwright.'
+        ]
+      }
+    },
+    demoUrl: '',
+    repoUrl: ''
+  },
+  {
+    id: 'luxedrop',
+    title: 'LuxeDrop — Equipment & Vehicle Rental Management System',
+    category: 'Web App',
+    status: 'Web Platform',
+    summary:
+      'Platform rental kendaraan dan manajemen peralatan berbasis web, dengan peta interaktif TomTom, pengelolaan inventaris, dan live chat real-time.',
+    techStack: ['Laravel 11', 'React.js', 'Inertia.js', 'Tailwind CSS', 'TomTom Maps API', 'WebSocket', 'MySQL'],
+    memberIds: ['fahry'],
+    features: [
+      'Manajemen inventaris dan alur booking.',
+      'Titik jemput dan antar dipilih langsung di peta.',
+      'Biaya pengantaran dan towing dihitung otomatis.',
+      'Live chat antara pengguna dan administrator.'
+    ],
+    flow: {
+      shape: 'stairs',
+      steps: ['Pilih unit', 'Titik antar', 'Hitung biaya', 'Booking']
+    },
+    contributions: {
+      fahry: {
+        role: 'Full-Stack Developer, proyek individu',
+        tasks: [
+          'Merancang dan mengembangkan manajemen inventaris, alur booking, dan kalkulasi biaya pengantaran.',
+          'Mengimplementasikan live chat real-time berbasis WebSocket.',
+          'Mengintegrasikan TomTom Maps API untuk menentukan titik jemput dan antar.',
+          'Menyusun Product Requirements Document (PRD) dan use case.'
+        ]
+      }
+    },
+    demoUrl: '',
+    repoUrl: ''
+  },
+  {
+    id: 'gaplek-pos-ronda',
+    title: 'Gaplek Pos Ronda — Game Domino Multiplayer di Roblox',
+    category: 'Game',
+    status: 'Dalam pengembangan',
+    summary:
+      'Game domino gaplek untuk empat pemain dengan suasana pos ronda malam hari di kampung Indonesia, dimainkan dari sudut pandang orang pertama.',
+    techStack: ['Roblox Studio', 'Luau', 'Rojo'],
+    memberIds: ['fahry'],
+    features: [
+      'Mode 2 lawan 2 dan individu.',
+      'Bot tingkat mudah dan normal untuk mengisi kursi kosong.',
+      'Kartu 3D di atas meja, dengan tangan pemain yang terlihat bergerak.',
+      'Kartu lawan tidak pernah dikirim ke perangkat pemain lain.'
+    ],
+    flow: {
+      shape: 'line',
+      steps: ['Duduk', 'Pilih mode', 'Main', 'Hasil']
+    },
+    contributions: {
+      fahry: {
+        role: 'Game Designer & Developer, proyek individu',
+        tasks: [
+          'Menyusun aturan permainan, perhitungan skor, dan perilaku bot.',
+          'Mengembangkan permainan orang pertama dengan kartu 3D dan sinkronisasi antarpemain.',
+          'Menguji logika permainan dengan 30 kasus uji dan simulasi 20.000 ronde.'
+        ]
+      }
+    },
+    demoUrl: '',
+    repoUrl: ''
+  },
+  {
+    id: 'apple-inspired-design',
+    title: 'Apple-Inspired Design — Agent Skill untuk Desain Antarmuka',
+    category: 'UI/UX',
+    status: 'Agent Skill',
+    summary:
+      'Skill untuk agen AI yang membantu merancang, meninjau, dan membangun antarmuka web dan mobile yang terinspirasi gaya Apple, dengan warna merek pengguna sendiri. Proyek ini tidak berafiliasi dengan Apple.',
+    techStack: ['Agent Skills', 'Python', 'Markdown', 'Design Tokens'],
+    memberIds: ['fahry'],
+    features: [
+      'Formulir awal tentang produk, warna, dan suasana sebelum desain dimulai.',
+      'Pembuat palet dari satu warna untuk CSS, Tailwind, SwiftUI, Compose, dan Flutter.',
+      'Penyesuaian kontras warna untuk mode terang dan gelap.',
+      'Panduan tipografi, tata letak, gerakan, aksesibilitas, dan daftar periksa.'
+    ],
+    flow: {
+      shape: 'line',
+      steps: ['Formulir', 'Palet', 'Desain', 'Tinjauan']
+    },
+    contributions: {
+      fahry: {
+        role: 'Creator & Maintainer, proyek individu',
+        tasks: [
+          'Menyusun panduan desain untuk iOS, Android, web, dashboard, dan materi promosi.',
+          'Membuat pembuat palet dan pemeriksa token dengan Python.',
+          'Merilis versi 2.0 dengan formulir awal dan kebebasan warna.'
+        ]
+      }
+    },
+    demoUrl: '',
+    repoUrl: 'https://github.com/raafisupremacy/apple-inspired-design-skill'
+  },
+  {
+    id: 'ai-daily-journal',
+    title: 'AI Daily Journal — AI-Powered Daily Journal Application',
+    category: 'Web App',
+    status: 'Proyek tim akademik',
+    summary:
+      'Aplikasi jurnal harian yang memakai Gemini API untuk menganalisis tulisan pengguna, lalu merekomendasikan musik dan film yang sesuai.',
+    techStack: ['Laravel', 'React.js', 'Gemini API', 'MySQL', 'Clean Architecture'],
+    memberIds: ['fahry'],
+    features: [
+      'Analisis sentimen pada entri jurnal.',
+      'Rekomendasi musik dan film yang selaras dengan suasana jurnal.'
+    ],
+    flow: {
+      shape: 'split',
+      source: 'Jurnal',
+      steps: ['Musik', 'Film']
+    },
+    contributions: {
+      fahry: {
+        role: 'Full-Stack Developer, proyek tim akademik',
+        tasks: [
+          'Mengembangkan aplikasi jurnal bersama tim dengan integrasi Gemini API.',
+          'Mengimplementasikan sistem rekomendasi musik dan film.',
+          'Menerapkan prinsip Clean Architecture pada backend.'
+        ]
+      }
+    },
+    demoUrl: '',
+    repoUrl: ''
+  },
+  {
+    id: 'e-commerce',
+    title: 'E-Commerce Platform',
+    category: 'Web App',
+    status: 'Proyek tim akademik',
+    summary:
+      'Website e-commerce dengan akses terpisah untuk admin dan pengguna, manajemen katalog produk, serta alur transaksi yang terstruktur.',
+    techStack: ['Laravel', 'React.js', 'MySQL', 'REST API', 'Git & GitHub'],
+    memberIds: ['fahry'],
+    features: [
+      'Dashboard admin untuk mengelola inventaris.',
+      'Toko dan checkout untuk pengguna.',
+      'Hak akses berbeda untuk admin dan pengguna.'
+    ],
+    flow: {
+      shape: 'line',
+      steps: ['Admin', 'Katalog', 'Pembeli']
+    },
+    contributions: {
+      fahry: {
+        role: 'Full-Stack Developer, proyek tim akademik',
+        tasks: [
+          'Mengembangkan backend dan antarmuka dengan Laravel dan React.js.',
+          'Membangun manajemen inventaris, hak akses ganda, dan keamanan data transaksi.',
+          'Mengelola kolaborasi tim dengan Git dan GitHub.'
+        ]
+      }
+    },
+    demoUrl: '',
+    repoUrl: ''
+  },
+  {
+    id: 'hospital-appointment',
+    title: 'Hospital Appointment System',
+    category: 'Web App',
+    status: 'Proyek tim akademik',
+    summary:
+      'Platform penjadwalan layanan kesehatan untuk booking janji temu dokter, dengan pengingat pasien yang terkirim otomatis.',
+    techStack: ['Laravel', 'PHP', 'MySQL', 'REST API', 'Task Scheduling'],
+    memberIds: ['fahry'],
+    features: [
+      'Booking janji temu dokter.',
+      'Email pengingat otomatis sehari sebelum jadwal konsultasi.'
+    ],
+    flow: {
+      shape: 'stairs',
+      steps: ['Booking', 'Terjadwal', 'Email H-1', 'Konsultasi']
+    },
+    contributions: {
+      fahry: {
+        role: 'Backend & System Architect, proyek tim akademik',
+        tasks: [
+          'Merancang skema database (ERD) dan arsitektur backend dengan MySQL dan Laravel.',
+          'Mengimplementasikan email pengingat otomatis dengan task scheduling.',
+          'Membangun platform penjadwalan untuk alur dokter dan pasien.'
+        ]
+      }
+    },
+    demoUrl: '',
+    repoUrl: ''
   }
 ]

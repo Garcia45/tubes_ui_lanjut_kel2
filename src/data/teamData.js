@@ -1,21 +1,21 @@
-export const TEAM_IDENTITY = {
-  groupName: 'Kelompok 2 (SI-23-02)',
-  brandName: 'SI-23-02 Collective (Team 02)',
-  className: 'SI-23-02',
-  program: 'S1 Sistem Informasi',
-  repositoryUrl: 'https://github.com/Garcia45/tubes_ui_lanjut_kel2'
-}
+export const TEAM_REPOSITORY_URL = 'https://github.com/Garcia45/tubes_ui_lanjut_kel2'
 
 /**
  * Enam anggota Kelompok 2. Urutan di sini menentukan urutan di Beranda.
  *
- * `photo`: simpan foto kotak 1:1 berlatar transparan di `public/foto/`, lalu isi path-nya,
- * misalnya '/foto/farhan.png'. Selama kosong, yang tampil adalah siluet.
+ * `role`: peran di pembuatan situs ini. Peran di tiap proyek diisi di `contributions` pada
+ * projectsData.js.
+ *
+ * `instagram`: selama masih 'https://www.instagram.com/', tautannya membuka halaman depan
+ * Instagram. Ganti dengan alamat profil, misalnya 'https://www.instagram.com/username/'.
+ *
+ * `photo`: hapus latar fotonya, simpan sebagai PNG atau WebP transparan di `public/foto/`, lalu
+ * isi path-nya, misalnya '/foto/farhan.png'. Potong pas di bahu, supaya orangnya berdiri di atas
+ * warna anggota. Selama kosong, yang tampil adalah siluet.
  */
 export const TEAM_MEMBERS = [
   {
     id: 'farhan',
-    nickname: 'Farhan',
     name: 'Farhan',
     nim: '102042300164',
     role: 'Project Manager & Product Owner',
@@ -29,11 +29,11 @@ export const TEAM_MEMBERS = [
     github: 'https://github.com/Garcia45/tubes_ui_lanjut_kel2',
     linkedin: 'https://linkedin.com/in/farhan-si2302',
     email: 'farhan@si2302-team02.id',
+    instagram: 'https://www.instagram.com/',
     photo: ''
   },
   {
     id: 'rayhan',
-    nickname: 'Rayhan',
     name: 'Muhammad Rayhan Garcia Lubis',
     nim: '102042300187',
     role: 'UI/UX Designer & Design System Lead',
@@ -41,53 +41,52 @@ export const TEAM_MEMBERS = [
     skills: ['UI/UX Design', 'Design System', 'Figma', 'Tailwind CSS', 'Usability Heuristics'],
     contributions: [
       'Merancang token warna, tipografi, grid layout, dan tema Dark/Light Mode yang konsisten.',
-      'Menerapkan 10 Nielsen\'s Usability Heuristics pada navigasi, feedback sistem, dan form validasi.',
+      'Menerapkan Nielsen\'s Usability Heuristics pada navigasi dan feedback sistem.',
       'Menyusun spesifikasi visual untuk kartu anggota, katalog proyek, dan halaman detail.'
     ],
     github: 'https://github.com/Garcia45',
     linkedin: 'https://linkedin.com/in/rayhan-garcia-si2302',
     email: 'rayhan.garcia@si2302-team02.id',
+    instagram: 'https://www.instagram.com/',
     photo: ''
   },
   {
     id: 'fahry',
-    nickname: 'Fahry',
     name: 'Muhamad Fahry Ar Raafi',
     nim: '102042330159',
     role: 'Lead Frontend Developer',
-    bio: 'Mengarsiteki fondasi Vue 3 Composition API dan membangun pustaka komponen modular yang reusable, aksesibel, dan mudah dipelihara oleh seluruh tim frontend.',
-    skills: ['Vue 3', 'Composition API', 'Reusable Components', 'Tailwind CSS', 'Vite'],
+    bio: 'Mahasiswa Sistem Informasi Telkom University dan Web Developer bersertifikat BNSP, dengan pengalaman membangun dashboard data full-stack, aplikasi Android native, dan produk web mobile-first.',
+    skills: ['Next.js & React', 'TypeScript', 'Laravel & PHP', 'Kotlin & Jetpack Compose', 'PostgreSQL & MySQL', 'REST API', 'Visualisasi Data', 'Playwright & PHPUnit'],
     contributions: [
       'Membangun komponen inti reusable: BaseButton, SkeletonCard, ErrorState, EmptyState, dan ToastNotification.',
       'Mengembangkan komponen fitur MemberCard, ProjectCard, dan ProjectFilterBar.',
       'Menjaga standar arsitektur komponen, props contract, dan performa rendering Vue 3.'
     ],
-    github: 'https://github.com/Garcia45/tubes_ui_lanjut_kel2',
-    linkedin: 'https://linkedin.com/in/fahry-arraafi-si2302',
-    email: 'fahry.arraafi@si2302-team02.id',
-    photo: ''
+    github: 'https://github.com/raafisupremacy',
+    linkedin: 'https://www.linkedin.com/in/muhamad-fahry-ar-raafi-26a5a62b7',
+    email: 'fahryraafi@gmail.com',
+    instagram: 'https://www.instagram.com/fahryraafi/',
+    photo: '/foto/fahry.webp'
   },
   {
-    id: 'yonatahan',
-    nickname: 'Yonatahan',
-    name: 'Yonatahan Hezron',
+    id: 'yonathan',
+    name: 'Yonathan Hezron',
     nim: '102042300161',
     role: 'Frontend Developer (Pages & Routing)',
-    bio: 'Mengimplementasikan halaman utama, halaman detail dinamis berbasis Vue Router, mikro-interaksi, serta alur formulir kolaborasi dengan validasi real-time.',
+    bio: 'Mengimplementasikan halaman utama, halaman detail dinamis berbasis Vue Router, dan mikro-interaksi.',
     skills: ['Vue Router', 'Interactive UI', 'Form Validation', 'Responsive Web', 'JavaScript ES6+'],
     contributions: [
       'Mengembangkan HomeView, MemberDetailView, ProjectDetailView, dan NotFoundView.',
-      'Mengonfigurasi routing dinamis (/member/:id, /project/:id) serta smooth scroll navigation.',
-      'Mengimplementasikan Contact Form dengan validasi real-time dan integrasi Toast Notification.'
+      'Mengonfigurasi routing dinamis (/member/:id, /project/:id) serta smooth scroll navigation.'
     ],
     github: 'https://github.com/Garcia45/tubes_ui_lanjut_kel2',
-    linkedin: 'https://linkedin.com/in/yonatahan-hezron-si2302',
-    email: 'yonatahan.hezron@si2302-team02.id',
+    linkedin: 'https://linkedin.com/in/yonathan-hezron-si2302',
+    email: 'yonathan.hezron@si2302-team02.id',
+    instagram: 'https://www.instagram.com/',
     photo: ''
   },
   {
     id: 'fathir',
-    nickname: 'Fathir',
     name: 'Muhammad Fathir Arhaj',
     nim: '102042300162',
     role: 'API & State Management Engineer',
@@ -101,11 +100,11 @@ export const TEAM_MEMBERS = [
     github: 'https://github.com/Garcia45/tubes_ui_lanjut_kel2',
     linkedin: 'https://linkedin.com/in/fathir-arhaj-si2302',
     email: 'fathir.arhaj@si2302-team02.id',
+    instagram: 'https://www.instagram.com/',
     photo: ''
   },
   {
     id: 'charles',
-    nickname: 'Charles',
     name: 'Charles Prayoga Sanjaya',
     nim: '102042300166',
     role: 'QA Engineer & DevOps',
@@ -119,6 +118,7 @@ export const TEAM_MEMBERS = [
     github: 'https://github.com/Garcia45/tubes_ui_lanjut_kel2',
     linkedin: 'https://linkedin.com/in/charles-prayoga-si2302',
     email: 'charles.prayoga@si2302-team02.id',
+    instagram: 'https://www.instagram.com/',
     photo: ''
   }
 ]

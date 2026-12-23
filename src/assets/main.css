@@ -19,9 +19,10 @@
     --member-farhan: #4b6079;
     --member-rayhan: #6b2230;
     --member-fahry: #1b2f5b;
-    --member-yonatahan: #8a4a3c;
+    --member-yonathan: #8a4a3c;
     --member-fathir: #275566;
     --member-charles: #43242c;
+    --group: #333a47;
   }
 
   .dark {
@@ -38,9 +39,10 @@
     --member-farhan: #56708f;
     --member-rayhan: #842b3d;
     --member-fahry: #2c4a8a;
-    --member-yonatahan: #9a5545;
+    --member-yonathan: #9a5545;
     --member-fathir: #2f687c;
     --member-charles: #6a3945;
+    --group: #454e60;
   }
 
   @media (min-width: 768px) {
@@ -104,6 +106,17 @@
 
   .field {
     @apply h-[52px] md:h-[44px] rounded-control border border-ink-soft bg-page px-4 text-body text-ink placeholder:text-ink-soft placeholder:opacity-100;
+  }
+
+  /* Judul Beranda dipecah per huruf untuk animasi pembuka. */
+  .title-word {
+    display: inline-block;
+    white-space: nowrap;
+    clip-path: inset(-0.15em -0.1em -0.03em);
+  }
+
+  .title-letter {
+    display: inline-block;
   }
 
   /* Bidang warna milik anggota. Warnanya diisi lewat style --band. */

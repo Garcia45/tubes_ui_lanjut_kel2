@@ -22,14 +22,14 @@ async function triggerSimulation(mode) {
 
   if (mode === 'loading') {
     store.showToast('Simulasi API lambat selama 3 detik.', 'info', 3000)
-    await store.fetchPortfolioData({ simulateMode: 'loading', loadingDelayMs: 3000 })
-    store.showToast('Data berhasil dimuat kembali setelah simulasi loading.', 'success')
+    const done = await store.fetchPortfolioData({ simulateMode: 'loading', loadingDelayMs: 3000 })
+    if (done) store.showToast('Data berhasil dimuat kembali setelah simulasi loading.', 'success')
   } else if (mode === 'error') {
-    await store.fetchPortfolioData({ simulateMode: 'error' })
-    store.showToast('Simulasi error API aktif. Pilih "Coba Lagi" untuk memulihkan data.', 'error')
+    const done = await store.fetchPortfolioData({ simulateMode: 'error' })
+    if (done) store.showToast('Simulasi error API aktif. Pilih "Coba Lagi" untuk memulihkan data.', 'error')
   } else {
-    await store.fetchPortfolioData({ simulateMode: 'normal' })
-    store.showToast('Koneksi API dipulihkan ke mode normal.', 'success')
+    const done = await store.fetchPortfolioData()
+    if (done) store.showToast('Koneksi API dipulihkan ke mode normal.', 'success')
   }
 }
 </script>

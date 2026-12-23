@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="186 55 1560 1560">
+  <!-- Logo Kelompok 2. Warnanya mengikuti tema browser, supaya jelas di tab terang maupun gelap. -->
+  <style>
+    .kertas { fill: #161b26 }
+    .angka { fill: #fff }
+    .bayangan { fill: #8e97a6 }
+    @media (prefers-color-scheme: dark) {
+      .kertas { fill: #fff }
+      .angka { fill: #161b26 }
+    }
+  </style>
+  <defs>
+    <path id="kertas" d="M427 215 893 62 1499 176Q1512 190 1418 805C1418 870 1550 1150 1584 1176L1561 1554 395 1549 299 1298 390 917 299 694Z"/>
+  </defs>
+  <use href="#kertas" class="bayangan" x="49" y="55"/>
+  <use href="#kertas" class="kertas"/>
+  <path class="angka" d="M479 400C560 315 660 235 745 207 800 189 865 179 928 179 1150 179 1309 300 1309 530 1309 760 1160 945 938 1070 895 1095 912 1152 958 1152H1179A43 43 0 0 0 1222 1108 43 43 0 0 1 1265 1065H1309A43 43 0 0 1 1352 1108V1324A43 43 0 0 1 1309 1367H547A43 43 0 0 1 504 1324V1135Q504 1113 523 1102C650 1027 800 920 892 828 960 760 999 655 999 563 999 470 950 386 847 386 720 386 660 490 649 635A43 43 0 0 1 606 675H510A43 43 0 0 1 467 632V430Q467 412 479 400Z"/>
+</svg>

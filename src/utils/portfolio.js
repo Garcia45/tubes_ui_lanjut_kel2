@@ -3,8 +3,14 @@ export function memberBand(memberId) {
   return { '--band': `var(--member-${memberId}, var(--idle))` }
 }
 
-/** Warna proyek mengikuti pemiliknya, yaitu ID pertama di `memberIds`. */
+/** Proyek yang dikerjakan lebih dari satu anggota adalah proyek kelompok, tanpa satu pemilik. */
+export function isGroupProject(project) {
+  return (project?.memberIds?.length ?? 0) > 1
+}
+
+/** Proyek pribadi memakai warna pemiliknya, proyek kelompok memakai warna netral. */
 export function projectBand(project) {
+  if (isGroupProject(project)) return { '--band': 'var(--group)' }
   return memberBand(project?.memberIds?.[0])
 }
 
@@ -14,9 +20,9 @@ export function splitTitle(title = '') {
   return { name, subtitle: rest.join(' — ') }
 }
 
-/** Nama panggilan untuk judul seperti "Proyek Rayhan". */
-export function shortName(member) {
-  return member?.nickname || member?.name || ''
+/** JPG selalu punya latar, jadi fotonya mengisi penuh kotak. PNG transparan tidak. */
+export function hasFullPhoto(member) {
+  return /\.jpe?g$/i.test(member?.photo ?? '')
 }
 
 /**

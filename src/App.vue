@@ -1,5 +1,4 @@
 <script setup>
-import { onMounted } from 'vue'
 import { RouterView } from 'vue-router'
 import { usePortfolioStore } from '@/stores/usePortfolioStore'
 import AppNavbar from '@/components/layout/AppNavbar.vue'
@@ -8,12 +7,9 @@ import ToastNotification from '@/components/common/ToastNotification.vue'
 
 const store = usePortfolioStore()
 
-onMounted(() => {
-  store.initDarkMode()
-  if (store.members.length === 0 && !store.isLoading) {
-    store.fetchPortfolioData()
-  }
-})
+// Dijalankan sebelum halaman digambar, supaya mode gelap tidak didahului kedipan terang.
+store.initDarkMode()
+store.fetchPortfolioData()
 </script>
 
 <template>

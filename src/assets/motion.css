@@ -21,6 +21,12 @@
   }
 }
 
+@keyframes letter-up {
+  from {
+    transform: translateY(110%);
+  }
+}
+
 @keyframes sweep {
   from {
     clip-path: inset(0 100% 0 0);
@@ -28,24 +34,25 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* 1. Pembuka: judul muncul, lalu enam orang naik ke kotaknya. Jedanya makin rapat. */
-  .intro .intro-title,
-  .intro .intro-text {
-    animation: rise 600ms var(--ease-out) backwards;
+  /* 1. Pembuka: judul naik huruf demi huruf, lalu enam orang naik ke kotaknya. */
+  .intro .title-letter {
+    animation: letter-up 640ms var(--ease-out) backwards;
+    animation-delay: calc(var(--i) * 28ms);
   }
 
   .intro .intro-text {
-    animation-delay: 80ms;
+    animation: rise 600ms var(--ease-out) backwards;
+    animation-delay: 380ms;
   }
 
   .intro .figure {
     animation: figure-up 700ms var(--ease-out) backwards;
-    animation-delay: var(--delay, 0ms);
+    animation-delay: calc(var(--delay, 0ms) + 320ms);
   }
 
   .intro [data-testid='member-name'] {
     animation: rise 500ms var(--ease-out) backwards;
-    animation-delay: calc(var(--delay, 0ms) + 120ms);
+    animation-delay: calc(var(--delay, 0ms) + 440ms);
   }
 
   .intro [data-testid='member-card']:nth-child(2) {

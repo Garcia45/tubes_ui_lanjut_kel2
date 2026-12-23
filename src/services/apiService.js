@@ -2,11 +2,12 @@ import axios from 'axios'
 import { TEAM_MEMBERS } from '@/data/teamData'
 import { TEAM_PROJECTS } from '@/data/projectsData'
 
-export const API_BASE_URL = 'https://jsonplaceholder.typicode.com'
+const API_BASE_URL = 'https://jsonplaceholder.typicode.com'
 
-export const apiClient = axios.create({
+// Data tim ada di situs ini sendiri, jadi pengunjung tidak perlu menunggu API publik terlalu lama.
+const apiClient = axios.create({
   baseURL: API_BASE_URL,
-  timeout: 6000,
+  timeout: 3000,
   headers: {
     'Content-Type': 'application/json'
   }
@@ -15,7 +16,7 @@ export const apiClient = axios.create({
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 
 /**
- * Mengambil data portofolio tim (6 anggota & 6+ proyek) melalui layer service asinkron.
+ * Mengambil data portofolio tim melalui layer service asinkron.
  * Menggabungkan dataset terstruktur Kelompok 2 SI-23-02 dengan HTTP GET nyata ke
  * JSONPlaceholder Public API untuk memvalidasi siklus request-response, latency, dan error handling.
  *
@@ -23,7 +24,7 @@ const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
  * @param {'normal'|'loading'|'error'} [options.simulateMode='normal']
  * @param {number} [options.loadingDelayMs=2400]
  */
-export async function fetchPortfolioData({ simulateMode = 'normal', loadingDelayMs = 2400 } = {}) {
+async function fetchPortfolioData({ simulateMode = 'normal', loadingDelayMs = 2400 } = {}) {
   const startedAt = Date.now()
 
   if (simulateMode === 'error') {
@@ -60,10 +61,7 @@ export async function fetchPortfolioData({ simulateMode = 'normal', loadingDelay
 
   return {
     members: TEAM_MEMBERS.map((member) => ({ ...member })),
-    projects: TEAM_PROJECTS.map((project, index) => ({
-      ...project,
-      remoteSyncId: index + 1
-    })),
+    projects: TEAM_PROJECTS.map((project) => ({ ...project })),
     meta: {
       status: httpStatus === 200 ? 'synced' : 'fallback',
       httpStatus,
@@ -75,39 +73,6 @@ export async function fetchPortfolioData({ simulateMode = 'normal', loadingDelay
   }
 }
 
-/**
- * Mengirim pesan kolaborasi/kontak ke public endpoint JSONPlaceholder (POST /posts)
- * untuk mensimulasikan integrasi HTTP POST dengan payload terstruktur.
- */
-export async function submitContactMessage(payload) {
-  const body = {
-    title: `[SI-23-02 Collective] Pesan dari ${payload.name}`,
-    body: payload.message,
-    email: payload.email,
-    senderName: payload.name,
-    team: 'Kelompok 2 (SI-23-02)',
-    submittedAt: new Date().toISOString()
-  }
-
-  try {
-    const response = await apiClient.post('/posts', body)
-    return {
-      ok: true,
-      id: response.data?.id ?? Date.now(),
-      status: response.status || 201,
-      receivedAt: body.submittedAt
-    }
-  } catch (err) {
-    // Jika gagal koneksi karena offline, tetap kembalikan pesan error yang informatif
-    const message =
-      err?.code === 'ECONNABORTED'
-        ? 'Permintaan timeout. Silakan coba kirim ulang beberapa saat lagi.'
-        : 'Gagal mengirim pesan ke server API. Periksa koneksi internet Anda.'
-    throw new Error(message)
-  }
-}
-
 export default {
-  fetchPortfolioData,
-  submitContactMessage
+  fetchPortfolioData
 }

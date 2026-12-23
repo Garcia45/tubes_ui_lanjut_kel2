@@ -11,7 +11,7 @@ const routes = [
     name: 'home',
     component: HomeView,
     meta: {
-      title: 'SI-23-02 Collective (Team 02) — Team Portfolio & Project Showcase'
+      title: 'SI-23-02 Collective — Portofolio Kelompok 2'
     }
   },
   {
@@ -19,7 +19,7 @@ const routes = [
     name: 'projects',
     component: ProjectsView,
     meta: {
-      title: 'Proyek — Kelompok 2 (SI-23-02)'
+      title: 'Proyek — SI-23-02 Collective'
     }
   },
   {
@@ -27,7 +27,7 @@ const routes = [
     name: 'member-detail',
     component: MemberDetailView,
     meta: {
-      title: 'Profil Anggota — Kelompok 2 (SI-23-02)'
+      title: 'Profil Anggota — SI-23-02 Collective'
     }
   },
   {
@@ -35,7 +35,7 @@ const routes = [
     name: 'project-detail',
     component: ProjectDetailView,
     meta: {
-      title: 'Detail Proyek — Kelompok 2 (SI-23-02)'
+      title: 'Detail Proyek — SI-23-02 Collective'
     }
   },
   {

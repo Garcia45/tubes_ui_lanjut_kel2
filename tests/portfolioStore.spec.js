@@ -78,7 +78,7 @@ describe('usePortfolioStore', () => {
     expect(store.filteredProjects.every((p) => p.category === 'Web App')).toBe(true)
 
     // Filter searchQuery berdasarkan tech stack 'Pinia'
-    store.selectedCategory = 'All'
+    store.selectedCategory = 'Semua'
     store.searchQuery = 'Pinia'
     expect(store.filteredProjects).toHaveLength(1)
     expect(
@@ -106,14 +106,12 @@ describe('usePortfolioStore', () => {
     store.selectedCategory = 'Data'
     store.selectedMemberId = 'fathir'
     store.searchQuery = 'FastAPI'
-    expect(store.hasActiveFilters).toBe(true)
 
     store.resetFilters()
 
-    expect(store.selectedCategory).toBe('All')
+    expect(store.selectedCategory).toBe('Semua')
     expect(store.selectedMemberId).toBe('all')
     expect(store.searchQuery).toBe('')
-    expect(store.hasActiveFilters).toBe(false)
     expect(store.filteredProjects).toHaveLength(MOCK_PROJECTS.length)
   })
 
@@ -150,5 +148,36 @@ describe('usePortfolioStore', () => {
     store.initDarkMode()
 
     expect(store.isDarkMode).toBe(true)
+  })
+
+  it('tetap berjalan saat browser memblokir localStorage', () => {
+    const blocked = () => {
+      throw new Error('SecurityError')
+    }
+    vi.spyOn(Storage.prototype, 'getItem').mockImplementation(blocked)
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(blocked)
+
+    const store = usePortfolioStore()
+    store.initDarkMode()
+    expect(store.isDarkMode).toBe(false)
+    store.toggleDarkMode()
+    expect(store.isDarkMode).toBe(true)
+  })
+
+  it('hanya memakai hasil permintaan terakhir saat simulasi ditekan bertumpuk', async () => {
+    let finishFirst
+    vi.spyOn(apiService, 'fetchPortfolioData')
+      .mockImplementationOnce(() => new Promise((resolve) => (finishFirst = resolve)))
+      .mockRejectedValueOnce(new Error('HTTP 503'))
+
+    const store = usePortfolioStore()
+    const first = store.fetchPortfolioData({ simulateMode: 'loading' })
+    expect(await store.fetchPortfolioData({ simulateMode: 'error' })).toBe(true)
+
+    finishFirst({ members: TEAM_MEMBERS, projects: [], meta: { status: 'synced' } })
+    expect(await first).toBe(false)
+    expect(store.error).toBe('HTTP 503')
+    expect(store.apiMeta.status).toBe('error')
+    expect(store.isLoading).toBe(false)
   })
 })

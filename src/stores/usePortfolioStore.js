@@ -4,12 +4,30 @@ import { PROJECT_CATEGORIES } from '@/data/projectsData'
 
 const THEME_STORAGE_KEY = 'si2302-collective-theme'
 let toastTimer = null
+let latestRequest = 0
+
+// Sebagian browser memblokir localStorage. Situs harus tetap jalan, hanya tanpa mengingat tema.
+function readTheme() {
+  try {
+    return window.localStorage.getItem(THEME_STORAGE_KEY)
+  } catch {
+    return null
+  }
+}
+
+function saveTheme(value) {
+  try {
+    window.localStorage.setItem(THEME_STORAGE_KEY, value)
+  } catch {
+    // Tidak apa-apa: tema tetap berganti untuk kunjungan ini.
+  }
+}
 
 export const usePortfolioStore = defineStore('portfolio', {
   state: () => ({
     members: [],
     projects: [],
-    selectedCategory: 'All',
+    selectedCategory: 'Semua',
     selectedMemberId: 'all',
     searchQuery: '',
     isLoading: false,
@@ -27,8 +45,7 @@ export const usePortfolioStore = defineStore('portfolio', {
       source: '',
       latencyMs: null,
       syncedAt: null
-    },
-    simulationMode: 'normal'
+    }
   }),
 
   getters: {
@@ -39,7 +56,7 @@ export const usePortfolioStore = defineStore('portfolio', {
 
       return state.projects.filter((project) => {
         const matchesCategory =
-          state.selectedCategory === 'All' || project.category === state.selectedCategory
+          state.selectedCategory === 'Semua' || project.category === state.selectedCategory
 
         const matchesMember =
           !state.selectedMemberId ||
@@ -77,67 +94,60 @@ export const usePortfolioStore = defineStore('portfolio', {
     getProjectsByMemberId(state) {
       return (memberId) =>
         state.projects.filter((project) => project.memberIds.includes(memberId))
-    },
-
-    hasActiveFilters(state) {
-      return (
-        state.selectedCategory !== 'All' ||
-        (state.selectedMemberId !== 'all' && state.selectedMemberId !== '') ||
-        state.searchQuery.trim().length > 0
-      )
     }
   },
 
   actions: {
     initDarkMode() {
-      if (typeof window === 'undefined') return
       // Selalu mulai dari mode terang. Mode gelap hanya aktif kalau pengunjung memilihnya.
-      this.isDarkMode = window.localStorage.getItem(THEME_STORAGE_KEY) === 'dark'
+      this.isDarkMode = readTheme() === 'dark'
       this.applyThemeClass()
     },
 
     applyThemeClass() {
-      if (typeof document === 'undefined') return
       document.documentElement.classList.toggle('dark', this.isDarkMode)
     },
 
     toggleDarkMode() {
       this.isDarkMode = !this.isDarkMode
       this.applyThemeClass()
-      if (typeof window !== 'undefined') {
-        window.localStorage.setItem(THEME_STORAGE_KEY, this.isDarkMode ? 'dark' : 'light')
-      }
+      saveTheme(this.isDarkMode ? 'dark' : 'light')
     },
 
+    /**
+     * Kalau dipanggil lagi sebelum selesai, hanya panggilan terakhir yang dipakai.
+     * Mengembalikan false kalau hasilnya sudah tergantikan.
+     */
     async fetchPortfolioData(options = {}) {
-      const mode = options.simulateMode || 'normal'
-      this.simulationMode = mode
+      const request = ++latestRequest
       this.isLoading = true
       this.error = null
 
       try {
         const result = await apiService.fetchPortfolioData({
-          simulateMode: mode,
+          simulateMode: options.simulateMode,
           loadingDelayMs: options.loadingDelayMs
         })
+        if (request !== latestRequest) return false
         this.members = result.members
         this.projects = result.projects
         this.apiMeta = result.meta
-        this.simulationMode = 'normal'
       } catch (err) {
+        if (request !== latestRequest) return false
         this.error =
           err?.message || 'Terjadi kesalahan saat mengambil data portofolio. Silakan coba lagi.'
         this.apiMeta = {
           ...this.apiMeta,
           status: 'error'
         }
-      } finally {
-        this.isLoading = false
       }
+
+      this.isLoading = false
+      return true
     },
 
     resetFilters() {
-      this.selectedCategory = 'All'
+      this.selectedCategory = 'Semua'
       this.selectedMemberId = 'all'
       this.searchQuery = ''
     },
@@ -167,21 +177,6 @@ export const usePortfolioStore = defineStore('portfolio', {
         toastTimer = null
       }
       this.toast.show = false
-    },
-
-    async submitContactForm(payload) {
-      try {
-        const result = await apiService.submitContactMessage(payload)
-        this.showToast(
-          `Terima kasih ${payload.name}! Pesan kolaborasi Anda berhasil dikirim (Ref #${result.id}).`,
-          'success'
-        )
-        return result
-      } catch (err) {
-        const errorMessage = err?.message || 'Gagal mengirim pesan. Silakan coba kembali.'
-        this.showToast(errorMessage, 'error')
-        throw err
-      }
     }
   }
 })

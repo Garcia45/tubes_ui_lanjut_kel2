@@ -6,7 +6,7 @@ defineProps({
   },
   selectedCategory: {
     type: String,
-    default: 'All'
+    default: 'Semua'
   },
   selectedMemberId: {
     type: String,
@@ -14,7 +14,7 @@ defineProps({
   },
   categories: {
     type: Array,
-    default: () => ['All', 'Web App', 'UI/UX', 'Mobile', 'Data']
+    default: () => ['Semua', 'Web App', 'UI/UX', 'Mobile', 'Game', 'Data']
   },
   members: {
     type: Array,
