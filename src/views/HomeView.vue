@@ -8,7 +8,7 @@ import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { usePortfolioStore } from '@/stores/usePortfolioStore'
 import { TEAM_IDENTITY } from '@/data/teamData'
-import { memberBand } from '@/utils/portfolio'
+import { isGroupProject, memberBand } from '@/utils/portfolio'
 import SocialLink from '@/components/common/SocialLink.vue'
 import BaseButton from '@/components/common/BaseButton.vue'
 import SkeletonCard from '@/components/common/SkeletonCard.vue'
@@ -28,10 +28,14 @@ const selectedMember = computed(() => store.getMemberById(route.query.anggota))
 const selectedId = computed(() => selectedMember.value?.id ?? '')
 const selectedProjects = computed(() => store.getProjectsByMemberId(selectedId.value))
 
+// Satu proyek pribadi dari tiap anggota. Proyek kelompok ada di daftar anggota dan halaman Proyek.
 const featured = computed(() =>
   store.members.map((member) => ({
     member,
-    project: store.projects.find((project) => project.memberIds[0] === member.id) ?? null
+    project:
+      store.projects.find(
+        (project) => !isGroupProject(project) && project.memberIds[0] === member.id
+      ) ?? null
   }))
 )
 
@@ -149,7 +153,7 @@ const principles = [
               class="band px-margin py-4 md:flex md:min-h-24 md:items-center md:justify-between md:gap-10"
               :style="memberBand(member.id)"
             >
-              <p>Belum ada proyek</p>
+              <p>Belum ada proyek pribadi</p>
               <p class="mt-1 md:mt-0">{{ member.name }}</p>
             </div>
           </li>

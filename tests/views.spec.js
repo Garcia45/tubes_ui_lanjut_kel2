@@ -37,6 +37,11 @@ beforeEach(() => {
 })
 
 describe('Beranda', () => {
+  it('tidak menampilkan proyek kelompok di Proyek pilihan', async () => {
+    const { wrapper } = await open('/')
+    expect(wrapper.get('[data-testid="featured-list"]').text()).not.toContain('LiChick')
+  })
+
   it('menampilkan satu baris karya per anggota dan enam baris kontak', async () => {
     const { wrapper } = await open('/')
 
@@ -63,7 +68,7 @@ describe('Beranda', () => {
     expect(wrapper.get('[data-testid="member-role"]').text()).toBe('Lead Frontend Developer')
 
     const rows = wrapper.findAll('[data-testid="project-row"]').map((row) => row.text())
-    expect(rows).toHaveLength(7)
+    expect(rows).toHaveLength(TEAM_PROJECTS.filter((project) => project.memberIds.includes('fahry')).length)
     expect(rows.find((text) => text.includes('MakeU'))).toContain('Native Android Developer')
     expect(rows.find((text) => text.includes('Hospital'))).toContain('Backend & System Architect')
   })
@@ -75,13 +80,13 @@ describe('Beranda', () => {
     expect(button.attributes('href')).toBe('/member/fahry')
     expect(button.element.compareDocumentPosition(firstRow.element)).toBe(Node.DOCUMENT_POSITION_FOLLOWING)
 
-    const empty = (await open('/?anggota=farhan')).wrapper
-    expect(empty.get('[data-testid="profile-link"]').attributes('href')).toBe('/member/farhan')
+    const empty = (await open('/?anggota=charles')).wrapper
+    expect(empty.get('[data-testid="profile-link"]').attributes('href')).toBe('/member/charles')
     expect((await open('/')).wrapper.find('[data-testid="profile-link"]').exists()).toBe(false)
   })
 
   it('mengatakan apa adanya saat anggota belum punya proyek', async () => {
-    const { wrapper } = await open('/?anggota=farhan')
+    const { wrapper } = await open('/?anggota=charles')
     expect(wrapper.get('[data-testid="no-projects"]').text()).toBe('Belum ada proyek yang ditampilkan.')
   })
 })
@@ -98,17 +103,20 @@ describe('Halaman Proyek dan detail', () => {
     expect(wrapper.findAll('[data-testid="project-card"]')).toHaveLength(TEAM_PROJECTS.length)
   })
 
-  it.each(TEAM_PROJECTS)('membuka detail $id dan kembali ke anggota pemiliknya', async (project) => {
+  it.each(TEAM_PROJECTS)('membuka detail $id dan kembali ke pemiliknya atau ke daftar proyek', async (project) => {
     const { wrapper } = await open(`/project/${project.id}`)
 
     expect(wrapper.text()).toContain(project.summary)
     expect(wrapper.find('[data-testid="flow"]').exists()).toBe(true)
-    expect(wrapper.find(`a[href="/?anggota=${project.memberIds[0]}"]`).exists()).toBe(true)
+    const breadcrumb = wrapper.get('nav[aria-label="Breadcrumb"]')
+    const back = project.memberIds.length > 1 ? '/proyek' : `/?anggota=${project.memberIds[0]}`
+    expect(breadcrumb.find(`a[href="${back}"]`).exists()).toBe(true)
+    expect(breadcrumb.findAll('a')).toHaveLength(2)
   })
 
   it('menampilkan peran dan tugas kalau sudah diisi', async () => {
     store.projects = [
-      { ...TEAM_PROJECTS[0], contributions: { rayhan: { role: 'Peran Uji', tasks: ['Tugas uji'] } } }
+      { ...TEAM_PROJECTS[0], memberIds: ['rayhan'], contributions: { rayhan: { role: 'Peran Uji', tasks: ['Tugas uji'] } } }
     ]
     const { wrapper } = await open(`/project/${TEAM_PROJECTS[0].id}`)
     const work = wrapper.get('[data-testid="project-work"]').text()
@@ -117,6 +125,21 @@ describe('Halaman Proyek dan detail', () => {
     expect(work).toContain('Tugas uji')
     expect(work).toContain('Peran dan tanggung jawab')
     expect(work).not.toContain('Belum dicantumkan')
+  })
+
+  it('menampilkan LiChick di lima anggota yang mengerjakannya, tidak di Charles', async () => {
+    for (const { id } of TEAM_MEMBERS) {
+      const { wrapper } = await open(`/?anggota=${id}`)
+      const names = wrapper.findAll('[data-testid="project-row"]').map((row) => row.text())
+      expect(names.some((text) => text.includes('LiChick'))).toBe(id !== 'charles')
+    }
+  })
+
+  it('memakai warna netral untuk proyek kelompok dan warna pemilik untuk proyek pribadi', async () => {
+    const group = (await open('/project/lichick-preorder')).wrapper
+    expect(group.get('article').attributes('style')).toContain('var(--group)')
+    const solo = (await open('/project/makeu')).wrapper
+    expect(solo.get('article').attributes('style')).toContain('var(--member-fahry')
   })
 
   it('menyebut nama tiap kontributor hanya kalau proyeknya dikerjakan lebih dari satu anggota', async () => {

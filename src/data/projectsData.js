@@ -1,9 +1,10 @@
-export const PROJECT_CATEGORIES = ['All', 'Web App', 'UI/UX', 'Mobile', 'Data']
+export const PROJECT_CATEGORIES = ['All', 'Web App', 'UI/UX', 'Mobile', 'Game', 'Data']
 
 /**
  * Daftar proyek Kelompok 2 (SI-23-02).
  * Setiap anggota menambahkan proyek nyata mereka dengan mencantumkan ID anggota di `memberIds`.
- * ID pertama adalah pemiliknya dan menentukan warna proyek.
+ * Satu ID berarti proyek pribadi dan memakai warna anggota itu. Lebih dari satu ID berarti
+ * proyek kelompok, yang memakai warna netral dan tidak dianggap milik satu orang.
  *
  * `flow` menggambar cara kerja proyek. Pilih bentuk yang sesuai prosesnya:
  *   'stairs' untuk tahapan, 'line' untuk serah terima, 'box' untuk yang berjalan sendiri atau
@@ -122,7 +123,7 @@ export const TEAM_PROJECTS = [
     title: 'LiChick by LUCUIH — Platform Pre-Order Kuliner',
     category: 'Web App',
     year: '2026',
-    status: 'Pre-Order Web',
+    status: 'Proyek kelompok',
     summary:
       'Website pre-order kuliner Friesmoy & Macmoy berbasis Next.js App Router + TypeScript + Tailwind CSS v4 dengan pencatatan otomatis ke Google Sheets, bukti QRIS ke Google Drive, dan konfirmasi WhatsApp.',
     problem:
@@ -130,12 +131,14 @@ export const TEAM_PROJECTS = [
     solution:
       'Merancang web pre-order tanpa server backend terpisah menggunakan Next.js App Router, TypeScript, dan Google Apps Script yang menyinkronkan pesanan ke Google Sheets, menyimpan bukti bayar QRIS ke Google Drive, serta mengarahkan struk konfirmasi ke WhatsApp Admin.',
     techStack: ['Next.js', 'TypeScript', 'Tailwind CSS v4', 'Google Sheets API', 'Vercel'],
-    memberIds: ['rayhan'],
+    memberIds: ['farhan', 'rayhan', 'fahry', 'yonatahan', 'fathir'],
     features: [
       'Menu Highlight Stage interaktif untuk 4 varian menu (Friesmoy & Macmoy varian Gerah & Original).',
       'Drawer keranjang belanja dengan pelacakan kuota porsi global secara real-time.',
       'Alur pembayaran QRIS terintegrasi unggah bukti transfer otomatis tersimpan ke Google Drive.',
-      'Pencatatan pesanan otomatis ke Google Sheets serta konfirmasi struk langsung ke WhatsApp Admin.'
+      'Pencatatan pesanan otomatis ke Google Sheets serta konfirmasi struk langsung ke WhatsApp Admin.',
+      'Pelacakan status pesanan untuk pembeli, dari verifikasi pembayaran sampai selesai.',
+      'Dashboard admin dengan mode kasir, rekap dapur, dan ekspor Excel.'
     ],
     metrics: [
       { label: 'Framework', value: 'Next.js + TS' },
@@ -148,9 +151,17 @@ export const TEAM_PROJECTS = [
       steps: ['Google Sheets', 'Google Drive', 'WhatsApp']
     },
     contributions: {
-      rayhan: { role: '', tasks: [] }
+      fahry: {
+        role: 'Full-Stack Web Developer, proyek kelompok',
+        tasks: [
+          'Membangun ulang aplikasi dari Laravel ke Next.js App Router, TypeScript, dan Tailwind CSS.',
+          'Mengintegrasikan Google Sheets dan Google Drive untuk pencatatan pesanan dan bukti pembayaran QRIS.',
+          'Mengembangkan dashboard admin, mode kasir, pelacakan pesanan, dan ekspor Excel.',
+          'Menerapkan validasi harga dan kuota di server, pembatasan permintaan, dan header keamanan.'
+        ]
+      }
     },
-    demoUrl: '',
+    demoUrl: 'https://lichick.vercel.app/',
     repoUrl: 'https://github.com/Garcia45/lichick'
   },
   {
@@ -189,20 +200,25 @@ export const TEAM_PROJECTS = [
     id: 'makeu',
     title: 'MakeU — Android Personal Finance Application',
     category: 'Mobile',
-    year: '',
+    year: '2026',
     status: 'Android App',
     summary:
-      'Aplikasi keuangan pribadi native Android yang memindai struk belanja dengan CameraX dan ML Kit di perangkat, lalu mencatat transaksinya secara otomatis.',
-    techStack: ['Kotlin', 'Jetpack Compose', 'Material 3', 'MVVM', 'Room Database', 'DataStore', 'CameraX', 'ML Kit OCR'],
+      'Aplikasi keuangan pribadi native Android untuk mencatat transaksi lewat pindai struk, mengatur jatah bulanan per kategori, dan memantau kesehatan keuangan dalam satu skor.',
+    techStack: ['Kotlin', 'Jetpack Compose', 'Material 3', 'MVVM', 'Room Database', 'DataStore', 'CameraX', 'ML Kit OCR', 'Biometric', 'GitHub Actions'],
     memberIds: ['fahry'],
     features: [
-      'Pindai struk untuk mengambil total belanja.',
-      'Pengelolaan dompet dan target tabungan.',
-      'Rekapitulasi keuangan yang ikut berubah saat transaksi dicatat.'
+      'Pindai struk di perangkat untuk mengambil total belanja, lalu tinjau sebelum disimpan.',
+      'Jatah bulanan per kategori, dengan saran jatah dari kebiasaan belanja.',
+      'Skor kesehatan keuangan dari 0 sampai 100, lengkap dengan laporan jatah.',
+      'Beberapa dompet, transfer saldo, dan target tabungan.',
+      'Pengingat transaksi bulanan dan widget di layar utama.',
+      'Kunci aplikasi dengan biometrik atau PIN perangkat, serta cadangan data terenkripsi.',
+      'Ekspor riwayat ke Excel atau CSV, dan pilihan tema terang atau gelap.',
+      'Semua data tersimpan di perangkat, tanpa akses internet.'
     ],
     flow: {
       shape: 'stairs',
-      steps: ['Foto struk', 'Baca total', 'Catat transaksi', 'Rekap']
+      steps: ['Foto struk', 'Tinjau total', 'Catat transaksi', 'Skor keuangan']
     },
     contributions: {
       fahry: {
@@ -210,7 +226,9 @@ export const TEAM_PROJECTS = [
         tasks: [
           'Membangun aplikasi native dengan Kotlin, Jetpack Compose, Material 3, MVVM, Repository Pattern, dan Room Database.',
           'Mengintegrasikan CameraX dan ML Kit OCR untuk mengambil total belanja dari struk fisik.',
-          'Memverifikasi aplikasi dengan unit test dan Android lint.'
+          'Merancang perhitungan jatah, saran jatah, dan skor kesehatan keuangan.',
+          'Menerapkan kunci aplikasi, perlindungan layar, dan enkripsi AES-GCM untuk cadangan data.',
+          'Menyiapkan unit test, tes antarmuka di emulator, Android lint, dan pemeriksaan otomatis dengan GitHub Actions.'
         ]
       }
     },
@@ -283,6 +301,72 @@ export const TEAM_PROJECTS = [
     },
     demoUrl: '',
     repoUrl: ''
+  },
+  {
+    id: 'gaplek-pos-ronda',
+    title: 'Gaplek Pos Ronda — Game Domino Multiplayer di Roblox',
+    category: 'Game',
+    year: '2026',
+    status: 'Dalam pengembangan',
+    summary:
+      'Game domino gaplek untuk empat pemain dengan suasana pos ronda malam hari di kampung Indonesia, dimainkan dari sudut pandang orang pertama.',
+    techStack: ['Roblox Studio', 'Luau', 'Rojo'],
+    memberIds: ['fahry'],
+    features: [
+      'Mode 2 lawan 2 dan individu.',
+      'Bot tingkat mudah dan normal untuk mengisi kursi kosong.',
+      'Kartu 3D di atas meja, dengan tangan pemain yang terlihat bergerak.',
+      'Kartu lawan tidak pernah dikirim ke perangkat pemain lain.'
+    ],
+    flow: {
+      shape: 'line',
+      steps: ['Duduk', 'Pilih mode', 'Main', 'Hasil']
+    },
+    contributions: {
+      fahry: {
+        role: 'Game Designer & Developer, proyek individu',
+        tasks: [
+          'Menyusun aturan permainan, perhitungan skor, dan perilaku bot.',
+          'Mengembangkan permainan orang pertama dengan kartu 3D dan sinkronisasi antarpemain.',
+          'Menguji logika permainan dengan 30 kasus uji dan simulasi 20.000 ronde.'
+        ]
+      }
+    },
+    demoUrl: '',
+    repoUrl: ''
+  },
+  {
+    id: 'apple-inspired-design',
+    title: 'Apple-Inspired Design — Agent Skill untuk Desain Antarmuka',
+    category: 'UI/UX',
+    year: '2026',
+    status: 'Agent Skill',
+    summary:
+      'Skill untuk agen AI yang membantu merancang, meninjau, dan membangun antarmuka web dan mobile yang terinspirasi gaya Apple, dengan warna merek pengguna sendiri. Proyek ini tidak berafiliasi dengan Apple.',
+    techStack: ['Agent Skills', 'Python', 'Markdown', 'Design Tokens'],
+    memberIds: ['fahry'],
+    features: [
+      'Formulir awal tentang produk, warna, dan suasana sebelum desain dimulai.',
+      'Pembuat palet dari satu warna untuk CSS, Tailwind, SwiftUI, Compose, dan Flutter.',
+      'Penyesuaian kontras warna untuk mode terang dan gelap.',
+      'Panduan tipografi, tata letak, gerakan, aksesibilitas, dan daftar periksa.'
+    ],
+    flow: {
+      shape: 'line',
+      steps: ['Formulir', 'Palet', 'Desain', 'Tinjauan']
+    },
+    contributions: {
+      fahry: {
+        role: 'Creator & Maintainer, proyek individu',
+        tasks: [
+          'Menyusun panduan desain untuk iOS, Android, web, dashboard, dan materi promosi.',
+          'Membuat pembuat palet dan pemeriksa token dengan Python.',
+          'Merilis versi 2.0 dengan formulir awal dan kebebasan warna.'
+        ]
+      }
+    },
+    demoUrl: '',
+    repoUrl: 'https://github.com/raafisupremacy/apple-inspired-design-skill'
   },
   {
     id: 'ai-daily-journal',

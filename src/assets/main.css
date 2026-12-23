@@ -22,6 +22,7 @@
     --member-yonatahan: #8a4a3c;
     --member-fathir: #275566;
     --member-charles: #43242c;
+    --group: #333a47;
   }
 
   .dark {
@@ -41,6 +42,7 @@
     --member-yonatahan: #9a5545;
     --member-fathir: #2f687c;
     --member-charles: #6a3945;
+    --group: #454e60;
   }
 
   @media (min-width: 768px) {

@@ -1,6 +1,6 @@
 <script setup>
 import { computed } from 'vue'
-import { projectBand, splitTitle } from '@/utils/portfolio'
+import { isGroupProject, projectBand, splitTitle } from '@/utils/portfolio'
 import { morph } from '@/utils/motion'
 
 const props = defineProps({
@@ -8,7 +8,7 @@ const props = defineProps({
     type: Object,
     required: true
   },
-  /** Teks di sisi kanan. Bawaannya kategori dan tahun, kalau ada. */
+  /** Teks di sisi kanan. Bawaannya "Proyek kelompok" atau kategorinya, lalu tahun kalau ada. */
   note: {
     type: String,
     default: ''
@@ -16,6 +16,7 @@ const props = defineProps({
 })
 
 const heading = computed(() => splitTitle(props.project.title))
+const kind = computed(() => (isGroupProject(props.project) ? 'Proyek kelompok' : props.project.category))
 </script>
 
 <template>
@@ -32,7 +33,7 @@ const heading = computed(() => splitTitle(props.project.title))
       {{ heading.name }}
     </span>
     <span class="mt-1 block md:mt-0 md:shrink-0 md:text-right">
-      {{ note || [project.category, project.year].filter(Boolean).join(', ') }}
+      {{ note || [kind, project.year].filter(Boolean).join(', ') }}
     </span>
   </RouterLink>
 </template>

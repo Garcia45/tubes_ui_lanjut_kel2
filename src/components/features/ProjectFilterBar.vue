@@ -14,7 +14,7 @@ defineProps({
   },
   categories: {
     type: Array,
-    default: () => ['All', 'Web App', 'UI/UX', 'Mobile', 'Data']
+    default: () => ['All', 'Web App', 'UI/UX', 'Mobile', 'Game', 'Data']
   },
   members: {
     type: Array,

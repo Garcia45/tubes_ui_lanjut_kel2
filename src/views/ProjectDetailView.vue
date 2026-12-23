@@ -2,7 +2,7 @@
 import { computed, watchEffect } from 'vue'
 import { useRoute } from 'vue-router'
 import { usePortfolioStore } from '@/stores/usePortfolioStore'
-import { projectBand, splitTitle } from '@/utils/portfolio'
+import { isGroupProject, projectBand, splitTitle } from '@/utils/portfolio'
 import { morph } from '@/utils/motion'
 import SkeletonCard from '@/components/common/SkeletonCard.vue'
 import ErrorState from '@/components/common/ErrorState.vue'
@@ -17,9 +17,11 @@ const heading = computed(() => splitTitle(project.value?.title))
 const contributors = computed(() =>
   (project.value?.memberIds ?? []).map((id) => store.getMemberById(id)).filter(Boolean)
 )
-const owner = computed(() => contributors.value[0] ?? null)
+const isGroup = computed(() => isGroupProject(project.value))
+/** Pemilik proyek pribadi. Proyek kelompok tidak punya satu pemilik. */
+const owner = computed(() => (isGroup.value ? null : (contributors.value[0] ?? null)))
 
-/** Peran dan tugas tiap kontributor. Yang belum mengisi tetap disebut apa adanya. */
+/** Peran dan tugas tiap kontributor. */
 const work = computed(() =>
   contributors.value.map((member) => {
     const entry = project.value.contributions?.[member.id]
@@ -27,9 +29,13 @@ const work = computed(() =>
   })
 )
 
+/** Yang belum mengisi disebut bersama di bawah, supaya tidak berulang untuk tiap nama. */
+const filled = computed(() => work.value.filter(({ role, tasks }) => role || tasks.length))
+const unfilled = computed(() => work.value.filter(({ role, tasks }) => !role && !tasks.length))
+
 const nextProject = computed(() => {
-  if (!owner.value) return null
-  const list = store.getProjectsByMemberId(owner.value.id)
+  if (!project.value) return null
+  const list = owner.value ? store.getProjectsByMemberId(owner.value.id) : store.projects
   if (list.length < 2) return null
   const index = list.findIndex((item) => item.id === project.value.id)
   return list[(index + 1) % list.length]
@@ -54,6 +60,9 @@ watchEffect(() => {
               {{ owner.name }}
             </RouterLink>
           </li>
+          <li v-else class="before:mr-2 before:content-['/']">
+            <RouterLink :to="{ name: 'projects' }" class="text-link">Proyek</RouterLink>
+          </li>
           <li aria-current="page" class="before:mr-2 before:content-['/']">{{ heading.name }}</li>
         </ol>
       </nav>
@@ -76,13 +85,16 @@ watchEffect(() => {
         <section class="reveal" data-testid="project-work">
           <h2 class="mb-4 text-heading-md">Peran dan tanggung jawab</h2>
           <div class="space-y-8">
-            <div v-for="{ member, role, tasks } in work" :key="member.id">
-              <p v-if="work.length > 1" class="text-ink-soft">{{ member.name }}</p>
+            <div v-for="{ member, role, tasks } in filled" :key="member.id">
+              <p v-if="isGroup" class="text-ink-soft">{{ member.name }}</p>
               <p v-if="role" class="mb-3 font-semibold">{{ role }}</p>
               <ul v-if="tasks.length" class="space-y-3">
                 <li v-for="task in tasks" :key="task"><p>{{ task }}</p></li>
               </ul>
-              <p v-if="!role && !tasks.length" class="text-ink-soft">Belum dicantumkan.</p>
+            </div>
+            <div v-if="unfilled.length" class="text-ink-soft">
+              <p v-if="isGroup">{{ unfilled.map(({ member }) => member.name).join(', ') }}</p>
+              <p>Belum dicantumkan.</p>
             </div>
           </div>
         </section>
