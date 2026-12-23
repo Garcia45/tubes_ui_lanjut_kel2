@@ -6,6 +6,7 @@ import { hasFullPhoto, memberBand } from '@/utils/portfolio'
 import { morph } from '@/utils/motion'
 import SocialLink from '@/components/common/SocialLink.vue'
 import MemberFigure from '@/components/common/MemberFigure.vue'
+import BackButton from '@/components/common/BackButton.vue'
 import SkeletonCard from '@/components/common/SkeletonCard.vue'
 import ErrorState from '@/components/common/ErrorState.vue'
 import ProjectRow from '@/components/features/ProjectRow.vue'
@@ -33,6 +34,7 @@ watchEffect(() => {
       :style="morph('anggota', member.id)"
     >
       <div class="flex flex-col md:col-span-7 md:pb-14">
+        <BackButton :fallback="{ path: '/', hash: '#tim' }" class="mb-2 mt-2 md:mt-0" />
         <nav aria-label="Breadcrumb" class="text-small">
           <ol class="flex flex-wrap items-center gap-x-2">
             <li><RouterLink to="/" class="text-link">Beranda</RouterLink></li>

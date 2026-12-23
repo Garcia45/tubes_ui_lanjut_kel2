@@ -37,6 +37,24 @@ beforeEach(() => {
   store.projects = TEAM_PROJECTS
 })
 
+describe('Tombol kembali', () => {
+  it.each([
+    ['/proyek', '/'],
+    ['/project/makeu', '/proyek'],
+    ['/member/fahry', '/#tim']
+  ])('ada di %s', async (path, fallback) => {
+    const { wrapper } = await open(path)
+    const button = wrapper.get('[data-testid="back-button"]')
+    expect(button.text()).toBe('Kembali')
+    expect(button.attributes('href')).toBe(fallback)
+  })
+
+  it('tidak ada di Beranda', async () => {
+    const { wrapper } = await open('/')
+    expect(wrapper.find('[data-testid="back-button"]').exists()).toBe(false)
+  })
+})
+
 describe('Beranda', () => {
   it('tidak menampilkan proyek kelompok di Proyek pilihan', async () => {
     const { wrapper } = await open('/')
@@ -60,7 +78,9 @@ describe('Beranda', () => {
     expect(router.currentRoute.value.query.anggota).toBe('rayhan')
     const panel = wrapper.get('[data-testid="selected-member"]')
     expect(panel.get('[data-testid="member-role"]').text()).toBe(TEAM_MEMBERS[1].role)
-    expect(panel.findAll('[data-testid="project-row"]')).toHaveLength(4)
+    expect(panel.findAll('[data-testid="project-row"]')).toHaveLength(
+      TEAM_PROJECTS.filter((project) => project.memberIds.includes('rayhan')).length
+    )
     expect(panel.text()).not.toContain(TEAM_MEMBERS[1].nim)
   })
 

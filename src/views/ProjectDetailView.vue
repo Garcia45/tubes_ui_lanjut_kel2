@@ -4,6 +4,7 @@ import { useRoute } from 'vue-router'
 import { usePortfolioStore } from '@/stores/usePortfolioStore'
 import { isGroupProject, projectBand, splitTitle } from '@/utils/portfolio'
 import { morph } from '@/utils/motion'
+import BackButton from '@/components/common/BackButton.vue'
 import SkeletonCard from '@/components/common/SkeletonCard.vue'
 import ErrorState from '@/components/common/ErrorState.vue'
 import FlowDiagram from '@/components/common/FlowDiagram.vue'
@@ -52,6 +53,7 @@ watchEffect(() => {
 
   <article v-else-if="project" :key="project.id" :style="projectBand(project)">
     <header class="band px-margin pb-10 pt-3 md:pb-14 md:pt-6" :style="morph('proyek', project.id)">
+      <BackButton :fallback="{ name: 'projects' }" class="mb-2 mt-2 md:mt-0" />
       <nav aria-label="Breadcrumb" class="text-small">
         <ol class="flex flex-wrap items-center gap-x-2">
           <li><RouterLink to="/" class="text-link">Beranda</RouterLink></li>
