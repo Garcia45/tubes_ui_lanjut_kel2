@@ -48,7 +48,7 @@ export const TEAM_MEMBERS = [
     linkedin: 'https://linkedin.com/in/rayhan-garcia-si2302',
     email: 'rayhan.garcia@si2302-team02.id',
     instagram: 'https://www.instagram.com/',
-    photo: ''
+    photo: '/foto/rayhan.webp'
   },
   {
     id: 'fahry',
