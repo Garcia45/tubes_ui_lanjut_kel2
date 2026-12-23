@@ -1,4 +1,5 @@
-import { createRouter, createWebHistory } from 'vue-router'
+import { createRouter, createWebHistory, START_LOCATION } from 'vue-router'
+import { getScrollBeforeReload, sectionSelector } from '@/utils/scroll'
 import HomeView from '@/views/HomeView.vue'
 import ProjectsView from '@/views/ProjectsView.vue'
 import MemberDetailView from '@/views/MemberDetailView.vue'
@@ -52,11 +53,16 @@ const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes,
   scrollBehavior(to, from, savedPosition) {
+    // Refresh tidak boleh memindahkan pembaca, walau alamatnya berisi #kontak.
+    const beforeReload = from === START_LOCATION && getScrollBeforeReload()
+    if (beforeReload) {
+      return beforeReload
+    }
     if (savedPosition) {
       return savedPosition
     }
     if (to.hash) {
-      return { el: to.hash, behavior: 'smooth' }
+      return { el: sectionSelector(to.hash), behavior: 'smooth' }
     }
     // Memilih anggota hanya mengubah query di Beranda, jadi posisi gulir tidak boleh bergeser.
     if (to.path === from.path) {

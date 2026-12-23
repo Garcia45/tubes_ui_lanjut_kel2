@@ -70,7 +70,7 @@ const principles = [
 
 <template>
   <div>
-    <section id="tim" aria-labelledby="judul-beranda" :class="{ intro: showIntro }">
+    <section id="bagian-tim" aria-labelledby="judul-beranda" :class="{ intro: showIntro }">
       <div class="px-margin pb-6 pt-3 md:pb-8 md:pt-6">
         <h1 id="judul-beranda" class="text-title" aria-label="SI-23-02 Collective">
           <template v-for="(word, w) in titleWords" :key="w">
@@ -199,7 +199,7 @@ const principles = [
     </section>
 
     <section
-      id="kontak"
+      id="bagian-kontak"
       class="px-margin pb-14 pt-20 lg:grid lg:grid-cols-12 lg:gap-10"
       aria-labelledby="judul-kontak"
     >

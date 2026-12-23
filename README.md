@@ -21,7 +21,7 @@ Website **Team Portfolio & Project Showcase** resmi **Kelompok 2 — Kelas SI-23
 - **Daftar Kontak** enam anggota: GitHub, LinkedIn, Email, dan Instagram.
 - **Dark/Light Mode** tersimpan di `localStorage`, dan tampilan menyesuaikan HP, tablet, serta laptop.
 - **Panel Demo Presentasi di Footer** (*Simulasi Loading / Error API*) untuk menunjukkan `SkeletonCard`, `ErrorState`, dan tombol **Coba Lagi** saat presentasi.
-- **Tes otomatis** dengan Vitest & Vue Test Utils (**73/73 lulus**).
+- **Tes otomatis** dengan Vitest & Vue Test Utils (**77/77 lulus**).
 - **Dokumentasi:** [`docs/PRD.md`](docs/PRD.md), [`docs/PITCH_DECK_OUTLINE.md`](docs/PITCH_DECK_OUTLINE.md), [`docs/PANDUAN_BELAJAR.md`](docs/PANDUAN_BELAJAR.md), dan aturan desain di [`DESIGN.md`](DESIGN.md).
 
 ## Menjalankan Proyek Secara Lokal
