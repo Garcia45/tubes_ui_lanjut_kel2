@@ -9,9 +9,9 @@ export const TEAM_IDENTITY = {
 /**
  * Enam anggota Kelompok 2. Urutan di sini menentukan urutan di Beranda.
  *
- * `photo`: simpan foto kotak 1:1 di `public/foto/`, lalu isi path-nya. PNG berlatar transparan
- * ('/foto/farhan.png') berdiri di atas warna anggota; JPG ('/foto/farhan.jpg') mengisi penuh
- * kotaknya. Selama kosong, yang tampil adalah siluet.
+ * `photo`: hapus latar fotonya, simpan sebagai PNG atau WebP transparan di `public/foto/`, lalu
+ * isi path-nya, misalnya '/foto/farhan.png'. Potong pas di bahu, supaya orangnya berdiri di atas
+ * warna anggota. Selama kosong, yang tampil adalah siluet.
  */
 export const TEAM_MEMBERS = [
   {
@@ -66,7 +66,7 @@ export const TEAM_MEMBERS = [
     github: 'https://github.com/raafisupremacy',
     linkedin: 'https://www.linkedin.com/in/muhamad-fahry-ar-raafi-26a5a62b7',
     email: 'fahryraafi@gmail.com',
-    photo: '/foto/fahry.jpg'
+    photo: '/foto/fahry.webp'
   },
   {
     id: 'yonatahan',

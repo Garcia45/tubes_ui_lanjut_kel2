@@ -359,7 +359,7 @@ There is none. No shadows, blur, glass or layered panels. Areas are separated by
 ## Shapes
 
 - Photo boxes and bands have square corners and touch their neighbours. Bands reach both screen edges.
-- Photos are cut out, 1:1, and end at the bottom edge of their box. They have no frame.
+- Photos are cut out and end at the bottom edge of their box. They have no frame.
 - Buttons, fields, notifications and the simulation panel have 4px corners.
 - Flow lines are 2px white with small open arrowheads. No other decorative shapes are used.
 
@@ -394,7 +394,7 @@ Motion explains what just happened: who was picked, and where a page came from. 
 - **Member role:** the role at 46px condensed directly under the row, with the number of projects on the same line. NIM and bio are on the profile page only.
 - **Project detail:** opens from a project row. The order is fixed: what the website is about, what this member did (role and tasks), problem, solution, main features, then the flow. The breadcrumb leads back to the home page with the member still selected.
 - **Project row:** one link, 84px tall. Title on the left; owner or "Kategori, Tahun" on the right. Rows of the same colour are separated by a 2px line in the page colour. A member without projects gets one sentence instead of rows.
-- **Member photo:** one person, facing the camera, from head to chest, 1:1. A cut-out PNG stands on the member's colour; a JPG with its own dark background fills the whole box. All six use the same distance, camera height and light. Until a photo exists, use the flat `#DFE4EB` silhouette.
+- **Member photo:** one person, facing the camera, from head to chest. The background is removed (PNG or WebP), so the person stands on the member's colour, and the image ends at the shoulders. A JPG keeps its own background and fills the whole box, so use it only as a stopgap. All six use the same distance, camera height and light. Until a photo exists, use the flat `#DFE4EB` silhouette.
 - **Project band:** the whole band leads to the project page. It holds the title, subtitle, technologies as comma-separated text, contributor, "Baca Detail" and the flow. On hover the title moves 12px to the right.
 - **Flow:** the shape follows the project's real process. Use a staircase for stages, a straight line for a handover, a closed rectangle for something that works on its own or offline, and a split for one source with several destinations. Neighbouring projects should not share a shape. Screen readers get the same flow as an ordered list.
 - **Placeholder project:** until a project has real content, use "Judul Proyek", "Deskripsi Singkat" and "Langkah 1", never an invented project.
