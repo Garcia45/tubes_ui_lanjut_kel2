@@ -1,6 +1,6 @@
 <script setup>
 import MemberFigure from '@/components/common/MemberFigure.vue'
-import { memberBand } from '@/utils/portfolio'
+import { hasFullPhoto, memberBand } from '@/utils/portfolio'
 import { morph } from '@/utils/motion'
 
 defineProps({
@@ -39,8 +39,8 @@ const emit = defineEmits(['select'])
     >
       <MemberFigure
         :member="member"
-        class="figure absolute inset-x-0 bottom-0 mx-auto h-[88%] w-full"
-        :class="{ 'is-selected': isSelected }"
+        class="figure absolute inset-x-0 bottom-0 mx-auto w-full"
+        :class="[hasFullPhoto(member) ? 'h-full' : 'h-[88%]', { 'is-selected': isSelected }]"
         :style="isSelected && morph('orang', member.id, 'morph-figure')"
       />
     </span>

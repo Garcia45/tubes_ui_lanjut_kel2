@@ -9,8 +9,9 @@ export const TEAM_IDENTITY = {
 /**
  * Enam anggota Kelompok 2. Urutan di sini menentukan urutan di Beranda.
  *
- * `photo`: simpan foto kotak 1:1 berlatar transparan di `public/foto/`, lalu isi path-nya,
- * misalnya '/foto/farhan.png'. Selama kosong, yang tampil adalah siluet.
+ * `photo`: simpan foto kotak 1:1 di `public/foto/`, lalu isi path-nya. PNG berlatar transparan
+ * ('/foto/farhan.png') berdiri di atas warna anggota; JPG ('/foto/farhan.jpg') mengisi penuh
+ * kotaknya. Selama kosong, yang tampil adalah siluet.
  */
 export const TEAM_MEMBERS = [
   {
@@ -54,18 +55,18 @@ export const TEAM_MEMBERS = [
     nickname: 'Fahry',
     name: 'Muhamad Fahry Ar Raafi',
     nim: '102042330159',
-    role: 'Lead Frontend Developer',
-    bio: 'Mengarsiteki fondasi Vue 3 Composition API dan membangun pustaka komponen modular yang reusable, aksesibel, dan mudah dipelihara oleh seluruh tim frontend.',
-    skills: ['Vue 3', 'Composition API', 'Reusable Components', 'Tailwind CSS', 'Vite'],
+    role: 'Full-Stack Web & Mobile Developer',
+    bio: 'Mahasiswa Sistem Informasi Telkom University dan Web Developer bersertifikat BNSP, dengan pengalaman membangun dashboard data full-stack, aplikasi Android native, dan produk web mobile-first.',
+    skills: ['Next.js & React', 'TypeScript', 'Laravel & PHP', 'Kotlin & Jetpack Compose', 'PostgreSQL & MySQL', 'REST API', 'Visualisasi Data', 'Playwright & PHPUnit'],
     contributions: [
       'Membangun komponen inti reusable: BaseButton, SkeletonCard, ErrorState, EmptyState, dan ToastNotification.',
       'Mengembangkan komponen fitur MemberCard, ProjectCard, dan ProjectFilterBar.',
       'Menjaga standar arsitektur komponen, props contract, dan performa rendering Vue 3.'
     ],
-    github: 'https://github.com/Garcia45/tubes_ui_lanjut_kel2',
-    linkedin: 'https://linkedin.com/in/fahry-arraafi-si2302',
-    email: 'fahry.arraafi@si2302-team02.id',
-    photo: ''
+    github: 'https://github.com/raafisupremacy',
+    linkedin: 'https://www.linkedin.com/in/muhamad-fahry-ar-raafi-26a5a62b7',
+    email: 'fahryraafi@gmail.com',
+    photo: '/foto/fahry.jpg'
   },
   {
     id: 'yonatahan',

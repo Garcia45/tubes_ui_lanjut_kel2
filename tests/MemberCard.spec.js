@@ -23,6 +23,14 @@ describe('MemberCard.vue', () => {
     expect(wrapper.get('img').attributes('src')).toBe('/foto/rayhan.png')
   })
 
+  it('foto JPG mengisi penuh kotak, PNG transparan berdiri di atas warnanya', async () => {
+    const wrapper = mount(MemberCard, { props: { member: { ...sampleMember, photo: '/foto/a.jpg' } } })
+    expect(wrapper.get('img').classes()).toContain('h-full')
+
+    await wrapper.setProps({ member: { ...sampleMember, photo: '/foto/a.png' } })
+    expect(wrapper.get('img').classes()).not.toContain('h-full')
+  })
+
   it('mengirimkan event select dengan data anggota saat diklik', async () => {
     const wrapper = mount(MemberCard, { props: { member: sampleMember } })
 

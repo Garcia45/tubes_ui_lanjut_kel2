@@ -2,7 +2,7 @@
 import { computed, watchEffect } from 'vue'
 import { useRoute } from 'vue-router'
 import { usePortfolioStore } from '@/stores/usePortfolioStore'
-import { memberBand, shortName } from '@/utils/portfolio'
+import { hasFullPhoto, memberBand, shortName } from '@/utils/portfolio'
 import { morph } from '@/utils/motion'
 import MemberFigure from '@/components/common/MemberFigure.vue'
 import SkeletonCard from '@/components/common/SkeletonCard.vue'
@@ -49,7 +49,12 @@ watchEffect(() => {
         </div>
       </div>
       <div class="mt-8 flex items-end justify-center md:col-span-5 md:mt-0">
-        <MemberFigure :member="member" :style="morph('orang', member.id, 'morph-figure')" class="h-64 w-auto fill-[var(--figure)] md:h-[380px] md:w-full" />
+        <MemberFigure
+          :member="member"
+          :style="morph('orang', member.id, 'morph-figure')"
+          class="h-64 fill-[var(--figure)] md:h-[380px]"
+          :class="hasFullPhoto(member) ? 'aspect-square' : 'w-auto md:w-full'"
+        />
       </div>
     </header>
 

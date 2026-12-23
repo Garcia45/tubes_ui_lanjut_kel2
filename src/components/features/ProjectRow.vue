@@ -8,7 +8,7 @@ const props = defineProps({
     type: Object,
     required: true
   },
-  /** Teks di sisi kanan. Bawaannya kategori dan tahun. */
+  /** Teks di sisi kanan. Bawaannya kategori dan tahun, kalau ada. */
   note: {
     type: String,
     default: ''
@@ -32,7 +32,7 @@ const heading = computed(() => splitTitle(props.project.title))
       {{ heading.name }}
     </span>
     <span class="mt-1 block md:mt-0 md:shrink-0 md:text-right">
-      {{ note || `${project.category}, ${project.year}` }}
+      {{ note || [project.category, project.year].filter(Boolean).join(', ') }}
     </span>
   </RouterLink>
 </template>

@@ -19,6 +19,11 @@ export function shortName(member) {
   return member?.nickname || member?.name || ''
 }
 
+/** JPG selalu punya latar, jadi fotonya mengisi penuh kotak. PNG transparan tidak. */
+export function hasFullPhoto(member) {
+  return /\.jpe?g$/i.test(member?.photo ?? '')
+}
+
 /**
  * Buka bagian tertentu di Beranda. Kalau alamatnya sudah sama, router tidak menggulir lagi,
  * jadi digulir langsung.

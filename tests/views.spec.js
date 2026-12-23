@@ -58,8 +58,8 @@ describe('Beranda', () => {
   })
 
   it('mengatakan apa adanya saat anggota belum punya proyek', async () => {
-    const { wrapper } = await open('/?anggota=fahry')
-    expect(wrapper.get('[data-testid="no-projects"]').text()).toBe('Fahry belum menambahkan proyek.')
+    const { wrapper } = await open('/?anggota=farhan')
+    expect(wrapper.get('[data-testid="no-projects"]').text()).toBe('Farhan belum menambahkan proyek.')
   })
 })
 
@@ -93,6 +93,15 @@ describe('Halaman Proyek dan detail', () => {
     expect(work).toContain('Peran Uji')
     expect(work).toContain('Tugas uji')
     expect(work).not.toContain('belum menuliskan')
+  })
+
+  it('menyembunyikan tahun, masalah, dan solusi yang belum diisi', async () => {
+    store.projects = [{ ...TEAM_PROJECTS[0], year: '', problem: '', solution: '' }]
+    const detail = (await open(`/project/${TEAM_PROJECTS[0].id}`)).wrapper.text()
+    ;['Tahun', 'Masalah', 'Solusi'].forEach((label) => expect(detail).not.toContain(label))
+
+    const { wrapper } = await open('/?anggota=rayhan')
+    expect(wrapper.get('[data-testid="project-row"]').text()).toMatch(/Web App$/)
   })
 
   it('memberi tahu saat proyek atau anggota tidak ditemukan', async () => {

@@ -84,11 +84,11 @@ watchEffect(() => {
           </p>
         </section>
 
-        <section class="reveal">
+        <section v-if="project.problem" class="reveal">
           <h2 class="mb-4 text-heading-md">Masalah</h2>
           <p>{{ project.problem }}</p>
         </section>
-        <section class="reveal">
+        <section v-if="project.solution" class="reveal">
           <h2 class="mb-4 text-heading-md">Solusi</h2>
           <p>{{ project.solution }}</p>
         </section>
@@ -107,7 +107,7 @@ watchEffect(() => {
               <dt class="text-ink-soft">Kategori</dt>
               <dd>{{ project.category }}</dd>
             </div>
-            <div>
+            <div v-if="project.year">
               <dt class="text-ink-soft">Tahun</dt>
               <dd>{{ project.year }}</dd>
             </div>

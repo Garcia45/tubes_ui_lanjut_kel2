@@ -9,6 +9,7 @@ export const PROJECT_CATEGORIES = ['All', 'Web App', 'UI/UX', 'Mobile', 'Data']
  *   'stairs' untuk tahapan, 'line' untuk serah terima, 'box' untuk yang berjalan sendiri atau
  *   offline, dan 'split' untuk satu sumber (`source`) ke beberapa tujuan (`steps`).
  * `contributions` berisi peran dan tugas tiap anggota di proyek itu.
+ * `year`, `problem`, `solution`, `demoUrl`, dan `repoUrl` boleh kosong; bagiannya tidak ditampilkan.
  */
 export const TEAM_PROJECTS = [
   {
@@ -151,5 +152,231 @@ export const TEAM_PROJECTS = [
     },
     demoUrl: '',
     repoUrl: 'https://github.com/Garcia45/lichick'
+  },
+  {
+    id: 'traffic-performance',
+    title: 'Traffic Performance — KPI Web Dashboard',
+    category: 'Data',
+    year: '2026',
+    status: 'Web Dashboard',
+    summary:
+      'Dashboard interaktif full-stack untuk memantau performa trafik bulanan dan pencapaian KPI lintas proyek, segmen, layanan, dan kategori, dengan data yang ditarik otomatis dari Google Sheets.',
+    techStack: ['Next.js', 'TypeScript', 'Laravel', 'PHP', 'REST API', 'Google Sheets'],
+    memberIds: ['fahry'],
+    features: [
+      'Analisis Year-to-Date (YTD) dan Month-over-Month (MoM).',
+      'Perankingan proyek, filter interaktif, pencarian, sorting, dan pagination.',
+      'Sinkronisasi otomatis tiap 60 detik, dengan refresh manual.'
+    ],
+    flow: {
+      shape: 'line',
+      steps: ['Google Sheets', 'Laravel API', 'Dashboard']
+    },
+    contributions: {
+      fahry: {
+        role: 'Full-Stack Web Developer, proyek solo',
+        tasks: [
+          'Membangun pipeline Laravel API untuk menarik, membersihkan, dan mengagregasi data Google Sheets.',
+          'Mengimplementasikan analisis YTD dan MoM, perankingan proyek, filter, pencarian, dan caching.',
+          'Menyiapkan penanganan error dan pengujian backend API.'
+        ]
+      }
+    },
+    demoUrl: 'https://traffic-performance-web.vercel.app/',
+    repoUrl: ''
+  },
+  {
+    id: 'makeu',
+    title: 'MakeU — Android Personal Finance Application',
+    category: 'Mobile',
+    year: '',
+    status: 'Android App',
+    summary:
+      'Aplikasi keuangan pribadi native Android yang memindai struk belanja dengan CameraX dan ML Kit di perangkat, lalu mencatat transaksinya secara otomatis.',
+    techStack: ['Kotlin', 'Jetpack Compose', 'Material 3', 'MVVM', 'Room Database', 'DataStore', 'CameraX', 'ML Kit OCR'],
+    memberIds: ['fahry'],
+    features: [
+      'Pindai struk untuk mengambil total belanja.',
+      'Pengelolaan dompet dan target tabungan.',
+      'Rekapitulasi keuangan yang ikut berubah saat transaksi dicatat.'
+    ],
+    flow: {
+      shape: 'stairs',
+      steps: ['Foto struk', 'Baca total', 'Catat transaksi', 'Rekap']
+    },
+    contributions: {
+      fahry: {
+        role: 'Native Android Developer, proyek solo',
+        tasks: [
+          'Membangun aplikasi native dengan Kotlin, Jetpack Compose, Material 3, MVVM, Repository Pattern, dan Room Database.',
+          'Mengintegrasikan CameraX dan ML Kit OCR untuk mengambil total belanja dari struk fisik.',
+          'Memverifikasi aplikasi dengan unit test dan Android lint.'
+        ]
+      }
+    },
+    demoUrl: '',
+    repoUrl: ''
+  },
+  {
+    id: 'itungin',
+    title: 'Itungin — Mobile-First Split Bill Platform',
+    category: 'Web App',
+    year: '',
+    status: 'Web Platform',
+    summary:
+      'Aplikasi web pembagian tagihan yang mengutamakan tampilan HP. Pengguna menghitung bersama tanpa login, cukup dengan kode sesi unik.',
+    techStack: ['Next.js App Router', 'TypeScript', 'Prisma', 'PostgreSQL (Neon)', 'Tailwind CSS', 'Playwright'],
+    memberIds: ['fahry'],
+    features: [
+      'Sesi yang bisa dibagikan tanpa login lewat kode unik.',
+      'Unggah struk dan pembagian item dengan drag-and-drop atau ketukan.',
+      'Pajak dan biaya layanan dihitung proporsional untuk tiap orang.',
+      'Ekspor hasil hitungan sebagai gambar.'
+    ],
+    flow: {
+      shape: 'line',
+      steps: ['Kode sesi', 'Unggah struk', 'Bagi item', 'Hasil']
+    },
+    contributions: {
+      fahry: {
+        role: 'Full-Stack Developer, proyek solo',
+        tasks: [
+          'Merancang alur sesi tanpa login, unggah struk, manajemen partisipan, dan kalkulasi proporsional.',
+          'Membangun aplikasi dengan Next.js App Router, Server Actions, Prisma ORM, dan PostgreSQL.',
+          'Menguji alur dari awal sampai akhir dengan Playwright.'
+        ]
+      }
+    },
+    demoUrl: '',
+    repoUrl: ''
+  },
+  {
+    id: 'luxedrop',
+    title: 'LuxeDrop — Equipment & Vehicle Rental Management System',
+    category: 'Web App',
+    year: '',
+    status: 'Web Platform',
+    summary:
+      'Platform rental kendaraan dan manajemen peralatan berbasis web, dengan peta interaktif TomTom, pengelolaan inventaris, dan live chat real-time.',
+    techStack: ['Laravel 11', 'React.js', 'Inertia.js', 'Tailwind CSS', 'TomTom Maps API', 'WebSocket', 'MySQL'],
+    memberIds: ['fahry'],
+    features: [
+      'Manajemen inventaris dan alur booking.',
+      'Titik jemput dan antar dipilih langsung di peta.',
+      'Biaya pengantaran dan towing dihitung otomatis.',
+      'Live chat antara pengguna dan administrator.'
+    ],
+    flow: {
+      shape: 'stairs',
+      steps: ['Pilih unit', 'Titik antar', 'Hitung biaya', 'Booking']
+    },
+    contributions: {
+      fahry: {
+        role: 'Full-Stack Developer, proyek solo',
+        tasks: [
+          'Merancang dan mengembangkan manajemen inventaris, alur booking, dan kalkulasi biaya pengantaran.',
+          'Mengimplementasikan live chat real-time berbasis WebSocket.',
+          'Mengintegrasikan TomTom Maps API untuk menentukan titik jemput dan antar.',
+          'Menyusun Product Requirements Document (PRD) dan use case.'
+        ]
+      }
+    },
+    demoUrl: '',
+    repoUrl: ''
+  },
+  {
+    id: 'ai-daily-journal',
+    title: 'AI Daily Journal — AI-Powered Daily Journal Application',
+    category: 'Web App',
+    year: '',
+    status: 'Proyek tim akademik',
+    summary:
+      'Aplikasi jurnal harian yang memakai Gemini API untuk menganalisis tulisan pengguna, lalu merekomendasikan musik dan film yang sesuai.',
+    techStack: ['Laravel', 'React.js', 'Gemini API', 'MySQL', 'Clean Architecture'],
+    memberIds: ['fahry'],
+    features: [
+      'Analisis sentimen pada entri jurnal.',
+      'Rekomendasi musik dan film yang selaras dengan suasana jurnal.'
+    ],
+    flow: {
+      shape: 'split',
+      source: 'Jurnal',
+      steps: ['Musik', 'Film']
+    },
+    contributions: {
+      fahry: {
+        role: 'Full-Stack Developer, proyek tim akademik',
+        tasks: [
+          'Mengembangkan aplikasi jurnal bersama tim dengan integrasi Gemini API.',
+          'Mengimplementasikan sistem rekomendasi musik dan film.',
+          'Menerapkan prinsip Clean Architecture pada backend.'
+        ]
+      }
+    },
+    demoUrl: '',
+    repoUrl: ''
+  },
+  {
+    id: 'e-commerce',
+    title: 'E-Commerce Platform',
+    category: 'Web App',
+    year: '',
+    status: 'Proyek tim akademik',
+    summary:
+      'Website e-commerce dengan akses terpisah untuk admin dan pengguna, manajemen katalog produk, serta alur transaksi yang terstruktur.',
+    techStack: ['Laravel', 'React.js', 'MySQL', 'REST API', 'Git & GitHub'],
+    memberIds: ['fahry'],
+    features: [
+      'Dashboard admin untuk mengelola inventaris.',
+      'Toko dan checkout untuk pengguna.',
+      'Hak akses berbeda untuk admin dan pengguna.'
+    ],
+    flow: {
+      shape: 'line',
+      steps: ['Admin', 'Katalog', 'Pembeli']
+    },
+    contributions: {
+      fahry: {
+        role: 'Full-Stack Developer, proyek tim akademik',
+        tasks: [
+          'Mengembangkan backend dan antarmuka dengan Laravel dan React.js.',
+          'Membangun manajemen inventaris, hak akses ganda, dan keamanan data transaksi.',
+          'Mengelola kolaborasi tim dengan Git dan GitHub.'
+        ]
+      }
+    },
+    demoUrl: '',
+    repoUrl: ''
+  },
+  {
+    id: 'hospital-appointment',
+    title: 'Hospital Appointment System',
+    category: 'Web App',
+    year: '',
+    status: 'Proyek tim akademik',
+    summary:
+      'Platform penjadwalan layanan kesehatan untuk booking janji temu dokter, dengan pengingat pasien yang terkirim otomatis.',
+    techStack: ['Laravel', 'PHP', 'MySQL', 'REST API', 'Task Scheduling'],
+    memberIds: ['fahry'],
+    features: [
+      'Booking janji temu dokter.',
+      'Email pengingat otomatis sehari sebelum jadwal konsultasi.'
+    ],
+    flow: {
+      shape: 'stairs',
+      steps: ['Booking', 'Terjadwal', 'Email H-1', 'Konsultasi']
+    },
+    contributions: {
+      fahry: {
+        role: 'Backend & System Architect, proyek tim akademik',
+        tasks: [
+          'Merancang skema database (ERD) dan arsitektur backend dengan MySQL dan Laravel.',
+          'Mengimplementasikan email pengingat otomatis dengan task scheduling.',
+          'Membangun platform penjadwalan untuk alur dokter dan pasien.'
+        ]
+      }
+    },
+    demoUrl: '',
+    repoUrl: ''
   }
 ]
