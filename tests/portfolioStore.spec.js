@@ -180,4 +180,25 @@ describe('usePortfolioStore', () => {
     expect(store.apiMeta.status).toBe('error')
     expect(store.isLoading).toBe(false)
   })
+
+  it('langsung menampilkan data tim tanpa menunggu API, kecuali saat simulasi loading', async () => {
+    let finish
+    vi.spyOn(apiService, 'fetchPortfolioData').mockImplementation(
+      () => new Promise((resolve) => (finish = resolve))
+    )
+
+    const store = usePortfolioStore()
+    const request = store.fetchPortfolioData()
+    expect(store.isLoading).toBe(false)
+    expect(store.members).toHaveLength(6)
+    expect(store.projects.length).toBeGreaterThan(0)
+    expect(store.apiMeta.status).toBe('syncing')
+
+    finish({ members: TEAM_MEMBERS, projects: MOCK_PROJECTS, meta: { status: 'synced' } })
+    await request
+    expect(store.apiMeta.status).toBe('synced')
+
+    store.fetchPortfolioData({ simulateMode: 'loading' })
+    expect(store.isLoading).toBe(true)
+  })
 })

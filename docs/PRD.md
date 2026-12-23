@@ -8,7 +8,7 @@
 | **Program Studi** | S1 Sistem Informasi |
 | **Tech Stack Utama** | Vue 3 (`<script setup>`), Vite, Tailwind CSS, Pinia, Vue Router, Axios, Vitest |
 | **Repositori GitHub** | `https://github.com/Garcia45/tubes_ui_lanjut_kel2` |
-| **Status** | Build produksi berhasil · 72/72 tes lulus (23 Desember 2026) |
+| **Status** | Build produksi berhasil · 73/73 tes lulus (23 Desember 2026) |
 
 ---
 
@@ -75,7 +75,7 @@ Aturan lengkapnya ada di [`DESIGN.md`](../DESIGN.md).
 
 | Prinsip Nielsen | Implementasi Konkret pada Website |
 | :--- | :--- |
-| **1. Visibility of System Status** | Status API di footer (`API: HTTP 200 OK`, `API: Memuat`, `API: Error`, atau `API: Data lokal`), `SkeletonCard` saat memuat data, penanda halaman aktif di `AppNavbar`, dan `ToastNotification`. |
+| **1. Visibility of System Status** | Status API di footer (`API: HTTP 200 OK`, `API: Memuat`, `API: Error`, atau `API: Data lokal`), `SkeletonCard` saat simulasi loading, penanda halaman aktif di `AppNavbar`, dan `ToastNotification`. |
 | **2. Match Between System & Real World** | Bahasa Indonesia yang jelas bagi civitas akademika Sistem Informasi, serta alur proyek yang digambar sesuai proses aslinya (tahapan, serah terima, atau satu sumber ke beberapa tujuan). |
 | **3. User Control & Freedom** | Batalkan pilihan anggota lewat "Lihat semua anggota" atau tombol Escape, **Reset Filter** saat hasil pencarian kosong, breadcrumb di halaman detail, tombol tutup pada `ToastNotification`, dan pengalih tema. |
 | **4. Consistency & Standards** | Satu gaya tombol utama (`BaseButton`), satu baris proyek (`ProjectRow`) di Beranda dan profil, tautan kontak seragam (`SocialLink`), dan penanda fokus keyboard di seluruh halaman. |
@@ -186,11 +186,11 @@ tubes_ui_lanjut_kel2/
 ```mermaid
 flowchart TD
     A["Pengguna membuka website (/)"] --> B["App.vue: initDarkMode() & fetchPortfolioData()"]
-    B --> C{"Status request API"}
-    C -- "Loading" --> D["Tampilkan SkeletonCard"]
-    C -- "Error" --> E["Tampilkan ErrorState + tombol Coba Lagi"]
+    B --> C{"Mode"}
+    C -- "Simulasi loading" --> D["Tampilkan SkeletonCard"]
+    C -- "Simulasi error" --> E["Tampilkan ErrorState + tombol Coba Lagi"]
     E -- "Klik Coba Lagi" --> B
-    C -- "Berhasil atau data lokal" --> F["Beranda: 6 anggota, Proyek pilihan, Tentang situs, Kontak"]
+    C -- "Normal: data langsung tampil, API dicek di belakang layar" --> F["Beranda: 6 anggota, Proyek pilihan, Tentang situs, Kontak"]
 
     F --> G["Pilih satu anggota (/?anggota=id)"]
     G --> H["Peran dan daftar proyek anggota itu"]
@@ -221,7 +221,7 @@ flowchart TD
 | **Getters** | `filteredProjects` | Memfilter proyek secara reaktif berdasarkan kombinasi kategori, anggota, dan kata kunci (judul, deskripsi, tech stack, nama anggota) |
 | **Getters** | `categories` | Daftar kategori proyek |
 | **Getters** | `getMemberById`, `getProjectById`, `getProjectsByMemberId` | Mengambil entitas profil/proyek untuk halaman detail dan relasi kontributor |
-| **Actions** | `fetchPortfolioData(options)` | Memanggil `apiService.fetchPortfolioData()`, menangani loading/error state serta mode demo. Kalau dipanggil bertumpuk, hanya hasil terakhir yang dipakai |
+| **Actions** | `fetchPortfolioData(options)` | Menampilkan data tim, memanggil API di belakang layar lewat `apiService.fetchPortfolioData()`, serta menangani loading/error state dan mode demo. Kalau dipanggil bertumpuk, hanya hasil terakhir yang dipakai |
 | **Actions** | `toggleDarkMode()`, `initDarkMode()` | Sinkronisasi tema gelap/terang ke DOM `html.dark` dan `localStorage` |
 | **Actions** | `resetFilters()` | Mengembalikan seluruh filter katalog proyek ke nilai default |
 | **Actions** | `showToast()`, `dismissToast()` | Menampilkan dan menutup notifikasi toast |
@@ -256,7 +256,8 @@ flowchart TD
 Nilai `latencyMs` dan `syncedAt` di atas hanya contoh.
 
 ### 6.3 Penanganan Loading, Error & Fitur Demo Presentasi
-- **Loading State:** Menampilkan `SkeletonCard` seukuran isi aslinya selama request berlangsung, supaya halaman tidak bergeser.
+- **Tanpa Menunggu:** Data anggota dan proyek langsung tampil saat halaman dibuka. API dipanggil di belakang layar, dan statusnya terlihat di footer.
+- **Loading State:** `SkeletonCard` seukuran isi aslinya tampil saat simulasi loading, supaya halaman tidak bergeser.
 - **Data Lokal:** Jika API publik tidak bisa dihubungi, data anggota dan proyek tetap tampil dan footer menulis `API: Data lokal`.
 - **Error Handling:** Jika pengambilan data gagal atau simulasi error aktif, aplikasi menampilkan `ErrorState` dengan pesan yang jelas dan tombol **Coba Lagi** (`retry`).
 - **Panel Demo Presentasi di Footer (`AppFooter.vue`):** Terdapat tombol kecil **"Simulasi Loading / Error API"** di sudut kanan bawah footer. Saat presentasi kelas, presenter dapat langsung memicu:
@@ -273,14 +274,14 @@ Pengujian otomatis dilakukan pada tingkat komponen, halaman, dan logika store me
 
 ### 7.2 Hasil Pengujian
 
-*Dijalankan 23 Desember 2026 dengan `vitest run`: **6 file tes lulus (6/6), 72 tes lulus (72/72)**. Jumlahnya bertambah sendiri saat ada proyek baru, karena data dan halaman detail tiap proyek ikut dites.*
+*Dijalankan 23 Desember 2026 dengan `vitest run`: **6 file tes lulus (6/6), 73 tes lulus (73/73)**. Jumlahnya bertambah sendiri saat ada proyek baru, karena data dan halaman detail tiap proyek ikut dites.*
 
 | File Tes | Jumlah | Yang Diuji | Hasil |
 | :--- | :-: | :--- | :-: |
 | `tests/BaseButton.spec.js` | 4 | Teks dan variant, tombol nonaktif, spinner dan `aria-busy` saat loading, event `click` | **PASS** |
 | `tests/data.spec.js` | 16 | ID, NIM, tautan, foto, kategori, dan alur, supaya salah ketik ketahuan sebelum sampai ke situs | **PASS** |
 | `tests/MemberCard.spec.js` | 9 | Nama, foto dan siluet, event `select`, kelengkapan NIM dan role 6 anggota, lima anggota lain menjadi abu-abu saat satu dipilih, Escape dan tombol panah | **PASS** |
-| `tests/portfolioStore.spec.js` | 9 | Pengambilan data, error state, filter kategori/pencarian/anggota, reset filter, Dark Mode di `localStorage`, selalu mulai dari Light Mode, browser yang memblokir `localStorage`, simulasi yang ditekan bertumpuk | **PASS** |
+| `tests/portfolioStore.spec.js` | 10 | Pengambilan data, tampil tanpa menunggu API, error state, filter kategori/pencarian/anggota, reset filter, Dark Mode di `localStorage`, selalu mulai dari Light Mode, browser yang memblokir `localStorage`, simulasi yang ditekan bertumpuk | **PASS** |
 | `tests/motion.spec.js` | 3 | Pindah halaman di browser tanpa View Transitions, dan gerak yang mati saat perangkat meminta gerakan dikurangi | **PASS** |
 | `tests/views.spec.js` | 31 | Beranda, pilihan anggota, pencarian dan Reset Filter, detail setiap proyek, proyek kelompok, judul tab, tautan kontak, halaman yang tidak ditemukan | **PASS** |
 

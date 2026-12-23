@@ -115,13 +115,18 @@ export const usePortfolioStore = defineStore('portfolio', {
     },
 
     /**
+     * Data tim langsung tampil dan API dicek di belakang layar. Hanya simulasi yang menunggu.
      * Kalau dipanggil lagi sebelum selesai, hanya panggilan terakhir yang dipakai.
      * Mengembalikan false kalau hasilnya sudah tergantikan.
      */
     async fetchPortfolioData(options = {}) {
       const request = ++latestRequest
-      this.isLoading = true
       this.error = null
+      this.isLoading = Boolean(options.simulateMode)
+      if (!options.simulateMode) {
+        Object.assign(this, apiService.getLocalData())
+        this.apiMeta = { ...this.apiMeta, status: 'syncing' }
+      }
 
       try {
         const result = await apiService.fetchPortfolioData({
