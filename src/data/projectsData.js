@@ -5,6 +5,7 @@ export const PROJECT_CATEGORIES = ['Semua', 'Web App', 'UI/UX', 'Mobile', 'Game'
  * Setiap anggota menambahkan proyek nyata mereka dengan mencantumkan ID anggota di `memberIds`.
  * Satu ID berarti proyek pribadi dan memakai warna anggota itu. Lebih dari satu ID berarti
  * proyek kelompok, yang memakai warna netral dan tidak dianggap milik satu orang.
+ * Proyek pribadi yang paling atas di antara milik seorang anggota tampil di Beranda.
  *
  * `flow` menggambar cara kerja proyek. Pilih bentuk yang sesuai prosesnya:
  *   'stairs' untuk tahapan, 'line' untuk serah terima, 'box' untuk yang berjalan sendiri atau
@@ -172,6 +173,38 @@ export const TEAM_PROJECTS = [
     repoUrl: 'https://github.com/Garcia45/lichick'
   },
   {
+    id: 'apple-inspired-design',
+    title: 'Apple-Inspired Design — Agent Skill untuk Desain Antarmuka',
+    category: 'UI/UX',
+    status: 'Agent Skill',
+    summary:
+      'Skill untuk agen AI yang membantu merancang, meninjau, dan membangun antarmuka web dan mobile yang terinspirasi gaya Apple, dengan warna merek pengguna sendiri. Proyek ini tidak berafiliasi dengan Apple.',
+    techStack: ['Agent Skills', 'Python', 'Markdown', 'Design Tokens'],
+    memberIds: ['fahry'],
+    features: [
+      'Formulir awal tentang produk, warna, dan suasana sebelum desain dimulai.',
+      'Pembuat palet dari satu warna untuk CSS, Tailwind, SwiftUI, Compose, dan Flutter.',
+      'Penyesuaian kontras warna untuk mode terang dan gelap.',
+      'Panduan tipografi, tata letak, gerakan, aksesibilitas, dan daftar periksa.'
+    ],
+    flow: {
+      shape: 'line',
+      steps: ['Formulir', 'Palet', 'Desain', 'Tinjauan']
+    },
+    contributions: {
+      fahry: {
+        role: 'Creator & Maintainer, proyek individu',
+        tasks: [
+          'Menyusun panduan desain untuk iOS, Android, web, dashboard, dan materi promosi.',
+          'Membuat pembuat palet dan pemeriksa token dengan Python.',
+          'Merilis versi 2.0 dengan formulir awal dan kebebasan warna.'
+        ]
+      }
+    },
+    demoUrl: '',
+    repoUrl: 'https://github.com/raafisupremacy/apple-inspired-design-skill'
+  },
+  {
     id: 'traffic-performance',
     title: 'Traffic Performance — KPI Web Dashboard',
     category: 'Data',
@@ -336,38 +369,6 @@ export const TEAM_PROJECTS = [
     },
     demoUrl: '',
     repoUrl: ''
-  },
-  {
-    id: 'apple-inspired-design',
-    title: 'Apple-Inspired Design — Agent Skill untuk Desain Antarmuka',
-    category: 'UI/UX',
-    status: 'Agent Skill',
-    summary:
-      'Skill untuk agen AI yang membantu merancang, meninjau, dan membangun antarmuka web dan mobile yang terinspirasi gaya Apple, dengan warna merek pengguna sendiri. Proyek ini tidak berafiliasi dengan Apple.',
-    techStack: ['Agent Skills', 'Python', 'Markdown', 'Design Tokens'],
-    memberIds: ['fahry'],
-    features: [
-      'Formulir awal tentang produk, warna, dan suasana sebelum desain dimulai.',
-      'Pembuat palet dari satu warna untuk CSS, Tailwind, SwiftUI, Compose, dan Flutter.',
-      'Penyesuaian kontras warna untuk mode terang dan gelap.',
-      'Panduan tipografi, tata letak, gerakan, aksesibilitas, dan daftar periksa.'
-    ],
-    flow: {
-      shape: 'line',
-      steps: ['Formulir', 'Palet', 'Desain', 'Tinjauan']
-    },
-    contributions: {
-      fahry: {
-        role: 'Creator & Maintainer, proyek individu',
-        tasks: [
-          'Menyusun panduan desain untuk iOS, Android, web, dashboard, dan materi promosi.',
-          'Membuat pembuat palet dan pemeriksa token dengan Python.',
-          'Merilis versi 2.0 dengan formulir awal dan kebebasan warna.'
-        ]
-      }
-    },
-    demoUrl: '',
-    repoUrl: 'https://github.com/raafisupremacy/apple-inspired-design-skill'
   },
   {
     id: 'ai-daily-journal',
