@@ -54,7 +54,7 @@ watchEffect(() => {
     <header class="band px-margin pb-10 pt-3 md:pb-14 md:pt-6" :style="morph('proyek', project.id)">
       <nav aria-label="Breadcrumb" class="text-small">
         <ol class="flex flex-wrap items-center gap-x-2">
-          <li><RouterLink to="/" class="text-link">Home</RouterLink></li>
+          <li><RouterLink to="/" class="text-link">Beranda</RouterLink></li>
           <li v-if="owner" class="before:mr-2 before:content-['/']">
             <RouterLink :to="{ path: '/', query: { anggota: owner.id } }" class="text-link">
               {{ owner.name }}
@@ -150,7 +150,7 @@ watchEffect(() => {
             rel="noopener noreferrer"
             class="press mt-8 inline-flex h-[52px] items-center md:h-[44px] rounded-control bg-ink px-6 font-semibold text-page hover:bg-ink-hover"
           >
-            Repository GitHub
+            Repositori GitHub
           </a>
           <p v-if="project.demoUrl" class="mt-3">
             <a :href="project.demoUrl" target="_blank" rel="noopener noreferrer" class="text-link">

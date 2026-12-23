@@ -194,7 +194,7 @@ const principles = [
       <div class="mb-6 lg:col-span-4 lg:mb-0">
         <h2 id="judul-kontak" class="text-heading-lg">Kontak</h2>
         <a :href="TEAM_IDENTITY.repositoryUrl" target="_blank" rel="noopener noreferrer" class="text-link mt-3">
-          Repository GitHub
+          Repositori GitHub
         </a>
       </div>
       <ul class="grid gap-5 md:gap-3 lg:col-span-8">

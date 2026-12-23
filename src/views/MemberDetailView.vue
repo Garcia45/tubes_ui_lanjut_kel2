@@ -35,7 +35,7 @@ watchEffect(() => {
       <div class="flex flex-col md:col-span-7 md:pb-14">
         <nav aria-label="Breadcrumb" class="text-small">
           <ol class="flex flex-wrap items-center gap-x-2">
-            <li><RouterLink to="/" class="text-link">Home</RouterLink></li>
+            <li><RouterLink to="/" class="text-link">Beranda</RouterLink></li>
             <li class="before:mr-2 before:content-['/']">
               <RouterLink :to="{ path: '/', hash: '#tim' }" class="text-link">Tim Kami</RouterLink>
             </li>

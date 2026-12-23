@@ -418,7 +418,7 @@ Motion explains what just happened: who was picked, and where a page came from. 
 - Do give each new project a flow taken from how it really works.
 - Do check that long names and titles fit at 390px.
 - Don't use cards, card grids or rounded containers.
-- Don't use icons, except the logos on contact links. Don't use chips, badges, avatars or initials in boxes.
+- Don't use icons, except the logos on contact links and the browser tab icon: "K2" (Kelompok 2) in the title font, `#161B26` on `#DFE4EB`. Don't use chips, badges, avatars or initials in boxes.
 - Don't use gradients, shadows, glows or thick outlines around coloured areas.
 - Don't use serif, italic or monospace type, or small uppercase labels.
 - Don't put member colours on buttons, links or text.

@@ -78,7 +78,7 @@ describe('usePortfolioStore', () => {
     expect(store.filteredProjects.every((p) => p.category === 'Web App')).toBe(true)
 
     // Filter searchQuery berdasarkan tech stack 'Pinia'
-    store.selectedCategory = 'All'
+    store.selectedCategory = 'Semua'
     store.searchQuery = 'Pinia'
     expect(store.filteredProjects).toHaveLength(1)
     expect(
@@ -110,7 +110,7 @@ describe('usePortfolioStore', () => {
 
     store.resetFilters()
 
-    expect(store.selectedCategory).toBe('All')
+    expect(store.selectedCategory).toBe('Semua')
     expect(store.selectedMemberId).toBe('all')
     expect(store.searchQuery).toBe('')
     expect(store.hasActiveFilters).toBe(false)

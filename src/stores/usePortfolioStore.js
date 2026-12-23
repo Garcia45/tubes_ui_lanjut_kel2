@@ -9,7 +9,7 @@ export const usePortfolioStore = defineStore('portfolio', {
   state: () => ({
     members: [],
     projects: [],
-    selectedCategory: 'All',
+    selectedCategory: 'Semua',
     selectedMemberId: 'all',
     searchQuery: '',
     isLoading: false,
@@ -39,7 +39,7 @@ export const usePortfolioStore = defineStore('portfolio', {
 
       return state.projects.filter((project) => {
         const matchesCategory =
-          state.selectedCategory === 'All' || project.category === state.selectedCategory
+          state.selectedCategory === 'Semua' || project.category === state.selectedCategory
 
         const matchesMember =
           !state.selectedMemberId ||
@@ -81,7 +81,7 @@ export const usePortfolioStore = defineStore('portfolio', {
 
     hasActiveFilters(state) {
       return (
-        state.selectedCategory !== 'All' ||
+        state.selectedCategory !== 'Semua' ||
         (state.selectedMemberId !== 'all' && state.selectedMemberId !== '') ||
         state.searchQuery.trim().length > 0
       )
@@ -137,7 +137,7 @@ export const usePortfolioStore = defineStore('portfolio', {
     },
 
     resetFilters() {
-      this.selectedCategory = 'All'
+      this.selectedCategory = 'Semua'
       this.selectedMemberId = 'all'
       this.searchQuery = ''
     },

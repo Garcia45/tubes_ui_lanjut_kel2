@@ -1,4 +1,4 @@
-export const PROJECT_CATEGORIES = ['All', 'Web App', 'UI/UX', 'Mobile', 'Game', 'Data']
+export const PROJECT_CATEGORIES = ['Semua', 'Web App', 'UI/UX', 'Mobile', 'Game', 'Data']
 
 /**
  * Daftar proyek Kelompok 2 (SI-23-02).
@@ -46,7 +46,7 @@ export const TEAM_PROJECTS = [
       rayhan: { role: '', tasks: [] }
     },
     demoUrl: '',
-    repoUrl: 'https://github.com/Garcia45/Hrms-antara'
+    repoUrl: ''
   },
   {
     id: 'e-simpati',

@@ -10,6 +10,7 @@ import HomeView from '@/views/HomeView.vue'
 import ProjectsView from '@/views/ProjectsView.vue'
 import ProjectDetailView from '@/views/ProjectDetailView.vue'
 import MemberDetailView from '@/views/MemberDetailView.vue'
+import appRouter from '@/router'
 
 let store
 
@@ -92,6 +93,10 @@ describe('Beranda', () => {
 })
 
 describe('Halaman Proyek dan detail', () => {
+  it('memakai nama situs yang sama di judul tiap halaman', () => {
+    appRouter.getRoutes().forEach(({ meta }) => expect(meta.title).toContain('SI-23-02 Collective'))
+  })
+
   it('menyaring proyek lewat pencarian lalu memulihkannya dengan Reset Filter', async () => {
     const { wrapper } = await open('/proyek')
     expect(wrapper.findAll('[data-testid="project-card"]')).toHaveLength(TEAM_PROJECTS.length)

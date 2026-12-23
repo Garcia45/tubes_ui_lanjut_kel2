@@ -181,7 +181,7 @@ flowchart TD
 | Kategori | Nama Properti / Method | Fungsi |
 | :--- | :--- | :--- |
 | **State** | `members`, `projects` | Menyimpan daftar 6 anggota Kelompok 2 dan 6+ proyek Sistem Informasi |
-| **State** | `selectedCategory`, `selectedMemberId`, `searchQuery` | Mengontrol state filter kategori (`All`, `Web App`, `UI/UX`, `Mobile`, `Data`), anggota, dan pencarian |
+| **State** | `selectedCategory`, `selectedMemberId`, `searchQuery` | Mengontrol state filter kategori (`Semua`, `Web App`, `UI/UX`, `Mobile`, `Game`, `Data`), anggota, dan pencarian |
 | **State** | `isLoading`, `error`, `apiMeta`, `simulationMode` | Mengelola status asinkron request API dan metadata latency |
 | **State** | `isDarkMode`, `toast` | Mengelola preferensi Dark/Light Mode (tersimpan di `localStorage`) dan notifikasi toast global |
 | **Getters** | `filteredProjects` | Memfilter proyek secara reaktif berdasarkan kombinasi kategori, anggota, dan kata kunci (judul, deskripsi, tech stack, nama anggota) |

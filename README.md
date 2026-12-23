@@ -16,7 +16,7 @@ Website **Team Portfolio & Project Showcase** resmi **Kelompok 2 — Kelas SI-23
 ## Fitur Utama
 - **Responsive Modern UI + Dark/Light Mode** persisten di `localStorage`.
 - **6 Kartu Profil Anggota** dengan halaman detail dinamis (`/member/:id`).
-- **Katalog Proyek Sistem Informasi** dengan **Search Bar**, **Filter Kategori** (`All`, `Web App`, `UI/UX`, `Mobile`, `Data`), **Filter per Anggota**, dan halaman detail proyek (`/project/:id`).
+- **Katalog Proyek Sistem Informasi** dengan **Search Bar**, **Filter Kategori** (`Semua`, `Web App`, `UI/UX`, `Mobile`, `Game`, `Data`), **Filter per Anggota**, dan halaman detail proyek (`/project/:id`).
 - **Contact / Collaboration Form** dengan validasi real-time, tombol loading, HTTP POST API, dan `ToastNotification`.
 - **Panel Demo Presentasi di Footer** (*Simulasi Loading / Error API*) untuk mendemonstrasikan `SkeletonCard` dan `ErrorState` + tombol **Coba Lagi** secara langsung saat presentasi kelas.
 - **Automated Unit Testing** menggunakan Vitest & Vue Test Utils (**13/13 PASS**).
