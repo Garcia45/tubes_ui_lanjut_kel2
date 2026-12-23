@@ -499,5 +499,42 @@ export const TEAM_PROJECTS = [
     },
     demoUrl: '',
     repoUrl: 'https://github.com/kelompok-f-si24/SI2402-KELF'
+  },
+  {
+    id: 'kosku',
+    title: 'Kosku — Platform Pencarian dan Booking Kos',
+    category: 'Web App',
+    status: 'Proyek tim',
+    summary:
+      'Website berbasis Laravel untuk mencari dan memesan kos. Pencari kos bisa menyaring pilihan, menyimpan favorit, dan memesan kamar, sedangkan pemilik mengelola data kos dan pesanan yang masuk.',
+    problem:
+      'Informasi kos tersebar di banyak tempat, sehingga harga, fasilitas, dan lokasinya sulit dibandingkan sebelum memesan.',
+    solution:
+      'Mengumpulkan data kos dalam satu website dengan pencarian, favorit, dan booking, serta halaman terpisah untuk pencari kos, pemilik, dan admin.',
+    techStack: ['Laravel', 'PHP', 'Blade', 'CSS'],
+    memberIds: ['fathir'],
+    features: [
+      'Pencarian kos berdasarkan kata kunci, kota, kategori sewa, jenis kos, harga, dan fasilitas.',
+      'Daftar kos favorit untuk pencari kos.',
+      'Booking kos, riwayat pesanan, dan pembatalan.',
+      'Halaman pemilik untuk mengelola data kos dan status booking.',
+      'Halaman admin untuk mengelola akun pengguna.'
+    ],
+    flow: {
+      shape: 'stairs',
+      steps: ['Cari kos', 'Simpan favorit', 'Booking', 'Konfirmasi pemilik']
+    },
+    contributions: {
+      fathir: {
+        role: 'Web Developer, proyek tim',
+        tasks: [
+          'Mengembangkan pencarian kos dengan filter kota, kategori, jenis kos, harga, dan fasilitas.',
+          'Membangun halaman daftar dan detail kos dengan Laravel dan Blade.',
+          'Menghubungkan data kos dengan kota, kategori, dan fasilitas.'
+        ]
+      }
+    },
+    demoUrl: '',
+    repoUrl: 'https://github.com/RefaD-ux/TUBESPAW05'
   }
 ]
