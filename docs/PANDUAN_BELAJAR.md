@@ -109,7 +109,7 @@ Untuk mengisi foto, bio, dan kontak, lihat **Cara Melengkapi Data Diri** di [`RE
    - *User Control*: "Lihat semua anggota", breadcrumb, Reset Filter, dan pengalih tema.
 
 6. **Apa yang dites di Vitest?**  
-   Komponen `BaseButton` (tombol disabled & loading), `MemberCard` & `MemberPicker` (nama, foto, pilih anggota), Pinia `usePortfolioStore` (fetch API, error state, filter, reset filter, dark mode), animasi, isi data anggota dan proyek, serta semua halaman — total **77 tes lulus**.
+   Komponen `BaseButton` (tombol disabled & loading), `MemberCard` & `MemberPicker` (nama, foto, pilih anggota), Pinia `usePortfolioStore` (fetch API, error state, filter, reset filter, dark mode), animasi, isi data anggota dan proyek, serta semua halaman — total **79 tes lulus**.
 
 7. **Bedanya `npm run dev` dan `npm run build`?**  
    `npm run dev` untuk jalan lokal saat ngoding (langsung berubah saat disimpan). `npm run build` untuk memaketkan kode jadi ringan di folder `dist/` siap upload/deploy.

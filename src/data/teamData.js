@@ -90,17 +90,17 @@ export const TEAM_MEMBERS = [
     name: 'Muhammad Fathir Arhaj',
     nim: '102042300162',
     role: 'API & State Management Engineer',
-    bio: 'Merancang manajemen state global menggunakan Pinia, mengintegrasikan HTTP client asinkron dengan Axios, serta menyiapkan mekanisme caching tema dan simulasi status API.',
-    skills: ['Pinia', 'Axios & REST API', 'Async State', 'Data Modeling', 'Error Handling'],
+    bio: 'Mahasiswa Sistem Informasi Telkom University Kampus Jakarta dengan fokus pada integrasi API, autentikasi, dan pengujian web. Di luar pengembangan web, ia pernah menjadi penanggung jawab turnamen Mobile Legends berskala besar di Salu Competition.',
+    skills: ['Pinia', 'Axios & REST API', 'Async State', 'Data Modeling', 'Error Handling', 'Laravel & PHP', 'Selenium & PHPUnit', 'Event Management'],
     contributions: [
       'Membangun Pinia Store (usePortfolioStore) untuk state anggota, proyek, filter, tema, dan toast.',
       'Mengintegrasikan apiService.js dengan public API (JSONPlaceholder), timeout handling, dan fallback.',
       'Menyediakan fitur Simulasi Loading & Error API pada footer untuk kebutuhan demonstrasi live.'
     ],
-    github: 'https://github.com/Garcia45/tubes_ui_lanjut_kel2',
-    linkedin: 'https://linkedin.com/in/fathir-arhaj-si2302',
-    email: 'fathir.arhaj@si2302-team02.id',
-    instagram: 'https://www.instagram.com/',
+    github: 'https://github.com/fathireightwo',
+    linkedin: 'https://www.linkedin.com/in/fathir-arhaj-029456299/',
+    email: 'fathirarhaj15@gmail.com',
+    instagram: 'https://www.instagram.com/fathirarhajj/',
     photo: '/foto/fathir.webp'
   },
   {
