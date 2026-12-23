@@ -42,9 +42,6 @@
 
   .intro .intro-text {
     animation: rise 600ms var(--ease-out) backwards;
-  }
-
-  .intro .intro-text {
     animation-delay: 380ms;
   }
 

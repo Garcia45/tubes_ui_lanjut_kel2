@@ -115,16 +115,12 @@ watchEffect(() => {
         </section>
       </div>
 
-      <aside class="mt-12 lg:col-span-4 lg:col-start-9 lg:mt-0">
+      <div class="mt-12 lg:col-span-4 lg:col-start-9 lg:mt-0">
         <div class="lg:sticky lg:top-10">
           <dl class="space-y-5">
             <div>
               <dt class="text-ink-soft">Kategori</dt>
               <dd>{{ project.category }}</dd>
-            </div>
-            <div v-if="project.year">
-              <dt class="text-ink-soft">Tahun</dt>
-              <dd>{{ project.year }}</dd>
             </div>
             <div v-if="project.status">
               <dt class="text-ink-soft">Jenis</dt>
@@ -158,7 +154,7 @@ watchEffect(() => {
             </a>
           </p>
         </div>
-      </aside>
+      </div>
     </div>
 
     <section v-if="project.flow" class="band px-margin py-10 md:py-14">

@@ -181,8 +181,8 @@ describe('Halaman Proyek dan detail', () => {
     expect(work).toMatch(/Muhamad Fahry Ar Raafi\s*Belum dicantumkan/)
   })
 
-  it('menyembunyikan tahun, masalah, dan solusi yang belum diisi', async () => {
-    store.projects = [{ ...TEAM_PROJECTS[0], year: '', problem: '', solution: '' }]
+  it('menyembunyikan masalah dan solusi yang kosong, dan tidak menampilkan tahun', async () => {
+    store.projects = [{ ...TEAM_PROJECTS[0], year: '2026', problem: '', solution: '' }]
     const detail = (await open(`/project/${TEAM_PROJECTS[0].id}`)).wrapper.text()
     ;['Tahun', 'Masalah', 'Solusi'].forEach((label) => expect(detail).not.toContain(label))
 

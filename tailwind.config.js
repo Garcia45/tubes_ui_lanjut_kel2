@@ -42,9 +42,6 @@ export default {
       },
       borderRadius: {
         control: '4px'
-      },
-      maxWidth: {
-        content: '1600px'
       }
     }
   },

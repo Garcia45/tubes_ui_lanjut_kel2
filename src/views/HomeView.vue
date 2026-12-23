@@ -7,7 +7,7 @@ let introPlayed = false
 import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { usePortfolioStore } from '@/stores/usePortfolioStore'
-import { TEAM_IDENTITY } from '@/data/teamData'
+import { TEAM_REPOSITORY_URL } from '@/data/teamData'
 import { isGroupProject, memberBand } from '@/utils/portfolio'
 import SocialLink from '@/components/common/SocialLink.vue'
 import BaseButton from '@/components/common/BaseButton.vue'
@@ -55,7 +55,7 @@ const principles = [
   },
   {
     title: 'User Control & Freedom',
-    desc: 'Reset filter instan, breadcrumb navigasi, tombol kembali, serta pengalih tema gelap/terang yang tersimpan.'
+    desc: 'Reset filter instan, breadcrumb navigasi, serta pengalih tema gelap/terang yang tersimpan.'
   },
   {
     title: 'Error Prevention & Recovery',
@@ -205,7 +205,7 @@ const principles = [
     >
       <div class="mb-6 lg:col-span-4 lg:mb-0">
         <h2 id="judul-kontak" class="text-heading-lg">Kontak</h2>
-        <a :href="TEAM_IDENTITY.repositoryUrl" target="_blank" rel="noopener noreferrer" class="text-link mt-3">
+        <a :href="TEAM_REPOSITORY_URL" target="_blank" rel="noopener noreferrer" class="text-link mt-3">
           Repositori GitHub
         </a>
       </div>

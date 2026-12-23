@@ -8,7 +8,7 @@ const props = defineProps({
     type: Object,
     required: true
   },
-  /** Teks di sisi kanan. Bawaannya "Proyek kelompok" atau kategorinya, lalu tahun kalau ada. */
+  /** Teks di sisi kanan. Bawaannya "Proyek kelompok" atau kategorinya. */
   note: {
     type: String,
     default: ''
@@ -26,7 +26,7 @@ const kind = computed(() => (isGroupProject(props.project) ? 'Proyek kelompok' :
 const band = ref(null)
 const isTouched = ref(false)
 const mainTech = computed(() => (props.project.techStack ?? []).slice(0, 3).join(', '))
-const summary = computed(() => props.note || [kind.value, props.project.year].filter(Boolean).join(', '))
+const summary = computed(() => props.note || kind.value)
 
 function edgeOf(event) {
   const box = event.currentTarget.getBoundingClientRect()

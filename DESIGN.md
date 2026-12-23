@@ -11,7 +11,7 @@ colors:
   member-farhan: "#4B6079"
   member-rayhan: "#6B2230"
   member-fahry: "#1B2F5B"
-  member-yonatahan: "#8A4A3C"
+  member-yonathan: "#8A4A3C"
   member-fathir: "#275566"
   member-charles: "#43242C"
   light:
@@ -33,7 +33,7 @@ colors:
     member-farhan: "#56708F"
     member-rayhan: "#842B3D"
     member-fahry: "#2C4A8A"
-    member-yonatahan: "#9A5545"
+    member-yonathan: "#9A5545"
     member-fathir: "#2F687C"
     member-charles: "#6A3945"
 typography:
@@ -240,13 +240,13 @@ components:
   band-fahry-dark:
     backgroundColor: "{colors.dark.member-fahry}"
     textColor: "{colors.on-band}"
-  band-yonatahan:
-    backgroundColor: "{colors.member-yonatahan}"
+  band-yonathan:
+    backgroundColor: "{colors.member-yonathan}"
     textColor: "{colors.on-band}"
     rounded: "{rounded.none}"
     padding: 40px
-  band-yonatahan-dark:
-    backgroundColor: "{colors.dark.member-yonatahan}"
+  band-yonathan-dark:
+    backgroundColor: "{colors.dark.member-yonathan}"
     textColor: "{colors.on-band}"
   band-fathir:
     backgroundColor: "{colors.member-fathir}"
@@ -320,7 +320,7 @@ The result is direct and calm: large names, flat dark blocks of blue and maroon,
 | Farhan | `#4B6079` steel blue | `#56708F` |
 | Rayhan | `#6B2230` maroon | `#842B3D` |
 | Fahry | `#1B2F5B` dark blue | `#2C4A8A` |
-| Yonatahan | `#8A4A3C` brick | `#9A5545` |
+| Yonathan | `#8A4A3C` brick | `#9A5545` |
 | Fathir | `#275566` petrol | `#2F687C` |
 | Charles | `#43242C` dark wine | `#6A3945` |
 
@@ -367,11 +367,12 @@ There is none. No shadows, blur, glass or layered panels. Areas are separated by
 
 Motion explains what just happened: who was picked, and where a page came from. It is plain CSS and the browser's View Transitions, without a library. All of it lives in `src/assets/motion.css` and `src/utils/motion.js`. The principles come from [emilkowalski/skills](https://github.com/emilkowalski/skills) (MIT).
 
-- **Opening:** the title fades in, then the six figures rise into their boxes one after another, with shrinking gaps. This plays once per visit, not on every return to the home page.
+- **Opening:** the team name rises letter by letter, then the six figures rise into their boxes one after another, with shrinking gaps. This plays once per visit, not on every return to the home page.
 - **Choosing a member:** the others fade to grey in 280ms while the chosen figure steps forward by 10%. The role rises in, and the project rows are swept with colour from the left. The row itself does not move on desktop. On mobile, the boxes glide from two rows into one.
 - **Changing page:** the row or photo box that was clicked grows into the coloured header of the next page, and its title or figure travels with it. The rest crossfades.
 - **Scrolling:** the six work rows are swept with colour, and text blocks rise by 14px, as they enter. Browsers without scroll-driven animation show them at once.
 - **Pointing and pressing:** the figure grows by 10%, a project title moves 12px, and buttons shrink to 97% while pressed.
+- **Pointing at a project row:** a light band slides in from the side the pointer came from and leaves where it went, so it seems to glide from row to row. It repeats the title, then shows the role or category and the first three technologies. The text stands still. Touch screens do not get it. The idea comes from Flowing Menu on reactbits.dev, rewritten in CSS.
 - **Filtering projects:** removed bands fade out and the rest slide into place.
 - **Flow lines** draw once from start to end in 600ms. The words are visible from the start.
 - Hovering a grey member shows their colour again, as a preview.
@@ -393,7 +394,7 @@ Motion explains what just happened: who was picked, and where a page came from. 
 - **Selected member:** keeps their colour and ink name. The other five get a grey box, a greyscale photo and a grey name, and stay clickable. Clicking the same member again, "Lihat semua anggota" or Escape clears the selection. Left and right arrow keys change member. Screen readers hear which member is selected, so colour is not the only signal.
 - **Member role:** the role at 46px condensed directly under the row, with "Peran dalam pengembangan situs ini" below it. On the right are the number of projects and the filled button "Lihat Profil Lengkap", always above the project list so nobody has to scroll to find it. NIM and bio are on the profile page only.
 - **Project detail:** opens from a project row. The order is fixed: what the website is about, what this member did (role and tasks), problem, solution, main features, then the flow. The breadcrumb leads back to the home page with the member still selected, or to the project list for a group project. Contributors without a role yet are named together in one line.
-- **Project row:** one link, 84px tall. Title on the left; owner or "Proyek kelompok" on the right, or the member's role in that project when a member is selected ("Kategori, Tahun" or "Proyek kelompok, Tahun" until the role is filled in). Group projects are left out of "Proyek pilihan" on the home page. Rows of the same colour are separated by a 2px line in the page colour. A member without projects gets one sentence instead of rows.
+- **Project row:** one link, 84px tall. Title on the left; owner or "Proyek kelompok" on the right, or the member's role in that project when a member is selected (the category or "Proyek kelompok" until the role is filled in). The year of a project is not shown anywhere. Group projects are left out of "Proyek pilihan" on the home page. Rows of the same colour are separated by a 2px line in the page colour. A member without projects gets one sentence instead of rows.
 - **Member photo:** one person, facing the camera, from head to chest. The background is removed (PNG or WebP), so the person stands on the member's colour, and the image ends at the shoulders. A JPG keeps its own background and fills the whole box, so use it only as a stopgap. All six use the same distance, camera height and light. Until a photo exists, use the flat `#DFE4EB` silhouette.
 - **Project band:** the whole band leads to the project page. It holds the title, subtitle, technologies as comma-separated text, contributor, "Baca Detail" and the flow. On hover the title moves 12px to the right.
 - **Flow:** the shape follows the project's real process. Use a staircase for stages, a straight line for a handover, a closed rectangle for something that works on its own or offline, and a split for one source with several destinations. Neighbouring projects should not share a shape. Screen readers get the same flow as an ordered list.
@@ -418,7 +419,7 @@ Motion explains what just happened: who was picked, and where a page came from. 
 - Do give each new project a flow taken from how it really works.
 - Do check that long names and titles fit at 390px.
 - Don't use cards, card grids or rounded containers.
-- Don't use icons, except the logos on contact links and the browser tab icon: "K2" (Kelompok 2) in the title font, `#161B26` on `#DFE4EB`. Don't use chips, badges, avatars or initials in boxes.
+- Don't use icons, except the logos on contact links and the browser tab icon: the Kelompok 2 logo, a "2" on torn paper. It follows the browser theme: `#161B26` paper with a white 2 in light, white paper with a `#161B26` 2 in dark. Don't use chips, badges, avatars or initials in boxes.
 - Don't use gradients, shadows, glows or thick outlines around coloured areas.
 - Don't use serif, italic or monospace type, or small uppercase labels.
 - Don't put member colours on buttons, links or text.

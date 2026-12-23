@@ -10,14 +10,13 @@ export const PROJECT_CATEGORIES = ['Semua', 'Web App', 'UI/UX', 'Mobile', 'Game'
  *   'stairs' untuk tahapan, 'line' untuk serah terima, 'box' untuk yang berjalan sendiri atau
  *   offline, dan 'split' untuk satu sumber (`source`) ke beberapa tujuan (`steps`).
  * `contributions` berisi peran dan tugas tiap anggota di proyek itu.
- * `year`, `problem`, `solution`, `demoUrl`, dan `repoUrl` boleh kosong; bagiannya tidak ditampilkan.
+ * `problem`, `solution`, `demoUrl`, dan `repoUrl` boleh kosong; bagiannya tidak ditampilkan.
  */
 export const TEAM_PROJECTS = [
   {
     id: 'hrms-antara',
     title: 'HRMS Antara — Human Resource Management System',
     category: 'Web App',
-    year: '2026',
     status: 'HRIS Platform',
     summary:
       'Sistem Manajemen SDM terintegrasi untuk pengelolaan data pegawai, rotasi departemen, pemantauan kontrak, rekrutmen pelamar, serta ekspor laporan Excel dengan keamanan 2FA dan enkripsi NIP.',
@@ -33,11 +32,6 @@ export const TEAM_PROJECTS = [
       'Sistem notifikasi otomatis untuk kontrak berakhir/kritis, jadwal interview mendatang, dan pelamar baru.',
       'Keamanan berlapis menggunakan Two-Factor Authentication (2FA), enkripsi NIP, CSRF helper, serta ekspor Excel.'
     ],
-    metrics: [
-      { label: 'Keamanan Akses', value: '2FA + CSRF' },
-      { label: 'Ekspor Laporan', value: 'Excel (.xlsx)' },
-      { label: 'Modul Inti', value: 'Pegawai & Rekrutmen' }
-    ],
     flow: {
       shape: 'stairs',
       steps: ['Lowongan', 'Administrasi', 'Tes', 'Interview', 'Offering']
@@ -52,7 +46,6 @@ export const TEAM_PROJECTS = [
     id: 'e-simpati',
     title: 'E-SIMPATI — Sistem Informasi Manajemen Pendidikan & Bantuan Terintegrasi',
     category: 'Web App',
-    year: '2026',
     status: 'Web Platform',
     summary:
       'Platform web yang menghubungkan donatur dengan siswa kurang mampu melalui sekolah-sekolah terdaftar, dibangun menggunakan Laravel 11, React, Inertia.js, dan Tailwind CSS.',
@@ -68,11 +61,6 @@ export const TEAM_PROJECTS = [
       'Pengelolaan tabel data terstruktur dengan fitur sorting & filtering menggunakan TanStack Table v8.',
       'Sistem autentikasi aman memakai Laravel Sanctum serta dukungan login Google OAuth (Socialite).'
     ],
-    metrics: [
-      { label: 'Backend', value: 'Laravel 11' },
-      { label: 'Frontend', value: 'React + Inertia' },
-      { label: 'Autentikasi', value: 'Sanctum & OAuth' }
-    ],
     flow: {
       shape: 'line',
       steps: ['Donatur', 'Sekolah', 'Siswa']
@@ -87,7 +75,6 @@ export const TEAM_PROJECTS = [
     id: 'buku-tamu-digital',
     title: 'Buku Tamu Digital — Aplikasi Android Offline-First',
     category: 'Mobile',
-    year: '2026',
     status: 'Android App',
     summary:
       'Aplikasi Android offline-first berbahasa Kotlin dengan Room Persistence Library (SQLite) yang menggantikan buku tamu kertas bagi resepsionis dan staf kantor dengan isolasi data privat per pengguna.',
@@ -103,11 +90,6 @@ export const TEAM_PROJECTS = [
       'Timestamp kunjungan otomatis serta rekapitulasi jumlah tamu harian secara instan.',
       'Isolasi privasi data antar pengguna melalui relasi foreign key user_id.'
     ],
-    metrics: [
-      { label: 'Platform', value: 'Android Native' },
-      { label: 'Mode Operasi', value: 'Offline-First' },
-      { label: 'Database Lokal', value: 'Room SQLite' }
-    ],
     flow: {
       shape: 'box',
       steps: ['Tamu dicatat', 'Tersimpan di HP', 'Rekap harian']
@@ -122,7 +104,6 @@ export const TEAM_PROJECTS = [
     id: 'lichick-preorder',
     title: 'LiChick by LUCUIH — Platform Pre-Order Kuliner',
     category: 'Web App',
-    year: '2026',
     status: 'Proyek kelompok',
     summary:
       'Website pre-order kuliner Friesmoy & Macmoy berbasis Next.js App Router + TypeScript + Tailwind CSS v4 dengan pencatatan otomatis ke Google Sheets, bukti QRIS ke Google Drive, dan konfirmasi WhatsApp.',
@@ -131,7 +112,7 @@ export const TEAM_PROJECTS = [
     solution:
       'Merancang web pre-order tanpa server backend terpisah menggunakan Next.js App Router, TypeScript, dan Google Apps Script yang menyinkronkan pesanan ke Google Sheets, menyimpan bukti bayar QRIS ke Google Drive, serta mengarahkan struk konfirmasi ke WhatsApp Admin.',
     techStack: ['Next.js', 'TypeScript', 'Tailwind CSS v4', 'Google Sheets API', 'Vercel'],
-    memberIds: ['farhan', 'rayhan', 'fahry', 'yonatahan', 'fathir'],
+    memberIds: ['farhan', 'rayhan', 'fahry', 'yonathan', 'fathir'],
     features: [
       'Menu Highlight Stage interaktif untuk 4 varian menu (Friesmoy & Macmoy varian Gerah & Original).',
       'Drawer keranjang belanja dengan pelacakan kuota porsi global secara real-time.',
@@ -139,11 +120,6 @@ export const TEAM_PROJECTS = [
       'Pencatatan pesanan otomatis ke Google Sheets serta konfirmasi struk langsung ke WhatsApp Admin.',
       'Pelacakan status pesanan untuk pembeli, dari verifikasi pembayaran sampai selesai.',
       'Dashboard admin dengan mode kasir, rekap dapur, dan ekspor Excel.'
-    ],
-    metrics: [
-      { label: 'Framework', value: 'Next.js + TS' },
-      { label: 'Integrasi', value: 'Sheets & Drive' },
-      { label: 'Deployment', value: 'Vercel Ready' }
     ],
     flow: {
       shape: 'split',
@@ -168,7 +144,6 @@ export const TEAM_PROJECTS = [
     id: 'traffic-performance',
     title: 'Traffic Performance — KPI Web Dashboard',
     category: 'Data',
-    year: '2026',
     status: 'Web Dashboard',
     summary:
       'Dashboard interaktif full-stack untuk memantau performa trafik bulanan dan pencapaian KPI lintas proyek, segmen, layanan, dan kategori, dengan data yang ditarik otomatis dari Google Sheets.',
@@ -200,7 +175,6 @@ export const TEAM_PROJECTS = [
     id: 'makeu',
     title: 'MakeU — Android Personal Finance Application',
     category: 'Mobile',
-    year: '2026',
     status: 'Android App',
     summary:
       'Aplikasi keuangan pribadi native Android untuk mencatat transaksi lewat pindai struk, mengatur jatah bulanan per kategori, dan memantau kesehatan keuangan dalam satu skor.',
@@ -239,7 +213,6 @@ export const TEAM_PROJECTS = [
     id: 'itungin',
     title: 'Itungin — Mobile-First Split Bill Platform',
     category: 'Web App',
-    year: '',
     status: 'Web Platform',
     summary:
       'Aplikasi web pembagian tagihan yang mengutamakan tampilan HP. Pengguna menghitung bersama tanpa login, cukup dengan kode sesi unik.',
@@ -272,7 +245,6 @@ export const TEAM_PROJECTS = [
     id: 'luxedrop',
     title: 'LuxeDrop — Equipment & Vehicle Rental Management System',
     category: 'Web App',
-    year: '',
     status: 'Web Platform',
     summary:
       'Platform rental kendaraan dan manajemen peralatan berbasis web, dengan peta interaktif TomTom, pengelolaan inventaris, dan live chat real-time.',
@@ -306,7 +278,6 @@ export const TEAM_PROJECTS = [
     id: 'gaplek-pos-ronda',
     title: 'Gaplek Pos Ronda — Game Domino Multiplayer di Roblox',
     category: 'Game',
-    year: '2026',
     status: 'Dalam pengembangan',
     summary:
       'Game domino gaplek untuk empat pemain dengan suasana pos ronda malam hari di kampung Indonesia, dimainkan dari sudut pandang orang pertama.',
@@ -339,7 +310,6 @@ export const TEAM_PROJECTS = [
     id: 'apple-inspired-design',
     title: 'Apple-Inspired Design — Agent Skill untuk Desain Antarmuka',
     category: 'UI/UX',
-    year: '2026',
     status: 'Agent Skill',
     summary:
       'Skill untuk agen AI yang membantu merancang, meninjau, dan membangun antarmuka web dan mobile yang terinspirasi gaya Apple, dengan warna merek pengguna sendiri. Proyek ini tidak berafiliasi dengan Apple.',
@@ -372,7 +342,6 @@ export const TEAM_PROJECTS = [
     id: 'ai-daily-journal',
     title: 'AI Daily Journal — AI-Powered Daily Journal Application',
     category: 'Web App',
-    year: '',
     status: 'Proyek tim akademik',
     summary:
       'Aplikasi jurnal harian yang memakai Gemini API untuk menganalisis tulisan pengguna, lalu merekomendasikan musik dan film yang sesuai.',
@@ -404,7 +373,6 @@ export const TEAM_PROJECTS = [
     id: 'e-commerce',
     title: 'E-Commerce Platform',
     category: 'Web App',
-    year: '',
     status: 'Proyek tim akademik',
     summary:
       'Website e-commerce dengan akses terpisah untuk admin dan pengguna, manajemen katalog produk, serta alur transaksi yang terstruktur.',
@@ -436,7 +404,6 @@ export const TEAM_PROJECTS = [
     id: 'hospital-appointment',
     title: 'Hospital Appointment System',
     category: 'Web App',
-    year: '',
     status: 'Proyek tim akademik',
     summary:
       'Platform penjadwalan layanan kesehatan untuk booking janji temu dokter, dengan pengingat pasien yang terkirim otomatis.',
