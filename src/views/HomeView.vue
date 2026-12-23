@@ -102,6 +102,7 @@ const principles = [
           <div aria-live="polite">
             <p class="mb-1 font-semibold md:sr-only">{{ selectedMember.name }}</p>
             <h2 :key="selectedMember.id" class="panel-in text-role" data-testid="member-role">{{ selectedMember.role }}</h2>
+            <p class="mt-1 text-ink-soft">Peran di pembuatan situs ini</p>
           </div>
           <p v-if="selectedProjects.length" class="mt-2 whitespace-nowrap md:mt-0">
             {{ selectedProjects.length }} proyek
@@ -113,6 +114,7 @@ const principles = [
             v-for="project in selectedProjects"
             :key="project.id"
             :project="project"
+            :note="project.contributions?.[selectedMember.id]?.role"
             :style="memberBand(selectedMember.id)"
           />
         </div>

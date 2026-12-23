@@ -57,6 +57,16 @@ describe('Beranda', () => {
     expect(panel.text()).not.toContain(TEAM_MEMBERS[1].nim)
   })
 
+  it('menampilkan peran di situs ini, lalu peran yang berbeda di tiap proyek', async () => {
+    const { wrapper } = await open('/?anggota=fahry')
+    expect(wrapper.get('[data-testid="member-role"]').text()).toBe('Lead Frontend Developer')
+
+    const rows = wrapper.findAll('[data-testid="project-row"]').map((row) => row.text())
+    expect(rows).toHaveLength(7)
+    expect(rows.find((text) => text.includes('MakeU'))).toContain('Native Android Developer')
+    expect(rows.find((text) => text.includes('Hospital'))).toContain('Backend & System Architect')
+  })
+
   it('mengatakan apa adanya saat anggota belum punya proyek', async () => {
     const { wrapper } = await open('/?anggota=farhan')
     expect(wrapper.get('[data-testid="no-projects"]').text()).toBe('Farhan belum menambahkan proyek.')

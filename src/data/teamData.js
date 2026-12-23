@@ -9,6 +9,9 @@ export const TEAM_IDENTITY = {
 /**
  * Enam anggota Kelompok 2. Urutan di sini menentukan urutan di Beranda.
  *
+ * `role`: peran di pembuatan situs ini. Peran di tiap proyek diisi di `contributions` pada
+ * projectsData.js.
+ *
  * `photo`: hapus latar fotonya, simpan sebagai PNG atau WebP transparan di `public/foto/`, lalu
  * isi path-nya, misalnya '/foto/farhan.png'. Potong pas di bahu, supaya orangnya berdiri di atas
  * warna anggota. Selama kosong, yang tampil adalah siluet.
@@ -55,7 +58,7 @@ export const TEAM_MEMBERS = [
     nickname: 'Fahry',
     name: 'Muhamad Fahry Ar Raafi',
     nim: '102042330159',
-    role: 'Full-Stack Web & Mobile Developer',
+    role: 'Lead Frontend Developer',
     bio: 'Mahasiswa Sistem Informasi Telkom University dan Web Developer bersertifikat BNSP, dengan pengalaman membangun dashboard data full-stack, aplikasi Android native, dan produk web mobile-first.',
     skills: ['Next.js & React', 'TypeScript', 'Laravel & PHP', 'Kotlin & Jetpack Compose', 'PostgreSQL & MySQL', 'REST API', 'Visualisasi Data', 'Playwright & PHPUnit'],
     contributions: [
