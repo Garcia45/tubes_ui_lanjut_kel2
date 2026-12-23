@@ -20,6 +20,11 @@ const route = useRoute()
 const router = useRouter()
 const store = usePortfolioStore()
 
+const titleWords = [
+  { letters: [...'SI-23-02'], start: 0 },
+  { letters: [...'Collective'], start: 8 }
+]
+
 const showIntro = !introPlayed
 introPlayed = true
 
@@ -67,8 +72,15 @@ const principles = [
   <div>
     <section id="tim" aria-labelledby="judul-beranda" :class="{ intro: showIntro }">
       <div class="px-margin pb-6 pt-3 md:pb-8 md:pt-6">
-        <h1 id="judul-beranda" class="intro-title text-title">
-          <span class="whitespace-nowrap">SI-23-02</span> Collective
+        <h1 id="judul-beranda" class="text-title" aria-label="SI-23-02 Collective">
+          <template v-for="(word, w) in titleWords" :key="w">
+            <span class="title-word" aria-hidden="true"><span
+                v-for="(letter, i) in word.letters"
+                :key="i"
+                class="title-letter"
+                :style="{ '--i': word.start + i }"
+              >{{ letter }}</span></span>{{ w === 0 ? ' ' : '' }}
+          </template>
         </h1>
         <p class="intro-text mt-3 text-lead md:mt-4">
           Portofolio enam mahasiswa S1 Sistem Informasi, kelas

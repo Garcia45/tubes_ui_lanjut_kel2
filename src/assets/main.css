@@ -108,6 +108,17 @@
     @apply h-[52px] md:h-[44px] rounded-control border border-ink-soft bg-page px-4 text-body text-ink placeholder:text-ink-soft placeholder:opacity-100;
   }
 
+  /* Judul Beranda dipecah per huruf untuk animasi pembuka. */
+  .title-word {
+    display: inline-block;
+    white-space: nowrap;
+    clip-path: inset(-0.15em -0.1em -0.03em);
+  }
+
+  .title-letter {
+    display: inline-block;
+  }
+
   /* Bidang warna milik anggota. Warnanya diisi lewat style --band. */
   .band {
     background-color: var(--band, var(--ink));

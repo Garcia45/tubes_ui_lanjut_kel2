@@ -92,6 +92,27 @@ describe('Beranda', () => {
   })
 })
 
+describe('Bidang yang mengikuti kursor', () => {
+  it('muncul untuk mouse, tidak untuk sentuhan, dan tidak dibaca pembaca layar', async () => {
+    const { wrapper } = await open('/?anggota=fahry')
+    const row = wrapper.get('[data-testid="project-row"]')
+
+    await row.trigger('pointerenter', { pointerType: 'touch' })
+    expect(row.find('[data-testid="flowing-band"]').exists()).toBe(false)
+
+    await row.trigger('pointerenter', { pointerType: 'mouse' })
+    await flushPromises()
+    const band = row.get('[data-testid="flowing-band"]')
+    expect(band.element.closest('[aria-hidden="true"]')).not.toBeNull()
+    expect(band.classes()).toContain('is-on')
+    expect(band.text()).toContain('Full-Stack Web Developer')
+    expect(band.text()).toContain('Next.js')
+
+    await row.trigger('pointerleave')
+    expect(band.classes()).not.toContain('is-on')
+  })
+})
+
 describe('Halaman Proyek dan detail', () => {
   it('memakai nama situs yang sama di judul tiap halaman', () => {
     appRouter.getRoutes().forEach(({ meta }) => expect(meta.title).toContain('SI-23-02 Collective'))
