@@ -129,11 +129,11 @@ export const TEAM_PROJECTS = [
     },
     contributions: {
       farhan: {
-        role: 'Product Planner, proyek kelompok',
+        role: 'Data & Quality Assurance, proyek kelompok',
         tasks: [
-          'Menyusun kebutuhan pembeli dan admin untuk alur pre-order.',
-          'Merencanakan kuota porsi dan jadwal pengambilan pesanan.',
-          'Menentukan prioritas fitur untuk pembeli dan admin.'
+          'Menyusun data pesanan yang perlu dicatat.',
+          'Menentukan tahapan status pesanan, dari verifikasi pembayaran sampai selesai.',
+          'Menguji alur pemesanan, unggah bukti QRIS, dan konfirmasi WhatsApp.'
         ]
       },
       rayhan: {
@@ -161,11 +161,11 @@ export const TEAM_PROJECTS = [
         ]
       },
       fathir: {
-        role: 'Data & Quality Assurance, proyek kelompok',
+        role: 'Product Planner, proyek kelompok',
         tasks: [
-          'Menyusun data pesanan yang perlu dicatat.',
-          'Menentukan tahapan status pesanan, dari verifikasi pembayaran sampai selesai.',
-          'Menguji alur pemesanan, unggah bukti QRIS, dan konfirmasi WhatsApp.'
+          'Menyusun kebutuhan pembeli dan admin untuk alur pre-order.',
+          'Merencanakan kuota porsi dan jadwal pengambilan pesanan.',
+          'Menentukan prioritas fitur untuk pembeli dan admin.'
         ]
       }
     },
