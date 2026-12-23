@@ -30,7 +30,7 @@ const emit = defineEmits(['close'])
         v-if="show"
         data-testid="toast-notification"
         :data-type="type"
-        class="flex items-center justify-between gap-5 rounded-control bg-ink px-5 py-3 text-page"
+        class="flex items-center justify-between gap-5 rounded-control bg-ink px-5 py-3 text-page dark:border dark:border-ink-soft dark:bg-idle-box dark:text-ink"
       >
         <p>{{ message }}</p>
         <button type="button" class="text-link shrink-0" @click="emit('close')">Tutup</button>

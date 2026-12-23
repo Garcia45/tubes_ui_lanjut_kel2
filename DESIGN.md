@@ -30,6 +30,7 @@ colors:
     outline: "#A9B1C0"
     skeleton: "#232B3C"
     figure-idle: "#566075"
+    figure: "#A9B1C0"
     member-farhan: "#56708F"
     member-rayhan: "#9A5545"
     member-fahry: "#2C4A8A"
@@ -286,6 +287,9 @@ components:
     rounded: "{rounded.control}"
     padding: 20px
     width: 480px
+  toast-dark:
+    backgroundColor: "{colors.dark.skeleton}"
+    textColor: "{colors.dark.on-surface}"
   skeleton:
     backgroundColor: "{colors.light.skeleton}"
     rounded: "{rounded.none}"
@@ -313,7 +317,7 @@ The result is direct and calm: large names, flat dark blocks of blue, maroon and
 - **Page (#DFE4EB):** a grey-blue, not white. Pure white next to these dark colours was too harsh. In dark mode the page is night blue `#121826`.
 - **Ink (#161B26):** text and the main button. In dark mode text is `#EEF1F6`. There is no separate accent colour.
 - **Member colours:** dark blues and maroons, plus one brick for Rayhan. All of them are deep, never bright or pastel, and neighbours in the row are always different colours. Text and flow lines on them are always white, in both modes. In dark mode each one is slightly lighter, so that it does not sink into the page.
-- **Greys:** `#4A5160` for secondary text and field borders, `#5A6170` for the names of members who are not selected, `#C9D0DA` for their photo boxes and `#8E97A6` for their figures.
+- **Greys:** `#4A5160` for secondary text and field borders, `#5A6170` for the names of members who are not selected, `#C9D0DA` for their photo boxes and `#8E97A6` for their figures. In dark mode the placeholder figures are `#A9B1C0`, so they do not glare.
 
 | Member | Light mode | Dark mode |
 | :--- | :--- | :--- |
@@ -372,7 +376,7 @@ Motion explains what just happened: who was picked, and where a page came from. 
 - **Changing page:** the row or photo box that was clicked grows into the coloured header of the next page, and its title or figure travels with it. The rest crossfades.
 - **Scrolling:** the six work rows are swept with colour, and text blocks rise by 14px, as they enter. Browsers without scroll-driven animation show them at once.
 - **Pointing and pressing:** the figure grows by 10%, a project title moves 12px, and buttons shrink to 97% while pressed.
-- **Pointing at a project row:** a light band slides in from the side the pointer came from and leaves where it went, so it seems to glide from row to row. It repeats the title, then shows the role or category and the first three technologies. The text stands still. Touch screens do not get it. The idea comes from Flowing Menu on reactbits.dev, rewritten in CSS.
+- **Pointing at a project row:** a light band slides in from the side the pointer came from and leaves where it went, so it seems to glide from row to row. It repeats the title, then shows the role or category and the first three technologies. The text stands still. In dark mode the band is `#232B3C` with light text. Touch screens do not get it. The idea comes from Flowing Menu on reactbits.dev, rewritten in CSS.
 - **Filtering projects:** removed bands fade out and the rest slide into place.
 - **Flow lines** draw once from start to end in 600ms. The words are visible from the start.
 - Hovering a grey member shows their colour again, as a preview.
@@ -407,7 +411,7 @@ Motion explains what just happened: who was picked, and where a page came from. 
 - **Contact list:** one plain row per member with the full name and the links GitHub, LinkedIn, Email and Instagram in aligned columns. No photos or boxes. A link that does not exist yet is left out.
 - **Wording:** headings are short noun phrases, such as "Ringkasan", "Peran dan tanggung jawab", "Fitur utama" and "Alur sistem". No nicknames and no conversational headings. Full names are used everywhere.
 - **Contact link:** a logo with its name next to it (20px on mobile, 17.5px on desktop, following the text scale), in the text colour of the area. The logo already marks it as a link, so the underline appears on hover only. Every member shows all four, two by two on mobile and in one line on desktop. A link without an address is left out.
-- **Notification:** an ink bar at the bottom right, full width on mobile, with a "Tutup" button. In dark mode it is `#EEF1F6` with dark text.
+- **Notification:** an ink bar at the bottom right, full width on mobile, with a "Tutup" button. In dark mode it is `#232B3C` with light text and a 1px border.
 - **Loading:** flat blocks in the skeleton colour, matching the size of the real text.
 - **Empty and error states:** left-aligned heading, one sentence and one action.
 - **Keyboard focus:** a 3px outline with a 3px gap. It uses the text colour of the area it is on: ink on the page, white on bands.
