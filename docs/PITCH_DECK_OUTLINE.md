@@ -63,7 +63,7 @@ Dokumen ini berisi poin siap tempel untuk **PowerPoint / Canva / Google Slides**
 **Judul Slide:** `Design System Modern & Penerapan Nielsen's Usability Heuristics`
 
 **Poin Isi Slide:**
-- **Ide Desain:** Beranda dibuka seperti layar pilih karakter di game. Tiap anggota punya warna sendiri dari keluarga biru dan maroon.
+- **Ide Desain:** Beranda dibuka seperti layar pilih karakter di game. Tiap anggota punya warna sendiri yang tua dan senada: biru, maroon, dan satu oranye tua.
 - **Visual & Responsivitas:** Dasar abu kebiruan, font `Sofia Sans`, tampilan menyesuaikan Desktop/Tablet/Mobile, dan **Dark/Light Mode** persisten (`localStorage`).
 - **4 Pilar Utama Nielsen's Heuristics yang Diterapkan:**
   - **Visibility of System Status:** `SkeletonCard`, status API di footer, dan `ToastNotification`.

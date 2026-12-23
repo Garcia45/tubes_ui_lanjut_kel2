@@ -101,7 +101,7 @@ export const TEAM_MEMBERS = [
     linkedin: 'https://linkedin.com/in/fathir-arhaj-si2302',
     email: 'fathir.arhaj@si2302-team02.id',
     instagram: 'https://www.instagram.com/',
-    photo: ''
+    photo: '/foto/fathir.webp'
   },
   {
     id: 'charles',
