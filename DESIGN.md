@@ -1,7 +1,7 @@
 ---
 version: alpha
 name: SI-23-02 Collective
-description: Portfolio of six Information Systems students. A character-select opening with all six members, flat dark blue and maroon boxes and bands, and work drawn as flows.
+description: Portfolio of six Information Systems students. A character-select opening with all six members, flat boxes and bands in dark blues, maroons and one burnt orange, and work drawn as flows.
 colors:
   primary: "#161B26"
   on-primary: "#FFFFFF"
@@ -11,8 +11,8 @@ colors:
   member-farhan: "#4B6079"
   member-rayhan: "#6B2230"
   member-fahry: "#1B2F5B"
-  member-yonathan: "#8A4A3C"
-  member-fathir: "#275566"
+  member-yonathan: "#275566"
+  member-fathir: "#A65010"
   member-charles: "#43242C"
   light:
     surface: "#DFE4EB"
@@ -33,8 +33,8 @@ colors:
     member-farhan: "#56708F"
     member-rayhan: "#842B3D"
     member-fahry: "#2C4A8A"
-    member-yonathan: "#9A5545"
-    member-fathir: "#2F687C"
+    member-yonathan: "#2F687C"
+    member-fathir: "#B35A14"
     member-charles: "#6A3945"
 typography:
   display-project:
@@ -306,13 +306,13 @@ The site opens like the character select screen of a game: all six members stand
 
 The home page shows who the members are and one work by each. Picking a member keeps the page in place: that member stays in colour, the other five turn grey, and that member's role and projects appear below. Picking a project opens its detail page. All projects together are on the Proyek page.
 
-The result is direct and calm: large names, flat dark blocks of blue and maroon, and a grey-blue page that lets them sit quietly next to each other.
+The result is direct and calm: large names, flat dark blocks of blue, maroon and burnt orange, and a grey-blue page that lets them sit quietly next to each other.
 
 ## Colors
 
 - **Page (#DFE4EB):** a grey-blue, not white. Pure white next to these dark colours was too harsh. In dark mode the page is night blue `#121826`.
 - **Ink (#161B26):** text and the main button. In dark mode text is `#EEF1F6`. There is no separate accent colour.
-- **Member colours:** two families only, blue and maroon, alternating along the row so that neighbours never match. Text and flow lines on them are always white, in both modes. In dark mode each one is slightly lighter, so that it does not sink into the page.
+- **Member colours:** dark blues and maroons, plus one burnt orange for Fathir. All of them are deep, never bright or pastel, and neighbours in the row are always different colours. Text and flow lines on them are always white, in both modes. In dark mode each one is slightly lighter, so that it does not sink into the page.
 - **Greys:** `#4A5160` for secondary text and field borders, `#5A6170` for the names of members who are not selected, `#C9D0DA` for their photo boxes and `#8E97A6` for their figures.
 
 | Member | Light mode | Dark mode |
@@ -320,8 +320,8 @@ The result is direct and calm: large names, flat dark blocks of blue and maroon,
 | Farhan | `#4B6079` steel blue | `#56708F` |
 | Rayhan | `#6B2230` maroon | `#842B3D` |
 | Fahry | `#1B2F5B` dark blue | `#2C4A8A` |
-| Yonathan | `#8A4A3C` brick | `#9A5545` |
-| Fathir | `#275566` petrol | `#2F687C` |
+| Yonathan | `#275566` petrol | `#2F687C` |
+| Fathir | `#A65010` burnt orange | `#B35A14` |
 | Charles | `#43242C` dark wine | `#6A3945` |
 
 A project by one member takes that member's colour, so a maroon row opens a maroon page. A project by several members is a group project: it belongs to nobody in particular and uses the neutral `#333A47` (dark mode `#454E60`). Inside one member's own project list, every row keeps that member's colour. Neighbours with the same colour are separated by a 2px line in the page colour.

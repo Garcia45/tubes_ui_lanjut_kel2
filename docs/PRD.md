@@ -55,15 +55,15 @@ Aturan lengkapnya ada di [`DESIGN.md`](../DESIGN.md).
 - **Warna dasar:**
   - *Light Mode:* Halaman `#DFE4EB` (abu kebiruan), teks `#161B26`, teks sekunder `#4A5160`.
   - *Dark Mode:* Halaman `#121826`, teks `#EEF1F6`, teks sekunder `#A9B1C0`.
-- **Warna anggota:** Keluarga biru dan maroon yang berselang-seling. Teks di atasnya selalu putih.
+- **Warna anggota:** Biru dan maroon tua, ditambah satu oranye tua untuk Fathir. Tidak ada warna terang. Teks di atasnya selalu putih.
 
 | Anggota | Light Mode | Dark Mode |
 | :--- | :--- | :--- |
 | Farhan | `#4B6079` | `#56708F` |
 | Rayhan | `#6B2230` | `#842B3D` |
 | Fahry | `#1B2F5B` | `#2C4A8A` |
-| Yonathan | `#8A4A3C` | `#9A5545` |
-| Fathir | `#275566` | `#2F687C` |
+| Yonathan | `#275566` | `#2F687C` |
+| Fathir | `#A65010` | `#B35A14` |
 | Charles | `#43242C` | `#6A3945` |
 | Proyek kelompok | `#333A47` | `#454E60` |
 
