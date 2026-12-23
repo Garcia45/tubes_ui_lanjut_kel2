@@ -1,229 +1,107 @@
 <script setup>
-import { computed } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
-import {
-  ArrowLeft,
-  ChevronRight,
-  Github,
-  Linkedin,
-  Mail,
-  Check
-} from 'lucide-vue-next'
+import { computed, watchEffect } from 'vue'
+import { useRoute } from 'vue-router'
 import { usePortfolioStore } from '@/stores/usePortfolioStore'
-import BaseButton from '@/components/common/BaseButton.vue'
-import SkillBadge from '@/components/common/SkillBadge.vue'
+import { memberBand, shortName } from '@/utils/portfolio'
+import { morph } from '@/utils/motion'
+import MemberFigure from '@/components/common/MemberFigure.vue'
 import SkeletonCard from '@/components/common/SkeletonCard.vue'
-import ProjectCard from '@/components/features/ProjectCard.vue'
+import ErrorState from '@/components/common/ErrorState.vue'
+import ProjectRow from '@/components/features/ProjectRow.vue'
 
 const route = useRoute()
-const router = useRouter()
 const store = usePortfolioStore()
 
 const member = computed(() => store.getMemberById(route.params.id))
+const projects = computed(() => (member.value ? store.getProjectsByMemberId(member.value.id) : []))
+const others = computed(() => store.members.filter((item) => item.id !== member.value?.id))
 
-const memberProjects = computed(() => {
-  if (!member.value) return []
-  return store.getProjectsByMemberId(member.value.id)
+watchEffect(() => {
+  if (member.value) document.title = `${member.value.name} — SI-23-02 Collective`
 })
-
-const otherMembers = computed(() => {
-  if (!member.value) return store.members
-  return store.members.filter((m) => m.id !== member.value.id)
-})
-
-function getContributors(memberIds) {
-  return memberIds.map((id) => store.getMemberById(id)).filter(Boolean)
-}
-
-function goToProject(project) {
-  router.push({ name: 'project-detail', params: { id: project.id } })
-}
 </script>
 
 <template>
-  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
-    <!-- Top Breadcrumb & Back -->
-    <div class="flex flex-wrap items-center justify-between gap-4 pb-8 border-b border-rule dark:border-ruleDark">
-      <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs sm:text-sm text-muted dark:text-pewter">
-        <RouterLink to="/" class="hover:text-ink dark:hover:text-chalk transition-colors">
-          Home
-        </RouterLink>
-        <ChevronRight class="h-3.5 w-3.5" aria-hidden="true" />
-        <RouterLink
-          :to="{ path: '/', hash: '#tim' }"
-          class="hover:text-ink dark:hover:text-chalk transition-colors"
-        >
-          Tim Kami
-        </RouterLink>
-        <ChevronRight class="h-3.5 w-3.5" aria-hidden="true" />
-        <span class="font-semibold text-ink dark:text-chalk truncate max-w-[200px] sm:max-w-none">
-          {{ member ? member.name : 'Detail Anggota' }}
-        </span>
-      </nav>
+  <SkeletonCard v-if="store.isLoading" variant="page" />
+  <ErrorState v-else-if="store.error" :message="store.error" @retry="store.fetchPortfolioData()" />
 
-      <BaseButton variant="outline" size="sm" @click="router.push({ path: '/', hash: '#tim' })">
-        <ArrowLeft class="h-4 w-4" aria-hidden="true" />
-        <span>Kembali ke Tim</span>
-      </BaseButton>
-    </div>
-
-    <!-- Loading -->
-    <div v-if="store.isLoading" class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
-      <SkeletonCard type="member" />
-      <SkeletonCard type="member" />
-    </div>
-
-    <!-- Not Found -->
-    <div
-      v-else-if="!member"
-      class="mt-12 rounded-card border border-rule dark:border-ruleDark bg-cardstock dark:bg-folio p-10 text-center max-w-xl mx-auto"
+  <article v-else-if="member" :key="member.id" :style="memberBand(member.id)">
+    <header class="band px-margin pt-3 md:grid md:min-h-[460px] md:grid-cols-12 md:gap-10 md:pt-6"
+      :style="morph('anggota', member.id)"
     >
-      <h1 class="font-editorial text-2xl font-medium text-ink dark:text-chalk">
-        Profil Anggota Tidak Ditemukan
-      </h1>
-      <p class="mt-2 text-sm text-muted dark:text-pewter">
-        Data anggota dengan ID <span class="font-mono font-semibold">{{ route.params.id }}</span> tidak tersedia pada daftar Kelompok 2 (SI-23-02).
-      </p>
-      <div class="mt-6">
-        <BaseButton variant="primary" @click="router.push('/')">Kembali ke Beranda</BaseButton>
+      <div class="flex flex-col md:col-span-7 md:pb-14">
+        <nav aria-label="Breadcrumb" class="text-small">
+          <ol class="flex flex-wrap items-center gap-x-2">
+            <li><RouterLink to="/" class="text-link">Home</RouterLink></li>
+            <li class="before:mr-2 before:content-['/']">
+              <RouterLink :to="{ path: '/', hash: '#tim' }" class="text-link">Tim Kami</RouterLink>
+            </li>
+            <li aria-current="page" class="before:mr-2 before:content-['/']">{{ member.name }}</li>
+          </ol>
+        </nav>
+        <h1 class="mt-6 text-member md:mt-auto">{{ member.name }}</h1>
+        <p class="mt-4 font-display text-heading-md font-bold">{{ member.role }}</p>
+        <div class="mt-4 flex flex-wrap items-center gap-x-8">
+          <p class="tabular-nums">NIM {{ member.nim }}</p>
+          <a :href="member.github" target="_blank" rel="noopener noreferrer" class="text-link">GitHub</a>
+          <a :href="member.linkedin" target="_blank" rel="noopener noreferrer" class="text-link">LinkedIn</a>
+          <a :href="`mailto:${member.email}`" class="text-link">Email</a>
+        </div>
+      </div>
+      <div class="mt-8 flex items-end justify-center md:col-span-5 md:mt-0">
+        <MemberFigure :member="member" :style="morph('orang', member.id, 'morph-figure')" class="h-64 w-auto fill-[var(--figure)] md:h-[380px] md:w-full" />
+      </div>
+    </header>
+
+    <div class="px-margin pt-10 lg:grid lg:grid-cols-12 lg:gap-10 lg:pt-20">
+      <div class="lg:col-span-7">
+        <p class="text-bio">{{ member.bio }}</p>
+        <h2 class="mb-4 mt-12 text-heading-md">Kontribusi di situs ini</h2>
+        <ul class="max-w-[65ch] space-y-5">
+          <li v-for="item in member.contributions" :key="item">{{ item }}</li>
+        </ul>
+      </div>
+      <div class="mt-12 lg:col-span-4 lg:col-start-9 lg:mt-0">
+        <h2 class="mb-4 text-heading-md">Keahlian</h2>
+        <ul class="space-y-2 text-body-lg">
+          <li v-for="skill in member.skills" :key="skill">{{ skill }}</li>
+        </ul>
       </div>
     </div>
 
-    <!-- Editorial Member Dossier (open layout, zero nested cards) -->
-    <div v-else class="pt-10 space-y-12">
-      <!-- Header -->
-      <header class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10 border-b border-rule dark:border-ruleDark">
-        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-6">
-          <div
-            class="flex h-20 w-20 shrink-0 items-center justify-center rounded-card border border-rule dark:border-ruleDark bg-cardstock dark:bg-folio font-editorial text-3xl font-medium text-ink dark:text-chalk"
-          >
-            {{ member.initials }}
-          </div>
+    <section class="pt-20" aria-labelledby="judul-proyek">
+      <h2 id="judul-proyek" class="px-margin pb-5 text-heading-lg md:pb-8">Proyek</h2>
+      <div v-if="projects.length" class="grid gap-0.5">
+        <ProjectRow
+          v-for="project in projects"
+          :key="project.id"
+          :project="project"
+          :style="memberBand(member.id)"
+        />
+      </div>
+      <p v-else class="px-margin" data-testid="no-projects">
+        {{ shortName(member) }} belum menambahkan proyek.
+      </p>
+    </section>
 
-          <div class="space-y-2.5">
-            <div class="flex flex-wrap items-center gap-2">
-              <SkillBadge :label="`NIM ${member.nim}`" variant="mono" />
-              <SkillBadge label="Kelompok 2 · SI-23-02" variant="primary" />
-            </div>
-
-            <h1 class="font-editorial text-3xl sm:text-5xl font-medium text-ink dark:text-chalk leading-tight">
-              {{ member.name }}
-            </h1>
-          </div>
-        </div>
-
-        <!-- Direct Links -->
-        <div class="flex flex-wrap items-center gap-2">
-          <a
-            :href="member.github"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 rounded-lg border border-rule dark:border-ruleDark bg-cardstock dark:bg-folio px-4 py-2 text-sm font-semibold text-ink dark:text-chalk hover:border-ink/40 dark:hover:border-pewter/50 transition-colors"
-          >
-            <Github class="h-4 w-4" aria-hidden="true" />
-            <span>GitHub</span>
-          </a>
-          <a
-            :href="member.linkedin"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 rounded-lg border border-rule dark:border-ruleDark bg-cardstock dark:bg-folio px-4 py-2 text-sm font-semibold text-ink dark:text-chalk hover:border-ink/40 dark:hover:border-pewter/50 transition-colors"
-          >
-            <Linkedin class="h-4 w-4" aria-hidden="true" />
-            <span>LinkedIn</span>
-          </a>
-          <a
-            :href="`mailto:${member.email}`"
-            class="inline-flex items-center gap-2 rounded-lg bg-accent hover:bg-accent-hover dark:bg-accent-dark dark:hover:bg-accent-darkHover px-4 py-2 text-sm font-semibold text-paper dark:text-obsidian transition-colors"
-          >
-            <Mail class="h-4 w-4" aria-hidden="true" />
-            <span>Email</span>
-          </a>
-        </div>
-      </header>
-
-      <!-- Bio, Skills & Contributions -->
-      <section class="grid grid-cols-1 lg:grid-cols-12 gap-12">
-        <div class="lg:col-span-5 space-y-8">
-          <div class="space-y-2.5">
-            <h2 class="text-sm font-bold text-ink dark:text-chalk">
-              Tentang Anggota
-            </h2>
-            <p class="text-sm sm:text-base text-muted dark:text-pewter leading-relaxed max-w-[52ch]">
-              {{ member.bio }}
-            </p>
-          </div>
-
-          <div class="space-y-3">
-            <h2 class="text-sm font-bold text-ink dark:text-chalk">
-              Keahlian &amp; Teknologi
-            </h2>
-            <div class="flex flex-wrap gap-2">
-              <SkillBadge
-                v-for="skill in member.skills"
-                :key="skill"
-                :label="skill"
-                variant="default"
-              />
-            </div>
-          </div>
-        </div>
-
-        <div class="lg:col-span-7 lg:pl-10 lg:border-l border-rule dark:border-ruleDark space-y-4">
-          <h2 class="text-sm font-bold text-ink dark:text-chalk">
-            Kontribusi Utama dalam Proyek Ini
-          </h2>
-          <ul class="divide-y divide-rule dark:divide-ruleDark border-y border-rule dark:border-ruleDark">
-            <li
-              v-for="(item, index) in member.contributions"
-              :key="index"
-              class="py-4 flex items-start gap-3 text-sm sm:text-base text-ink/90 dark:text-chalk/90 leading-relaxed"
-            >
-              <Check class="h-4 w-4 text-accent dark:text-accent-dark shrink-0 mt-1" aria-hidden="true" />
-              <span>{{ item }}</span>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- Projects by This Member (shown only when member has added projects) -->
-      <section v-if="memberProjects.length > 0" class="pt-10 border-t border-rule dark:border-ruleDark space-y-6">
-        <div class="flex items-baseline justify-between gap-4">
-          <h2 class="font-editorial text-2xl sm:text-3xl font-medium text-ink dark:text-chalk">
-            Proyek yang Pernah Dikerjakan ({{ memberProjects.length }})
-          </h2>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <ProjectCard
-            v-for="project in memberProjects"
-            :key="project.id"
-            :project="project"
-            :contributors="getContributors(project.memberIds)"
-            @select="goToProject"
-          />
-        </div>
-      </section>
-
-      <!-- Other Team Members Switcher -->
-      <section class="pt-10 border-t border-rule dark:border-ruleDark">
-        <h2 class="text-sm font-bold text-ink dark:text-chalk mb-4">
-          Anggota Kelompok 2 Lainnya
-        </h2>
-        <div class="flex flex-wrap gap-2.5">
+    <section class="px-margin pb-14 pt-20" aria-labelledby="judul-lain">
+      <h2 id="judul-lain" class="mb-4 font-sans text-body font-semibold tracking-normal">Anggota lain</h2>
+      <ul>
+        <li v-for="other in others" :key="other.id" class="reveal">
           <RouterLink
-            v-for="other in otherMembers"
-            :key="other.id"
-            :to="`/member/${other.id}`"
-            class="inline-flex items-center gap-2.5 rounded-lg border border-rule dark:border-ruleDark bg-cardstock dark:bg-folio px-3.5 py-2 text-xs sm:text-sm font-medium text-ink dark:text-chalk hover:border-accent dark:hover:border-accent-dark hover:text-accent dark:hover:text-accent-dark transition-colors"
+            :to="{ name: 'member-detail', params: { id: other.id } }"
+            class="inline-block py-1.5 font-display text-[2rem] font-bold leading-tight text-idle decoration-[3px] underline-offset-[6px] hover:text-ink hover:underline md:text-[2.5rem]"
           >
-            <span class="font-editorial text-xs font-medium text-muted dark:text-pewter">
-              {{ other.initials }}
-            </span>
-            <span>{{ other.name }}</span>
+            {{ other.name }}
           </RouterLink>
-        </div>
-      </section>
-    </div>
-  </div>
+        </li>
+      </ul>
+    </section>
+  </article>
+
+  <section v-else class="px-margin py-16">
+    <h1 class="text-heading-lg">Anggota Tidak Ditemukan</h1>
+    <p class="my-4">Profil ini tidak ada di Kelompok 2 atau alamatnya salah ketik.</p>
+    <RouterLink :to="{ path: '/', hash: '#tim' }" class="text-link">Lihat semua anggota</RouterLink>
+  </section>
 </template>

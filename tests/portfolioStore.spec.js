@@ -131,4 +131,24 @@ describe('usePortfolioStore', () => {
     expect(window.localStorage.getItem('si2302-collective-theme')).toBe('light')
     expect(document.documentElement.classList.contains('dark')).toBe(false)
   })
+
+  it('selalu mulai dari mode terang walau perangkat memakai mode gelap', () => {
+    vi.stubGlobal('matchMedia', () => ({ matches: true }))
+    const store = usePortfolioStore()
+
+    store.initDarkMode()
+
+    expect(store.isDarkMode).toBe(false)
+    expect(document.documentElement.classList.contains('dark')).toBe(false)
+    vi.unstubAllGlobals()
+  })
+
+  it('tetap mengingat mode gelap yang dipilih pengunjung', () => {
+    window.localStorage.setItem('si2302-collective-theme', 'dark')
+    const store = usePortfolioStore()
+
+    store.initDarkMode()
+
+    expect(store.isDarkMode).toBe(true)
+  })
 })

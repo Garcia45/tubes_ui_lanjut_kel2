@@ -3,6 +3,12 @@ export const PROJECT_CATEGORIES = ['All', 'Web App', 'UI/UX', 'Mobile', 'Data']
 /**
  * Daftar proyek Kelompok 2 (SI-23-02).
  * Setiap anggota menambahkan proyek nyata mereka dengan mencantumkan ID anggota di `memberIds`.
+ * ID pertama adalah pemiliknya dan menentukan warna proyek.
+ *
+ * `flow` menggambar cara kerja proyek. Pilih bentuk yang sesuai prosesnya:
+ *   'stairs' untuk tahapan, 'line' untuk serah terima, 'box' untuk yang berjalan sendiri atau
+ *   offline, dan 'split' untuk satu sumber (`source`) ke beberapa tujuan (`steps`).
+ * `contributions` berisi peran dan tugas tiap anggota di proyek itu.
  */
 export const TEAM_PROJECTS = [
   {
@@ -11,7 +17,6 @@ export const TEAM_PROJECTS = [
     category: 'Web App',
     year: '2026',
     status: 'HRIS Platform',
-    iconName: 'Users',
     summary:
       'Sistem Manajemen SDM terintegrasi untuk pengelolaan data pegawai, rotasi departemen, pemantauan kontrak, rekrutmen pelamar, serta ekspor laporan Excel dengan keamanan 2FA dan enkripsi NIP.',
     problem:
@@ -31,6 +36,13 @@ export const TEAM_PROJECTS = [
       { label: 'Ekspor Laporan', value: 'Excel (.xlsx)' },
       { label: 'Modul Inti', value: 'Pegawai & Rekrutmen' }
     ],
+    flow: {
+      shape: 'stairs',
+      steps: ['Lowongan', 'Administrasi', 'Tes', 'Interview', 'Offering']
+    },
+    contributions: {
+      rayhan: { role: '', tasks: [] }
+    },
     demoUrl: '',
     repoUrl: 'https://github.com/Garcia45/Hrms-antara'
   },
@@ -40,7 +52,6 @@ export const TEAM_PROJECTS = [
     category: 'Web App',
     year: '2026',
     status: 'Web Platform',
-    iconName: 'GraduationCap',
     summary:
       'Platform web yang menghubungkan donatur dengan siswa kurang mampu melalui sekolah-sekolah terdaftar, dibangun menggunakan Laravel 11, React, Inertia.js, dan Tailwind CSS.',
     problem:
@@ -60,6 +71,13 @@ export const TEAM_PROJECTS = [
       { label: 'Frontend', value: 'React + Inertia' },
       { label: 'Autentikasi', value: 'Sanctum & OAuth' }
     ],
+    flow: {
+      shape: 'line',
+      steps: ['Donatur', 'Sekolah', 'Siswa']
+    },
+    contributions: {
+      rayhan: { role: '', tasks: [] }
+    },
     demoUrl: '',
     repoUrl: 'https://github.com/Garcia45/E-SIMPATI'
   },
@@ -69,7 +87,6 @@ export const TEAM_PROJECTS = [
     category: 'Mobile',
     year: '2026',
     status: 'Android App',
-    iconName: 'BookOpen',
     summary:
       'Aplikasi Android offline-first berbahasa Kotlin dengan Room Persistence Library (SQLite) yang menggantikan buku tamu kertas bagi resepsionis dan staf kantor dengan isolasi data privat per pengguna.',
     problem:
@@ -89,6 +106,13 @@ export const TEAM_PROJECTS = [
       { label: 'Mode Operasi', value: 'Offline-First' },
       { label: 'Database Lokal', value: 'Room SQLite' }
     ],
+    flow: {
+      shape: 'box',
+      steps: ['Tamu dicatat', 'Tersimpan di HP', 'Rekap harian']
+    },
+    contributions: {
+      rayhan: { role: '', tasks: [] }
+    },
     demoUrl: '',
     repoUrl: 'https://github.com/Garcia45/BukuTamuDigital'
   },
@@ -98,7 +122,6 @@ export const TEAM_PROJECTS = [
     category: 'Web App',
     year: '2026',
     status: 'Pre-Order Web',
-    iconName: 'ShoppingBag',
     summary:
       'Website pre-order kuliner Friesmoy & Macmoy berbasis Next.js App Router + TypeScript + Tailwind CSS v4 dengan pencatatan otomatis ke Google Sheets, bukti QRIS ke Google Drive, dan konfirmasi WhatsApp.',
     problem:
@@ -118,6 +141,14 @@ export const TEAM_PROJECTS = [
       { label: 'Integrasi', value: 'Sheets & Drive' },
       { label: 'Deployment', value: 'Vercel Ready' }
     ],
+    flow: {
+      shape: 'split',
+      source: 'Pesanan',
+      steps: ['Google Sheets', 'Google Drive', 'WhatsApp']
+    },
+    contributions: {
+      rayhan: { role: '', tasks: [] }
+    },
     demoUrl: '',
     repoUrl: 'https://github.com/Garcia45/lichick'
   }
