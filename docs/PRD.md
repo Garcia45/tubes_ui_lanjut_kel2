@@ -8,7 +8,7 @@
 | **Program Studi** | S1 Sistem Informasi |
 | **Tech Stack Utama** | Vue 3 (`<script setup>`), Vite, Tailwind CSS, Pinia, Vue Router, Axios, Vitest |
 | **Repositori GitHub** | `https://github.com/Garcia45/tubes_ui_lanjut_kel2` |
-| **Status** | Build produksi berhasil · 81/81 tes lulus (23 Desember 2026) |
+| **Status** | Build produksi berhasil · 87/87 tes lulus (23 Desember 2026) |
 
 ---
 
@@ -39,7 +39,7 @@
 
 ### 2.2 Solusi yang Ditawarkan
 1. **Direktori Profil Terpusat:** Beranda dibuka dengan enam foto anggota dalam satu baris (`MemberPicker`). Saat satu anggota dipilih, lima lainnya menjadi abu-abu, lalu peran dan daftar proyeknya muncul di bawah. Halaman profil (`/member/:id`) memuat bio, keahlian, kontribusi pada situs ini, dan seluruh proyeknya.
-2. **Katalog Proyek Multi-Filter:** Halaman `/proyek` menampilkan 13 proyek nyata milik anggota, dengan pencarian langsung, filter kategori, dan filter per anggota. Tiap proyek digambarkan lewat alur sistemnya sendiri (`FlowDiagram`).
+2. **Katalog Proyek Multi-Filter:** Halaman `/proyek` menampilkan 15 proyek nyata milik anggota, dengan pencarian langsung, filter kategori, dan filter per anggota. Tiap proyek digambarkan lewat alur sistemnya sendiri (`FlowDiagram`).
 3. **Proyek Pribadi dan Proyek Kelompok:** Proyek dengan satu anggota memakai warna anggota itu. Proyek yang dikerjakan bersama, seperti LiChick by LUCUIH, memakai warna netral dan muncul di semua anggota yang mengerjakannya.
 4. **Umpan Balik Sistem yang Jelas:** Responsif di Desktop/Tablet/Mobile, Dark/Light Mode tersimpan di `localStorage`, serta dilengkapi `SkeletonCard`, `ErrorState` + Coba Lagi, `EmptyState` + Reset Filter, dan `ToastNotification`.
 
@@ -77,7 +77,7 @@ Aturan lengkapnya ada di [`DESIGN.md`](../DESIGN.md).
 | :--- | :--- |
 | **1. Visibility of System Status** | Status API di footer (`API: HTTP 200 OK`, `API: Memuat`, `API: Error`, atau `API: Data lokal`), `SkeletonCard` saat simulasi loading, penanda halaman aktif di `AppNavbar`, dan `ToastNotification`. |
 | **2. Match Between System & Real World** | Bahasa Indonesia yang jelas bagi civitas akademika Sistem Informasi, serta alur proyek yang digambar sesuai proses aslinya (tahapan, serah terima, atau satu sumber ke beberapa tujuan). |
-| **3. User Control & Freedom** | Batalkan pilihan anggota lewat "Lihat semua anggota" atau tombol Escape, **Reset Filter** saat hasil pencarian kosong, breadcrumb di halaman detail, tombol tutup pada `ToastNotification`, dan pengalih tema. |
+| **3. User Control & Freedom** | Batalkan pilihan anggota lewat "Lihat semua anggota" atau tombol Escape, **Reset Filter** saat hasil pencarian kosong, tombol **Kembali** di semua halaman selain Beranda, breadcrumb di halaman detail, tombol tutup pada `ToastNotification`, dan pengalih tema. |
 | **4. Consistency & Standards** | Satu gaya tombol utama (`BaseButton`), satu baris proyek (`ProjectRow`) di Beranda dan profil, tautan kontak seragam (`SocialLink`), dan penanda fokus keyboard di seluruh halaman. |
 | **5. Error Prevention** | Kategori dan anggota dipilih dari daftar, bukan diketik. Tombol repositori dan demo tidak ditampilkan kalau alamatnya belum ada. |
 | **6. Recognition Rather Than Recall** | Placeholder pencarian menjelaskan apa yang bisa dicari, dropdown menampilkan nama lengkap anggota, dan ada penghitung hasil ("Menampilkan X dari Y proyek"). |
@@ -106,6 +106,7 @@ tubes_ui_lanjut_kel2/
 │   │   └── motion.css
 │   ├── components/
 │   │   ├── common/
+│   │   │   ├── BackButton.vue
 │   │   │   ├── BaseButton.vue
 │   │   │   ├── EmptyState.vue
 │   │   │   ├── ErrorState.vue
@@ -276,17 +277,18 @@ Pengujian otomatis dilakukan pada tingkat komponen, halaman, dan logika store me
 
 ### 7.2 Hasil Pengujian
 
-*Dijalankan 23 Desember 2026 dengan `vitest run`: **7 file tes lulus (7/7), 81 tes lulus (81/81)**. Jumlahnya bertambah sendiri saat ada proyek baru, karena data dan halaman detail tiap proyek ikut dites.*
+*Dijalankan 23 Desember 2026 dengan `vitest run`: **8 file tes lulus (8/8), 87 tes lulus (87/87)**. Jumlahnya bertambah sendiri saat ada proyek baru, karena data dan halaman detail tiap proyek ikut dites.*
 
 | File Tes | Jumlah | Yang Diuji | Hasil |
 | :--- | :-: | :--- | :-: |
 | `tests/BaseButton.spec.js` | 4 | Teks dan variant, tombol nonaktif, spinner dan `aria-busy` saat loading, event `click` | **PASS** |
+| `tests/BackButton.spec.js` | 2 | Tombol Kembali ke halaman sebelumnya, atau ke halaman induk saat dibuka langsung dari tautan | **PASS** |
 | `tests/data.spec.js` | 18 | ID, NIM, tautan, foto, kategori, dan alur, supaya salah ketik ketahuan sebelum sampai ke situs | **PASS** |
 | `tests/MemberCard.spec.js` | 9 | Nama, foto dan siluet, event `select`, kelengkapan NIM dan role 6 anggota, lima anggota lain menjadi abu-abu saat satu dipilih, Escape dan tombol panah | **PASS** |
 | `tests/portfolioStore.spec.js` | 10 | Pengambilan data, tampil tanpa menunggu API, error state, filter kategori/pencarian/anggota, reset filter, Dark Mode di `localStorage`, selalu mulai dari Light Mode, browser yang memblokir `localStorage`, simulasi yang ditekan bertumpuk | **PASS** |
 | `tests/motion.spec.js` | 3 | Pindah halaman di browser tanpa View Transitions, dan gerak yang mati saat perangkat meminta gerakan dikurangi | **PASS** |
 | `tests/scroll.spec.js` | 4 | Posisi halaman tetap saat refresh, menu dan tautan Kontak tetap membuka bagiannya, penyimpanan browser yang diblokir | **PASS** |
-| `tests/views.spec.js` | 33 | Beranda, pilihan anggota, pencarian dan Reset Filter, detail setiap proyek, proyek kelompok, judul tab, tautan kontak, halaman yang tidak ditemukan | **PASS** |
+| `tests/views.spec.js` | 37 | Beranda, pilihan anggota, pencarian dan Reset Filter, detail setiap proyek, proyek kelompok, judul tab, tautan kontak, halaman yang tidak ditemukan | **PASS** |
 
 ---
 

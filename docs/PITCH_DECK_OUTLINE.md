@@ -50,12 +50,12 @@ Dokumen ini berisi poin siap tempel untuk **PowerPoint / Canva / Google Slides**
   - Portofolio statis minim feedback sistem (loading/error) dan belum teruji secara otomatis.
 - **Solusi (SI-23-02 Collective):**
   - Direktori terpusat 6 anggota + halaman detail profil (`/member/:id`).
-  - Katalog 13 proyek nyata dengan pencarian langsung, filter kategori, dan filter per anggota.
+  - Katalog 15 proyek nyata dengan pencarian langsung, filter kategori, dan filter per anggota.
   - Setiap proyek digambarkan lewat alur sistemnya sendiri.
   - Daftar kontak enam anggota dan Dark/Light Mode.
 
 > **Speaker Notes (Farhan):**
-> "Masalah utama yang kami temukan adalah sulitnya mempresentasikan profil dan rekam jejak karya seluruh anggota tim dalam satu tempat yang mudah dijelajahi. Karena itu, kami membangun SI-23-02 Collective yang menyatukan profil 6 anggota dan 13 proyek yang benar-benar kami kerjakan."
+> "Masalah utama yang kami temukan adalah sulitnya mempresentasikan profil dan rekam jejak karya seluruh anggota tim dalam satu tempat yang mudah dijelajahi. Karena itu, kami membangun SI-23-02 Collective yang menyatukan profil 6 anggota dan 15 proyek yang benar-benar kami kerjakan."
 
 ---
 
@@ -131,23 +131,24 @@ Dokumen ini berisi poin siap tempel untuk **PowerPoint / Canva / Google Slides**
 ---
 
 ## Slide 7 — Automated Testing (Vitest) & Build Verification
-**Judul Slide:** `Kualitas Terjamin: 81/81 Tes Otomatis Lulus`
+**Judul Slide:** `Kualitas Terjamin: 87/87 Tes Otomatis Lulus`
 
 **Poin Isi Slide:**
 - **Stack Pengujian:** `Vitest` + `@vue/test-utils` + `jsdom` (`npm run test`).
 - **Hasil Pengujian Aktual:**
   - `tests/BaseButton.spec.js` — **4/4** (variant, disabled, spinner loading, klik).
+  - `tests/BackButton.spec.js` — **2/2** (kembali ke halaman sebelumnya, atau ke halaman induk).
   - `tests/data.spec.js` — **18/18** (ID, tautan, foto, dan isi setiap proyek).
   - `tests/MemberCard.spec.js` — **9/9** (nama, foto, pilihan anggota, keyboard).
   - `tests/portfolioStore.spec.js` — **10/10** (fetch API, tampil tanpa menunggu API, error state, simulasi bertumpuk, filter, reset, Dark Mode).
   - `tests/motion.spec.js` — **3/3** (perpindahan halaman dan *reduced motion*).
   - `tests/scroll.spec.js` — **4/4** (posisi halaman tetap saat refresh).
-  - `tests/views.spec.js` — **33/33** (Beranda, pencarian, detail setiap proyek, kontak, 404).
-- **Total:** **7 file tes, 81 tes lulus (100%)** & `npm run build` sukses tanpa error.
+  - `tests/views.spec.js` — **37/37** (Beranda, pencarian, detail setiap proyek, kontak, 404).
+- **Total:** **8 file tes, 87 tes lulus (100%)** & `npm run build` sukses tanpa error.
 - *(Jalankan `npm run test` sebelum presentasi, karena jumlah tes bertambah tiap ada proyek baru.)*
 
 > **Speaker Notes (Charles Prayoga Sanjaya):**
-> "Sebagai QA & DevOps, saya memastikan setiap komponen kritis dan logika state Pinia teruji secara otomatis menggunakan Vitest. Hasil eksekusi terakhir menunjukkan 81 dari 81 tes lulus, dan production build Vite berjalan bersih tanpa error sebelum kami push ke GitHub."
+> "Sebagai QA & DevOps, saya memastikan setiap komponen kritis dan logika state Pinia teruji secara otomatis menggunakan Vitest. Hasil eksekusi terakhir menunjukkan 87 dari 87 tes lulus, dan production build Vite berjalan bersih tanpa error sebelum kami push ke GitHub."
 
 ---
 

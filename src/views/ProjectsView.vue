@@ -1,5 +1,6 @@
 <script setup>
 import { usePortfolioStore } from '@/stores/usePortfolioStore'
+import BackButton from '@/components/common/BackButton.vue'
 import SkeletonCard from '@/components/common/SkeletonCard.vue'
 import ErrorState from '@/components/common/ErrorState.vue'
 import EmptyState from '@/components/common/EmptyState.vue'
@@ -15,7 +16,8 @@ function getContributors(memberIds) {
 
 <template>
   <div>
-    <div class="px-margin pb-10 pt-6 md:pt-16">
+    <div class="px-margin pb-10 pt-5 md:pt-6">
+      <BackButton fallback="/" class="mb-6 md:mb-8" />
       <h1 class="mb-6 text-title md:mb-10">Proyek</h1>
       <ProjectFilterBar
         v-model:search-query="store.searchQuery"

@@ -401,7 +401,8 @@ Motion explains what just happened: who was picked, and where a page came from. 
 - **Placeholder project:** until a project has real content, use "Judul Proyek", "Deskripsi Singkat" and "Langkah 1", never an invented project.
 - **Filter row:** search, text tabs, member select and result count, directly on the page. The active tab is underlined.
 - **Fact list:** label in secondary text, value below it in ink.
-- **Button:** one filled style, for the single main action of a view. Everything else is an underlined text link or text button.
+- **Button:** one filled style, for the single main action of a view. Everything else is an underlined text link or text button, except "Kembali".
+- **Back button:** "Kembali", an outlined button in the text colour, above the breadcrumb or the page title on every page except Home. It returns to the previous page. Opened straight from a link, it goes to the page above: the project list, "Tim Kami" or Home.
 - **Form field:** label above, 1px border, 52px tall on mobile and 44px on desktop. Used for the search field and the member select on the Proyek page. The site has no contact form.
 - **Contact list:** one plain row per member with the full name and the links GitHub, LinkedIn, Email and Instagram in aligned columns. No photos or boxes. A link that does not exist yet is left out.
 - **Wording:** headings are short noun phrases, such as "Ringkasan", "Peran dan tanggung jawab", "Fitur utama" and "Alur sistem". No nicknames and no conversational headings. Full names are used everywhere.
