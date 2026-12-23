@@ -461,5 +461,43 @@ export const TEAM_PROJECTS = [
     },
     demoUrl: '',
     repoUrl: ''
+  },
+  {
+    id: 'lokerin',
+    title: 'Lokerin — Platform Pencari Lowongan Kerja',
+    category: 'Web App',
+    status: 'Proyek tim, 6 orang',
+    summary:
+      'Website lowongan kerja berbasis Laravel yang mempertemukan pencari kerja dan perusahaan. Pencari kerja bisa mencari lowongan, melamar, dan memantau status lamarannya dalam satu tempat.',
+    problem:
+      'Pencari kerja perlu mencari lowongan, mengirim CV, dan menanyakan kabar lamaran lewat tempat yang berbeda-beda, sedangkan perusahaan harus menyortir pelamar secara manual.',
+    solution:
+      'Menyatukan pencarian lowongan, profil dan CV, lamaran, serta seleksi pelamar dalam satu website, dengan halaman terpisah untuk pencari kerja, perusahaan, dan admin.',
+    techStack: ['Laravel', 'PHP', 'Blade', 'Tailwind CSS', 'PHPUnit', 'Selenium'],
+    memberIds: ['fathir'],
+    features: [
+      'Pencarian lowongan berdasarkan kata kunci, lokasi, kategori, jenis kerja, dan rentang gaji.',
+      'Profil pencari kerja berisi pendidikan, keahlian, pengalaman, dan CV.',
+      'Status lamaran dari menunggu ditinjau, diproses, sampai lolos seleksi atau ditolak.',
+      'Halaman perusahaan untuk mengelola lowongan dan meninjau pelamar.',
+      'Halaman admin untuk memverifikasi perusahaan dan mengawasi lowongan.'
+    ],
+    flow: {
+      shape: 'stairs',
+      steps: ['Daftar', 'Cari lowongan', 'Kirim lamaran', 'Pantau status']
+    },
+    contributions: {
+      fathir: {
+        role: 'Authentication & QA Engineer, proyek tim',
+        tasks: [
+          'Mengembangkan pendaftaran akun dengan pilihan peran pencari kerja atau perusahaan.',
+          'Membuat logout yang aman dan verifikasi Google reCAPTCHA untuk login dan pendaftaran.',
+          'Menguji alur pendaftaran, login, dan logout dengan PHPUnit dan Selenium.',
+          'Menggabungkan hasil kerja tim dan memperbaiki halaman yang bermasalah setelah digabung.'
+        ]
+      }
+    },
+    demoUrl: '',
+    repoUrl: 'https://github.com/kelompok-f-si24/SI2402-KELF'
   }
 ]

@@ -131,23 +131,23 @@ Dokumen ini berisi poin siap tempel untuk **PowerPoint / Canva / Google Slides**
 ---
 
 ## Slide 7 — Automated Testing (Vitest) & Build Verification
-**Judul Slide:** `Kualitas Terjamin: 77/77 Tes Otomatis Lulus`
+**Judul Slide:** `Kualitas Terjamin: 79/79 Tes Otomatis Lulus`
 
 **Poin Isi Slide:**
 - **Stack Pengujian:** `Vitest` + `@vue/test-utils` + `jsdom` (`npm run test`).
 - **Hasil Pengujian Aktual:**
   - `tests/BaseButton.spec.js` — **4/4** (variant, disabled, spinner loading, klik).
-  - `tests/data.spec.js` — **16/16** (ID, tautan, foto, dan isi setiap proyek).
+  - `tests/data.spec.js` — **17/17** (ID, tautan, foto, dan isi setiap proyek).
   - `tests/MemberCard.spec.js` — **9/9** (nama, foto, pilihan anggota, keyboard).
   - `tests/portfolioStore.spec.js` — **10/10** (fetch API, tampil tanpa menunggu API, error state, simulasi bertumpuk, filter, reset, Dark Mode).
   - `tests/motion.spec.js` — **3/3** (perpindahan halaman dan *reduced motion*).
   - `tests/scroll.spec.js` — **4/4** (posisi halaman tetap saat refresh).
-  - `tests/views.spec.js` — **31/31** (Beranda, pencarian, detail setiap proyek, kontak, 404).
-- **Total:** **7 file tes, 77 tes lulus (100%)** & `npm run build` sukses tanpa error.
+  - `tests/views.spec.js` — **32/32** (Beranda, pencarian, detail setiap proyek, kontak, 404).
+- **Total:** **7 file tes, 79 tes lulus (100%)** & `npm run build` sukses tanpa error.
 - *(Jalankan `npm run test` sebelum presentasi, karena jumlah tes bertambah tiap ada proyek baru.)*
 
 > **Speaker Notes (Charles Prayoga Sanjaya):**
-> "Sebagai QA & DevOps, saya memastikan setiap komponen kritis dan logika state Pinia teruji secara otomatis menggunakan Vitest. Hasil eksekusi terakhir menunjukkan 77 dari 77 tes lulus, dan production build Vite berjalan bersih tanpa error sebelum kami push ke GitHub."
+> "Sebagai QA & DevOps, saya memastikan setiap komponen kritis dan logika state Pinia teruji secara otomatis menggunakan Vitest. Hasil eksekusi terakhir menunjukkan 79 dari 79 tes lulus, dan production build Vite berjalan bersih tanpa error sebelum kami push ke GitHub."
 
 ---
 
