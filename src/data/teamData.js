@@ -55,12 +55,27 @@ export const TEAM_MEMBERS = [
     name: 'Muhamad Fahry Ar Raafi',
     nim: '102042330159',
     role: 'Lead Frontend Developer',
-    bio: 'Mahasiswa Sistem Informasi Telkom University dan Web Developer bersertifikat BNSP, dengan pengalaman membangun dashboard data full-stack, aplikasi Android native, dan produk web mobile-first.',
-    skills: ['Next.js & React', 'TypeScript', 'Laravel & PHP', 'Kotlin & Jetpack Compose', 'PostgreSQL & MySQL', 'REST API', 'Visualisasi Data', 'Playwright & PHPUnit'],
+    bio: 'Mahasiswa Sistem Informasi Telkom University dan Web Developer bersertifikat BNSP. Berpengalaman membangun aplikasi web full-stack, dashboard data, aplikasi Android native, dan game Roblox, dari perancangan sampai pengujian.',
+    skills: [
+      'Next.js, React & Inertia.js',
+      'Vue 3 & Pinia',
+      'TypeScript & JavaScript',
+      'Tailwind CSS',
+      'Laravel & PHP',
+      'REST API & WebSocket',
+      'PostgreSQL, MySQL & Prisma',
+      'Kotlin & Jetpack Compose',
+      'Room, CameraX & ML Kit',
+      'Roblox Studio & Luau',
+      'Python',
+      'Visualisasi Data',
+      'Playwright & PHPUnit',
+      'Git, GitHub Actions & Vercel'
+    ],
     contributions: [
       'Membangun komponen inti reusable: BaseButton, SkeletonCard, ErrorState, EmptyState, dan ToastNotification.',
-      'Mengembangkan komponen fitur MemberCard, ProjectCard, dan ProjectFilterBar.',
-      'Menjaga standar arsitektur komponen, props contract, dan performa rendering Vue 3.'
+      'Mengembangkan pemilih anggota di Beranda, baris proyek, diagram alur, dan tautan kontak.',
+      'Menambahkan gerakan halus dan memastikan tampilan rapi di HP, tablet, dan laptop.'
     ],
     github: 'https://github.com/raafisupremacy',
     linkedin: 'https://www.linkedin.com/in/muhamad-fahry-ar-raafi-26a5a62b7',

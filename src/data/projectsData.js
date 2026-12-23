@@ -342,15 +342,16 @@ export const TEAM_PROJECTS = [
     id: 'gaplek-pos-ronda',
     title: 'Gaplek Pos Ronda — Game Domino Multiplayer di Roblox',
     category: 'Game',
-    status: 'Dalam pengembangan',
+    status: 'Terbit di Roblox',
     summary:
-      'Game domino gaplek untuk empat pemain dengan suasana pos ronda malam hari di kampung Indonesia, dimainkan dari sudut pandang orang pertama.',
+      'Game domino gaplek untuk empat pemain dengan suasana pos ronda malam hari di kampung Indonesia, dimainkan dari sudut pandang orang pertama. Terbit di Roblox dengan nama Dominoes: Night Watch.',
     techStack: ['Roblox Studio', 'Luau', 'Rojo'],
     memberIds: ['fahry'],
     features: [
       'Mode 2 lawan 2 dan individu.',
-      'Bot tingkat mudah dan normal untuk mengisi kursi kosong.',
+      'Enam meja untuk bermain bersama teman, dengan bot untuk mengisi kursi kosong.',
       'Kartu 3D di atas meja, dengan tangan pemain yang terlihat bergerak.',
+      'Misi harian, hadiah, dan papan juara mingguan.',
       'Kartu lawan tidak pernah dikirim ke perangkat pemain lain.'
     ],
     flow: {
@@ -363,11 +364,11 @@ export const TEAM_PROJECTS = [
         tasks: [
           'Menyusun aturan permainan, perhitungan skor, dan perilaku bot.',
           'Mengembangkan permainan orang pertama dengan kartu 3D dan sinkronisasi antarpemain.',
-          'Menguji logika permainan dengan 30 kasus uji dan simulasi 20.000 ronde.'
+          'Menguji logika permainan dengan lebih dari 600 tes otomatis dan simulasi 20.000 ronde.'
         ]
       }
     },
-    demoUrl: '',
+    demoUrl: 'https://www.roblox.com/games/119591022442209',
     repoUrl: ''
   },
   {
