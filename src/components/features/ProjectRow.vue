@@ -19,7 +19,7 @@ const heading = computed(() => splitTitle(props.project.title))
 const kind = computed(() => (isGroupProject(props.project) ? 'Proyek kelompok' : props.project.category))
 
 /**
- * Bidang terang yang mengikuti kursor. Masuk dari sisi datangnya kursor dan keluar ke sisi
+ * Bidang yang mengikuti kursor: terang di mode terang, gelap di mode gelap. Masuk dari sisi datangnya kursor dan keluar ke sisi
  * perginya, jadi di deretan baris terlihat seperti satu bidang yang meluncur.
  * Idenya dari Flowing Menu (reactbits.dev), ditulis ulang dengan CSS.
  */
@@ -113,9 +113,10 @@ function clear() {
   transition: transform 420ms var(--ease-out);
 }
 
-/* Warna anggota lebih terang di mode gelap, jadi bidangnya ikut diterangkan supaya teks tetap jelas. */
+/* Di mode gelap bidangnya ikut gelap. Teksnya terang, karena warna anggota tidak terbaca di atasnya. */
 :global(.dark .flowing) {
-  background-color: #f4f6f9;
+  background-color: var(--idle-box);
+  color: var(--ink);
 }
 
 .flowing.is-on {
