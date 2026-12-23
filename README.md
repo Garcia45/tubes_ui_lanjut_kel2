@@ -40,7 +40,7 @@ npm run build
 
 ## Cara Menambahkan Proyek Pribadi (Anggota Kelompok 2)
 
-Setiap anggota cukup mengedit satu file saja: **`src/data/projectsData.js`**. Proyek akan otomatis muncul di **Katalog Proyek** (halaman utama) sekaligus di **halaman profil anggota** masing-masing.
+Setiap anggota cukup mengedit satu file saja: **`src/data/projectsData.js`**. Proyek akan otomatis muncul di **Beranda**, **halaman Proyek** (`/proyek`), sekaligus di **halaman profil anggota** masing-masing.
 
 ### 1. Ambil update terbaru & buat branch sendiri
 ```bash
@@ -59,7 +59,6 @@ Salin template berikut dan masukkan ke dalam array `TEAM_PROJECTS`:
   category: 'Web App', // Pilihan: 'Web App' | 'UI/UX' | 'Mobile' | 'Data'
   year: '2026',
   status: 'Web Platform',
-  iconName: 'Layers', // Pilihan: 'Package' | 'BarChart3' | 'ShoppingBag' | 'CalendarCheck' | 'QrCode' | 'Layers' | 'Users' | 'GraduationCap' | 'BookOpen'
   summary: 'Ringkasan singkat proyek (1-2 kalimat).',
   problem: 'Masalah utama yang diselesaikan proyek ini.',
   solution: 'Solusi yang dibangun.',
@@ -73,6 +72,13 @@ Salin template berikut dan masukkan ke dalam array `TEAM_PROJECTS`:
     { label: 'Platform', value: 'Web' },
     { label: 'Status', value: 'Selesai' }
   ],
+  flow: {
+    shape: 'line', // 'stairs' | 'line' | 'box' | 'split' (split butuh source: '...')
+    steps: ['Langkah 1', 'Langkah 2', 'Langkah 3']
+  },
+  contributions: {
+    farhan: { role: 'Peranmu di proyek ini', tasks: ['Tugas 1.', 'Tugas 2.'] }
+  },
   demoUrl: '', // Isi URL live demo jika ada, kosongkan '' jika hanya repo GitHub
   repoUrl: 'https://github.com/username/nama-repo'
 }

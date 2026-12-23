@@ -3,22 +3,20 @@ import { mount } from '@vue/test-utils'
 import BaseButton from '@/components/common/BaseButton.vue'
 
 describe('BaseButton.vue', () => {
-  it('merender teks slot dan menerapkan props variant serta size dengan benar', () => {
+  it('merender teks slot dan menerapkan prop variant dengan benar', () => {
     const wrapper = mount(BaseButton, {
       props: {
-        variant: 'outline',
-        size: 'lg'
+        variant: 'text'
       },
       slots: {
-        default: 'Jelajahi Proyek'
+        default: 'Lihat semua anggota'
       }
     })
 
     const button = wrapper.get('button')
-    expect(button.text()).toContain('Jelajahi Proyek')
-    expect(button.attributes('data-variant')).toBe('outline')
-    expect(button.attributes('data-size')).toBe('lg')
-    expect(button.classes()).toContain('border')
+    expect(button.text()).toBe('Lihat semua anggota')
+    expect(button.attributes('data-variant')).toBe('text')
+    expect(button.classes()).toContain('text-link')
   })
 
   it('menonaktifkan tombol dan mencegah event click saat prop disabled bernilai true', async () => {

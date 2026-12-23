@@ -3,20 +3,22 @@ export const TEAM_IDENTITY = {
   brandName: 'SI-23-02 Collective (Team 02)',
   className: 'SI-23-02',
   program: 'S1 Sistem Informasi',
-  tagline: 'Membangun Solusi Digital Sistem Informasi yang Terukur, Elegan, dan Berpusat pada Pengguna.',
   repositoryUrl: 'https://github.com/Garcia45/tubes_ui_lanjut_kel2'
 }
 
+/**
+ * Enam anggota Kelompok 2. Urutan di sini menentukan urutan di Beranda.
+ *
+ * `photo`: simpan foto kotak 1:1 berlatar transparan di `public/foto/`, lalu isi path-nya,
+ * misalnya '/foto/farhan.png'. Selama kosong, yang tampil adalah siluet.
+ */
 export const TEAM_MEMBERS = [
   {
     id: 'farhan',
+    nickname: 'Farhan',
     name: 'Farhan',
     nim: '102042300164',
     role: 'Project Manager & Product Owner',
-    shortRole: 'PM & Product Owner',
-    initials: 'FH',
-    avatarGradient: 'from-indigo-500 via-brand-600 to-violet-600',
-    accentColor: 'indigo',
     bio: 'Memimpin perencanaan produk, penyusunan PRD, manajemen sprint, serta memastikan seluruh fitur website portofolio tim selaras dengan kebutuhan pengguna dan target evaluasi.',
     skills: ['Product Management', 'Agile & Scrum', 'PRD & Roadmap', 'System Analysis', 'Stakeholder Alignment'],
     contributions: [
@@ -27,17 +29,14 @@ export const TEAM_MEMBERS = [
     github: 'https://github.com/Garcia45/tubes_ui_lanjut_kel2',
     linkedin: 'https://linkedin.com/in/farhan-si2302',
     email: 'farhan@si2302-team02.id',
-    availability: 'Open for Product & PM Collaboration'
+    photo: ''
   },
   {
     id: 'rayhan',
+    nickname: 'Rayhan',
     name: 'Muhammad Rayhan Garcia Lubis',
     nim: '102042300187',
     role: 'UI/UX Designer & Design System Lead',
-    shortRole: 'UI/UX & Design System',
-    initials: 'RG',
-    avatarGradient: 'from-cyan-500 via-sky-500 to-blue-600',
-    accentColor: 'cyan',
     bio: 'Merancang arsitektur informasi, wireframe, design system responsif Dark/Light Mode, serta menerapkan prinsip Nielsen\'s Usability Heuristics di setiap interaksi pengguna.',
     skills: ['UI/UX Design', 'Design System', 'Figma', 'Tailwind CSS', 'Usability Heuristics'],
     contributions: [
@@ -48,38 +47,32 @@ export const TEAM_MEMBERS = [
     github: 'https://github.com/Garcia45',
     linkedin: 'https://linkedin.com/in/rayhan-garcia-si2302',
     email: 'rayhan.garcia@si2302-team02.id',
-    availability: 'Open for UI/UX & Design System Projects'
+    photo: ''
   },
   {
     id: 'fahry',
+    nickname: 'Fahry',
     name: 'Muhamad Fahry Ar Raafi',
     nim: '102042330159',
-    role: 'Lead Frontend Developer (Core & Reusable Components)',
-    shortRole: 'Lead Frontend Dev',
-    initials: 'FR',
-    avatarGradient: 'from-emerald-500 via-teal-500 to-cyan-600',
-    accentColor: 'emerald',
+    role: 'Lead Frontend Developer',
     bio: 'Mengarsiteki fondasi Vue 3 Composition API dan membangun pustaka komponen modular yang reusable, aksesibel, dan mudah dipelihara oleh seluruh tim frontend.',
     skills: ['Vue 3', 'Composition API', 'Reusable Components', 'Tailwind CSS', 'Vite'],
     contributions: [
-      'Membangun komponen inti reusable: BaseButton, SkillBadge, SkeletonCard, ErrorState, EmptyState, dan ToastNotification.',
+      'Membangun komponen inti reusable: BaseButton, SkeletonCard, ErrorState, EmptyState, dan ToastNotification.',
       'Mengembangkan komponen fitur MemberCard, ProjectCard, dan ProjectFilterBar.',
       'Menjaga standar arsitektur komponen, props contract, dan performa rendering Vue 3.'
     ],
     github: 'https://github.com/Garcia45/tubes_ui_lanjut_kel2',
     linkedin: 'https://linkedin.com/in/fahry-arraafi-si2302',
     email: 'fahry.arraafi@si2302-team02.id',
-    availability: 'Open for Frontend Architecture Roles'
+    photo: ''
   },
   {
     id: 'yonatahan',
+    nickname: 'Yonatahan',
     name: 'Yonatahan Hezron',
     nim: '102042300161',
-    role: 'Frontend Developer (Pages, Routing & Interactions)',
-    shortRole: 'Frontend Dev & Routing',
-    initials: 'YH',
-    avatarGradient: 'from-amber-500 via-orange-500 to-rose-500',
-    accentColor: 'amber',
+    role: 'Frontend Developer (Pages & Routing)',
     bio: 'Mengimplementasikan halaman utama, halaman detail dinamis berbasis Vue Router, mikro-interaksi, serta alur formulir kolaborasi dengan validasi real-time.',
     skills: ['Vue Router', 'Interactive UI', 'Form Validation', 'Responsive Web', 'JavaScript ES6+'],
     contributions: [
@@ -90,17 +83,14 @@ export const TEAM_MEMBERS = [
     github: 'https://github.com/Garcia45/tubes_ui_lanjut_kel2',
     linkedin: 'https://linkedin.com/in/yonatahan-hezron-si2302',
     email: 'yonatahan.hezron@si2302-team02.id',
-    availability: 'Open for Frontend Web Development'
+    photo: ''
   },
   {
     id: 'fathir',
+    nickname: 'Fathir',
     name: 'Muhammad Fathir Arhaj',
     nim: '102042300162',
-    role: 'API & State Management Engineer (Pinia & Data Integration)',
-    shortRole: 'API & Pinia Engineer',
-    initials: 'FA',
-    avatarGradient: 'from-violet-500 via-purple-600 to-fuchsia-600',
-    accentColor: 'violet',
+    role: 'API & State Management Engineer',
     bio: 'Merancang manajemen state global menggunakan Pinia, mengintegrasikan HTTP client asinkron dengan Axios, serta menyiapkan mekanisme caching tema dan simulasi status API.',
     skills: ['Pinia', 'Axios & REST API', 'Async State', 'Data Modeling', 'Error Handling'],
     contributions: [
@@ -111,17 +101,14 @@ export const TEAM_MEMBERS = [
     github: 'https://github.com/Garcia45/tubes_ui_lanjut_kel2',
     linkedin: 'https://linkedin.com/in/fathir-arhaj-si2302',
     email: 'fathir.arhaj@si2302-team02.id',
-    availability: 'Open for Fullstack & API Integration'
+    photo: ''
   },
   {
     id: 'charles',
+    nickname: 'Charles',
     name: 'Charles Prayoga Sanjaya',
     nim: '102042300166',
-    role: 'QA Engineer & DevOps (Testing & Deployment)',
-    shortRole: 'QA Engineer & DevOps',
-    initials: 'CP',
-    avatarGradient: 'from-rose-500 via-pink-600 to-indigo-600',
-    accentColor: 'rose',
+    role: 'QA Engineer & DevOps',
     bio: 'Menjamin kualitas kode melalui automated unit testing dengan Vitest & Vue Test Utils, verifikasi build produksi, serta manajemen repositori Git dan deployment.',
     skills: ['Vitest', 'Vue Test Utils', 'Quality Assurance', 'Git & CI/CD', 'Build Verification'],
     contributions: [
@@ -132,6 +119,6 @@ export const TEAM_MEMBERS = [
     github: 'https://github.com/Garcia45/tubes_ui_lanjut_kel2',
     linkedin: 'https://linkedin.com/in/charles-prayoga-si2302',
     email: 'charles.prayoga@si2302-team02.id',
-    availability: 'Open for QA Automation & DevOps'
+    photo: ''
   }
 ]

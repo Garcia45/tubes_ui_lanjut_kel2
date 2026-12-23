@@ -91,16 +91,8 @@ export const usePortfolioStore = defineStore('portfolio', {
   actions: {
     initDarkMode() {
       if (typeof window === 'undefined') return
-      const savedTheme = window.localStorage.getItem(THEME_STORAGE_KEY)
-      if (savedTheme === 'dark') {
-        this.isDarkMode = true
-      } else if (savedTheme === 'light') {
-        this.isDarkMode = false
-      } else {
-        this.isDarkMode =
-          typeof window.matchMedia === 'function' &&
-          window.matchMedia('(prefers-color-scheme: dark)').matches
-      }
+      // Selalu mulai dari mode terang. Mode gelap hanya aktif kalau pengunjung memilihnya.
+      this.isDarkMode = window.localStorage.getItem(THEME_STORAGE_KEY) === 'dark'
       this.applyThemeClass()
     },
 

@@ -1,0 +1,102 @@
+import { describe, it, expect, beforeEach } from 'vitest'
+import { flushPromises, mount } from '@vue/test-utils'
+import { createPinia, setActivePinia } from 'pinia'
+import { createMemoryHistory, createRouter } from 'vue-router'
+import { usePortfolioStore } from '@/stores/usePortfolioStore'
+import { TEAM_MEMBERS } from '@/data/teamData'
+import { TEAM_PROJECTS } from '@/data/projectsData'
+import HomeView from '@/views/HomeView.vue'
+import ProjectsView from '@/views/ProjectsView.vue'
+import ProjectDetailView from '@/views/ProjectDetailView.vue'
+import MemberDetailView from '@/views/MemberDetailView.vue'
+
+let store
+
+async function open(path) {
+  const router = createRouter({
+    history: createMemoryHistory(),
+    routes: [
+      { path: '/', name: 'home', component: HomeView },
+      { path: '/proyek', name: 'projects', component: ProjectsView },
+      { path: '/member/:id', name: 'member-detail', component: MemberDetailView },
+      { path: '/project/:id', name: 'project-detail', component: ProjectDetailView }
+    ]
+  })
+  await router.push(path)
+  const wrapper = mount({ template: '<RouterView />' }, { global: { plugins: [router] } })
+  await flushPromises()
+  return { wrapper, router }
+}
+
+beforeEach(() => {
+  setActivePinia(createPinia())
+  store = usePortfolioStore()
+  store.members = TEAM_MEMBERS
+  store.projects = TEAM_PROJECTS
+})
+
+describe('Beranda', () => {
+  it('menampilkan satu baris karya per anggota dan enam baris kontak', async () => {
+    const { wrapper } = await open('/')
+
+    expect(wrapper.findAll('[data-testid="featured-list"] > li')).toHaveLength(6)
+    expect(wrapper.findAll('[data-testid="contact-row"]')).toHaveLength(6)
+    expect(wrapper.find('[data-testid="member-role"]').exists()).toBe(false)
+  })
+
+  it('menampilkan jobdesk dan proyek setelah anggota dipilih, tanpa NIM', async () => {
+    const { wrapper, router } = await open('/')
+
+    await wrapper.findAll('[data-testid="member-card"]')[1].trigger('click')
+    await flushPromises()
+
+    expect(router.currentRoute.value.query.anggota).toBe('rayhan')
+    const panel = wrapper.get('[data-testid="selected-member"]')
+    expect(panel.get('[data-testid="member-role"]').text()).toBe(TEAM_MEMBERS[1].role)
+    expect(panel.findAll('[data-testid="project-row"]')).toHaveLength(4)
+    expect(panel.text()).not.toContain(TEAM_MEMBERS[1].nim)
+  })
+
+  it('mengatakan apa adanya saat anggota belum punya proyek', async () => {
+    const { wrapper } = await open('/?anggota=fahry')
+    expect(wrapper.get('[data-testid="no-projects"]').text()).toBe('Fahry belum menambahkan proyek.')
+  })
+})
+
+describe('Halaman Proyek dan detail', () => {
+  it('menyaring proyek lewat pencarian lalu memulihkannya dengan Reset Filter', async () => {
+    const { wrapper } = await open('/proyek')
+    expect(wrapper.findAll('[data-testid="project-card"]')).toHaveLength(TEAM_PROJECTS.length)
+
+    await wrapper.get('input[type="search"]').setValue('tidak-ada-hasil')
+    expect(wrapper.get('[data-testid="empty-state"]').text()).toContain('Tidak Ada Proyek')
+
+    await wrapper.get('[data-testid="empty-state"] button').trigger('click')
+    expect(wrapper.findAll('[data-testid="project-card"]')).toHaveLength(TEAM_PROJECTS.length)
+  })
+
+  it.each(TEAM_PROJECTS)('membuka detail $id dan kembali ke anggota pemiliknya', async (project) => {
+    const { wrapper } = await open(`/project/${project.id}`)
+
+    expect(wrapper.text()).toContain(project.summary)
+    expect(wrapper.find('[data-testid="flow"]').exists()).toBe(true)
+    expect(wrapper.find(`a[href="/?anggota=${project.memberIds[0]}"]`).exists()).toBe(true)
+  })
+
+  it('menampilkan peran dan tugas kalau sudah diisi', async () => {
+    store.projects = [
+      { ...TEAM_PROJECTS[0], contributions: { rayhan: { role: 'Peran Uji', tasks: ['Tugas uji'] } } }
+    ]
+    const { wrapper } = await open(`/project/${TEAM_PROJECTS[0].id}`)
+    const work = wrapper.get('[data-testid="project-work"]').text()
+
+    expect(work).toContain('Peran Uji')
+    expect(work).toContain('Tugas uji')
+    expect(work).not.toContain('belum menuliskan')
+  })
+
+  it('memberi tahu saat proyek atau anggota tidak ditemukan', async () => {
+    expect((await open('/project/tidak-ada')).wrapper.text()).toContain('Proyek Tidak Ditemukan')
+    expect((await open('/member/tidak-ada')).wrapper.text()).toContain('Anggota Tidak Ditemukan')
+  })
+})

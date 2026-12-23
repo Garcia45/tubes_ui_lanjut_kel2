@@ -1,108 +1,111 @@
 <script setup>
-import { ArrowUpRight, Github, Linkedin } from 'lucide-vue-next'
-import SkillBadge from '@/components/common/SkillBadge.vue'
+import MemberFigure from '@/components/common/MemberFigure.vue'
+import { memberBand } from '@/utils/portfolio'
+import { morph } from '@/utils/motion'
 
-const props = defineProps({
+defineProps({
   member: {
     type: Object,
     required: true
+  },
+  isSelected: {
+    type: Boolean,
+    default: false
+  },
+  /** Anggota lain sedang dipilih, jadi yang ini menjadi abu-abu. */
+  isIdle: {
+    type: Boolean,
+    default: false
   }
 })
 
 const emit = defineEmits(['select'])
-
-function handleCardClick() {
-  emit('select', props.member)
-}
 </script>
 
 <template>
-  <article
+  <button
+    type="button"
     data-testid="member-card"
-    tabindex="0"
-    role="button"
-    :aria-label="`Lihat detail profil ${member.name}`"
-    class="group flex flex-col justify-between rounded-card border border-rule dark:border-ruleDark bg-cardstock dark:bg-folio p-6 transition-colors duration-200 hover:border-ink/40 dark:hover:border-pewter/50 cursor-pointer"
-    @click="handleCardClick"
-    @keydown.enter.prevent="handleCardClick"
-    @keydown.space.prevent="handleCardClick"
+    :aria-pressed="isSelected ? 'true' : 'false'"
+    :aria-label="member.name"
+    class="group flex w-full min-w-0 flex-col text-left focus-visible:z-10"
+    :style="memberBand(member.id)"
+    @click="emit('select', member)"
   >
-    <div>
-      <!-- Top Row: Monogram + Name + NIM -->
-      <div class="flex items-start gap-4">
-        <div
-          class="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border border-rule dark:border-ruleDark bg-stonewarm/80 dark:bg-surfaceDark font-editorial text-lg font-medium text-ink dark:text-chalk transition-colors duration-200 group-hover:border-accent dark:group-hover:border-accent-dark group-hover:text-accent dark:group-hover:text-accent-dark"
-        >
-          {{ member.initials }}
-        </div>
-
-        <div class="min-w-0 flex-1">
-          <div class="flex items-start justify-between gap-2">
-            <h3
-              data-testid="member-name"
-              class="text-base font-bold text-ink dark:text-chalk leading-snug group-hover:text-accent dark:group-hover:text-accent-dark transition-colors"
-            >
-              {{ member.name }}
-            </h3>
-            <ArrowUpRight
-              class="h-4 w-4 shrink-0 text-muted dark:text-pewter transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent dark:group-hover:text-accent-dark"
-              aria-hidden="true"
-            />
-          </div>
-
-          <p
-            data-testid="member-nim"
-            class="mt-1 font-mono tabular-nums-strict text-xs text-muted dark:text-pewter"
-          >
-            NIM {{ member.nim }}
-          </p>
-        </div>
-      </div>
-
-      <!-- Bio -->
-      <p class="mt-4 text-sm text-muted dark:text-pewter leading-relaxed line-clamp-3">
-        {{ member.bio }}
-      </p>
-
-      <!-- Skill Badges -->
-      <div data-testid="member-skills" class="mt-5 flex flex-wrap gap-1.5">
-        <SkillBadge
-          v-for="skill in member.skills"
-          :key="skill"
-          :label="skill"
-          variant="default"
-        />
-      </div>
-    </div>
-
-    <!-- Footer Row -->
-    <div
-      class="mt-6 pt-4 border-t border-rule/80 dark:border-ruleDark flex items-center justify-between gap-3"
+    <span
+      class="photo-box press relative block aspect-square w-full overflow-hidden"
+      :class="{ 'is-idle': isIdle }"
+      :style="isSelected && morph('anggota', member.id)"
     >
-      <div class="flex items-center gap-1.5" @click.stop>
-        <a
-          :href="member.github"
-          target="_blank"
-          rel="noopener noreferrer"
-          :aria-label="`GitHub ${member.name}`"
-          class="inline-flex h-8 w-8 items-center justify-center rounded-md border border-rule dark:border-ruleDark text-muted hover:border-ink/40 hover:text-ink dark:text-pewter dark:hover:border-pewter/50 dark:hover:text-chalk transition-colors"
-        >
-          <Github class="h-3.5 w-3.5" aria-hidden="true" />
-        </a>
-        <a
-          :href="member.linkedin"
-          target="_blank"
-          rel="noopener noreferrer"
-          :aria-label="`LinkedIn ${member.name}`"
-          class="inline-flex h-8 w-8 items-center justify-center rounded-md border border-rule dark:border-ruleDark text-muted hover:border-ink/40 hover:text-ink dark:text-pewter dark:hover:border-pewter/50 dark:hover:text-chalk transition-colors"
-        >
-          <Linkedin class="h-3.5 w-3.5" aria-hidden="true" />
-        </a>
-      </div>
-
-      <span class="text-xs font-semibold text-ink dark:text-chalk group-hover:text-accent dark:group-hover:text-accent-dark transition-colors">
-        Lihat Profil →
-      </span>
-    </div>
-  </article>
+      <MemberFigure
+        :member="member"
+        class="figure absolute inset-x-0 bottom-0 mx-auto h-[88%] w-full"
+        :class="{ 'is-selected': isSelected }"
+        :style="isSelected && morph('orang', member.id, 'morph-figure')"
+      />
+    </span>
+    <span
+      data-testid="member-name"
+      class="member-name px-3 pt-2 font-display font-bold leading-none decoration-[3px] underline-offset-[5px] transition-colors duration-300 group-hover:underline group-focus-visible:underline md:pl-0 md:pr-3 md:pt-3"
+      :class="isIdle ? 'text-idle' : 'text-ink'"
+    >
+      {{ member.name }}
+    </span>
+  </button>
 </template>
+
+<style scoped>
+.photo-box {
+  background-color: var(--band);
+  fill: var(--figure);
+  transition: background-color 280ms ease, fill 280ms ease, transform 160ms var(--ease-out);
+}
+
+/* Anggota terpilih maju sedikit, seperti melangkah ke depan. */
+.figure {
+  transform-origin: bottom;
+  transition: transform 320ms var(--ease-out), opacity 280ms ease, filter 280ms ease;
+}
+
+.figure.is-selected,
+.group:focus-visible .figure {
+  transform: scale(1.1);
+}
+
+.photo-box.is-idle {
+  background-color: var(--idle-box);
+  fill: var(--idle-figure);
+}
+
+.photo-box.is-idle img {
+  filter: grayscale(1);
+  opacity: 0.6;
+}
+
+/* Arahkan kursor ke anggota abu-abu untuk melihat warnanya. */
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .figure {
+    transform: scale(1.1);
+  }
+
+  .group:hover .photo-box.is-idle {
+    background-color: var(--band);
+    fill: var(--figure);
+  }
+
+  .group:hover .photo-box.is-idle img {
+    filter: none;
+    opacity: 1;
+  }
+}
+
+.member-name {
+  font-size: clamp(1.5rem, 1rem + 1vw, 2.125rem);
+}
+
+@media (max-width: 767px) {
+  .member-name {
+    font-size: 1.5rem;
+  }
+}
+</style>

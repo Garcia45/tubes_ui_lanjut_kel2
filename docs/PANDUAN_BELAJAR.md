@@ -60,7 +60,6 @@ Panduan singkat supaya semua anggota **Kelompok 2 (SI-23-02)** bisa paham isi pr
      category: 'Web App', // Web App | UI/UX | Mobile | Data
      year: '2026',
      status: 'Web Platform',
-     iconName: 'Layers',
      summary: 'Ringkasan singkat 1-2 kalimat.',
      problem: 'Masalah yang diselesaikan.',
      solution: 'Solusi yang dibuat.',
@@ -68,6 +67,8 @@ Panduan singkat supaya semua anggota **Kelompok 2 (SI-23-02)** bisa paham isi pr
      memberIds: ['farhan'], // Pilihan ID: farhan, rayhan, fahry, yonatahan, fathir, charles
      features: ['Fitur 1', 'Fitur 2'],
      metrics: [{ label: 'Platform', value: 'Web' }],
+     flow: { shape: 'line', steps: ['Langkah 1', 'Langkah 2', 'Langkah 3'] }, // stairs | line | box | split
+     contributions: { farhan: { role: 'Peranmu', tasks: ['Tugas 1.', 'Tugas 2.'] } },
      demoUrl: '',
      repoUrl: 'https://github.com/username/repo'
    }
