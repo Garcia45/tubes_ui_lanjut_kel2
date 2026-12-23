@@ -122,7 +122,7 @@ Dokumen ini berisi poin siap tempel untuk **PowerPoint / Canva / Google Slides**
   - **Getters:** `filteredProjects` (kombinasi search + kategori + anggota), `getMemberById`, `getProjectsByMemberId`.
   - **Actions:** `fetchPortfolioData()`, `toggleDarkMode()`, `resetFilters()`, `showToast()`.
 - **API Service (`apiService.js`):**
-  - Axios client terhubung ke JSONPlaceholder Public API (`GET /posts?_limit=6`) dengan timeout 3 detik. Kalau API tidak bisa dihubungi, data lokal tetap tampil.
+  - Axios client terhubung ke JSONPlaceholder Public API (`GET /posts?_limit=6`) dengan timeout 3 detik, di belakang layar supaya isi web langsung tampil. Kalau API tidak bisa dihubungi, data lokal tetap tampil.
   - **Fitur Khusus Presentasi:** Toggle *"Simulasi Loading / Error API"* di sudut footer untuk demo live `SkeletonCard` dan `ErrorState`.
 
 > **Speaker Notes (Muhammad Fathir Arhaj):**
@@ -131,7 +131,7 @@ Dokumen ini berisi poin siap tempel untuk **PowerPoint / Canva / Google Slides**
 ---
 
 ## Slide 7 — Automated Testing (Vitest) & Build Verification
-**Judul Slide:** `Kualitas Terjamin: 72/72 Tes Otomatis Lulus`
+**Judul Slide:** `Kualitas Terjamin: 73/73 Tes Otomatis Lulus`
 
 **Poin Isi Slide:**
 - **Stack Pengujian:** `Vitest` + `@vue/test-utils` + `jsdom` (`npm run test`).
@@ -139,14 +139,14 @@ Dokumen ini berisi poin siap tempel untuk **PowerPoint / Canva / Google Slides**
   - `tests/BaseButton.spec.js` — **4/4** (variant, disabled, spinner loading, klik).
   - `tests/data.spec.js` — **16/16** (ID, tautan, foto, dan isi setiap proyek).
   - `tests/MemberCard.spec.js` — **9/9** (nama, foto, pilihan anggota, keyboard).
-  - `tests/portfolioStore.spec.js` — **9/9** (fetch API, error state, simulasi bertumpuk, filter, reset, Dark Mode).
+  - `tests/portfolioStore.spec.js` — **10/10** (fetch API, tampil tanpa menunggu API, error state, simulasi bertumpuk, filter, reset, Dark Mode).
   - `tests/motion.spec.js` — **3/3** (perpindahan halaman dan *reduced motion*).
   - `tests/views.spec.js` — **31/31** (Beranda, pencarian, detail setiap proyek, kontak, 404).
-- **Total:** **6 file tes, 72 tes lulus (100%)** & `npm run build` sukses tanpa error.
+- **Total:** **6 file tes, 73 tes lulus (100%)** & `npm run build` sukses tanpa error.
 - *(Jalankan `npm run test` sebelum presentasi, karena jumlah tes bertambah tiap ada proyek baru.)*
 
 > **Speaker Notes (Charles Prayoga Sanjaya):**
-> "Sebagai QA & DevOps, saya memastikan setiap komponen kritis dan logika state Pinia teruji secara otomatis menggunakan Vitest. Hasil eksekusi terakhir menunjukkan 72 dari 72 tes lulus, dan production build Vite berjalan bersih tanpa error sebelum kami push ke GitHub."
+> "Sebagai QA & DevOps, saya memastikan setiap komponen kritis dan logika state Pinia teruji secara otomatis menggunakan Vitest. Hasil eksekusi terakhir menunjukkan 73 dari 73 tes lulus, dan production build Vite berjalan bersih tanpa error sebelum kami push ke GitHub."
 
 ---
 

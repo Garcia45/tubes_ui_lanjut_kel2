@@ -13,6 +13,14 @@ const apiClient = axios.create({
   }
 })
 
+/** Data tim yang disimpan di situs ini, jadi bisa tampil tanpa menunggu API. */
+function getLocalData() {
+  return {
+    members: TEAM_MEMBERS.map((member) => ({ ...member })),
+    projects: TEAM_PROJECTS.map((project) => ({ ...project }))
+  }
+}
+
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 
 /**
@@ -60,8 +68,7 @@ async function fetchPortfolioData({ simulateMode = 'normal', loadingDelayMs = 24
   const latencyMs = Math.max(1, Date.now() - startedAt)
 
   return {
-    members: TEAM_MEMBERS.map((member) => ({ ...member })),
-    projects: TEAM_PROJECTS.map((project) => ({ ...project })),
+    ...getLocalData(),
     meta: {
       status: httpStatus === 200 ? 'synced' : 'fallback',
       httpStatus,
@@ -74,5 +81,6 @@ async function fetchPortfolioData({ simulateMode = 'normal', loadingDelayMs = 24
 }
 
 export default {
+  getLocalData,
   fetchPortfolioData
 }

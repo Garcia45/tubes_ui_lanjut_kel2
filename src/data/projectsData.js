@@ -127,13 +127,44 @@ export const TEAM_PROJECTS = [
       steps: ['Google Sheets', 'Google Drive', 'WhatsApp']
     },
     contributions: {
+      farhan: {
+        role: 'Product Planner, proyek kelompok',
+        tasks: [
+          'Menyusun kebutuhan pembeli dan admin untuk alur pre-order.',
+          'Merencanakan kuota porsi dan jadwal pengambilan pesanan.',
+          'Menentukan prioritas fitur untuk pembeli dan admin.'
+        ]
+      },
+      rayhan: {
+        role: 'Web Developer, proyek kelompok',
+        tasks: [
+          'Membangun versi awal website pre-order.',
+          'Mengarahkan alur pemesanan langsung ke WhatsApp.',
+          'Menentukan tipografi untuk versi awal website.'
+        ]
+      },
       fahry: {
         role: 'Full-Stack Web Developer, proyek kelompok',
         tasks: [
-          'Membangun ulang aplikasi dari Laravel ke Next.js App Router, TypeScript, dan Tailwind CSS.',
-          'Mengintegrasikan Google Sheets dan Google Drive untuk pencatatan pesanan dan bukti pembayaran QRIS.',
-          'Mengembangkan dashboard admin, mode kasir, pelacakan pesanan, dan ekspor Excel.',
-          'Menerapkan validasi harga dan kuota di server, pembatasan permintaan, dan header keamanan.'
+          'Membangun ulang aplikasi dari Laravel ke Next.js, TypeScript, dan Tailwind CSS.',
+          'Mengintegrasikan Google Sheets dan Google Drive untuk pesanan dan bukti pembayaran QRIS.',
+          'Mengembangkan dashboard admin, pelacakan pesanan, dan keamanan aplikasi.'
+        ]
+      },
+      yonathan: {
+        role: 'Content & User Flow, proyek kelompok',
+        tasks: [
+          'Menyusun nama, deskripsi, dan kategori menu.',
+          'Meninjau alur pembeli dari memilih menu sampai melacak pesanan.',
+          'Memeriksa kejelasan teks dan petunjuk di halaman pemesanan.'
+        ]
+      },
+      fathir: {
+        role: 'Data & Quality Assurance, proyek kelompok',
+        tasks: [
+          'Menyusun data pesanan yang perlu dicatat.',
+          'Menentukan tahapan status pesanan, dari verifikasi pembayaran sampai selesai.',
+          'Menguji alur pemesanan, unggah bukti QRIS, dan konfirmasi WhatsApp.'
         ]
       }
     },

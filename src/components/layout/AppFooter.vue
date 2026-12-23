@@ -9,7 +9,7 @@ const router = useRouter()
 const isPanelOpen = ref(false)
 
 const apiStatus = computed(() => {
-  if (store.isLoading) return 'API: Memuat'
+  if (store.isLoading || store.apiMeta.status === 'syncing') return 'API: Memuat'
   if (store.apiMeta.status === 'error') return 'API: Error'
   if (store.apiMeta.status === 'synced') return 'API: HTTP 200 OK'
   if (store.apiMeta.status === 'fallback') return 'API: Data lokal'

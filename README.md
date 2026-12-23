@@ -21,7 +21,7 @@ Website **Team Portfolio & Project Showcase** resmi **Kelompok 2 — Kelas SI-23
 - **Daftar Kontak** enam anggota: GitHub, LinkedIn, Email, dan Instagram.
 - **Dark/Light Mode** tersimpan di `localStorage`, dan tampilan menyesuaikan HP, tablet, serta laptop.
 - **Panel Demo Presentasi di Footer** (*Simulasi Loading / Error API*) untuk menunjukkan `SkeletonCard`, `ErrorState`, dan tombol **Coba Lagi** saat presentasi.
-- **Tes otomatis** dengan Vitest & Vue Test Utils (**72/72 lulus**).
+- **Tes otomatis** dengan Vitest & Vue Test Utils (**73/73 lulus**).
 - **Dokumentasi:** [`docs/PRD.md`](docs/PRD.md), [`docs/PITCH_DECK_OUTLINE.md`](docs/PITCH_DECK_OUTLINE.md), [`docs/PANDUAN_BELAJAR.md`](docs/PANDUAN_BELAJAR.md), dan aturan desain di [`DESIGN.md`](DESIGN.md).
 
 ## Menjalankan Proyek Secara Lokal
@@ -46,86 +46,146 @@ Impor repositori ini di Vercel, lalu deploy. Pengaturannya terbaca otomatis dari
 
 ## Cara Melengkapi Data Diri (Anggota Kelompok 2)
 
-Buka **`src/data/teamData.js`**, cari namamu, lalu isi:
+Ikuti dari atas ke bawah. Kamu hanya perlu mengubah dua berkas dan menambah satu foto:
 
-| Isian | Keterangan |
+| Yang diisi | Tempatnya |
 | :--- | :--- |
-| `bio`, `skills` | Perkenalan singkat dan daftar keahlianmu |
-| `github`, `linkedin`, `instagram` | Alamat lengkap profilmu, misalnya `https://github.com/username` |
-| `email` | Email yang boleh dilihat umum |
-| `photo` | Simpan foto di `public/foto/`, lalu isi path-nya, misalnya `/foto/farhan.png` |
+| Profil dan kontak | `src/data/teamData.js` |
+| Proyek | `src/data/projectsData.js` |
+| Foto | `public/foto/` |
 
-**Foto:** satu orang menghadap kamera, terlihat dari kepala sampai bahu, format kotak 1:1. Hapus latarnya dan simpan sebagai PNG atau WebP transparan, supaya warna anggotamu terlihat di belakang.
+Jangan mengubah `id` anggota, karena dipakai untuk warna, alamat profil, dan proyek.
 
-Untuk mengirimnya, ikuti langkah branch, tes, dan Pull Request di bawah.
+| Nama | ID |
+| :--- | :--- |
+| Farhan | `farhan` |
+| Muhammad Rayhan Garcia Lubis | `rayhan` |
+| Muhamad Fahry Ar Raafi | `fahry` |
+| Yonathan Hezron | `yonathan` |
+| Muhammad Fathir Arhaj | `fathir` |
+| Charles Prayoga Sanjaya | `charles` |
 
-## Cara Menambahkan Proyek (Anggota Kelompok 2)
+### 1. Siapkan proyek di laptop
 
-Setiap anggota cukup mengedit satu file: **`src/data/projectsData.js`**. Proyek otomatis muncul di **halaman Proyek** (`/proyek`), **halaman profil**, dan **Beranda** saat namamu dipilih. Proyek pribadi pertamamu juga tampil di **Proyek pilihan**.
+Pasang dulu [Git](https://git-scm.com) dan [Node.js](https://nodejs.org) versi LTS. Kalau belum pernah mengambil proyek ini:
 
-Kalau `memberIds` berisi lebih dari satu orang, proyek itu dianggap **proyek kelompok**: warnanya netral dan muncul di semua anggota yang terdaftar.
+```bash
+git clone https://github.com/Garcia45/tubes_ui_lanjut_kel2.git
+cd tubes_ui_lanjut_kel2
+```
 
-### 1. Ambil update terbaru & buat branch sendiri
+Kalau sudah punya, ambil versi terbaru:
+
 ```bash
 git checkout main
 git pull origin main
-git checkout -b feat/projects-namakamu
 ```
 
-### 2. Tambahkan proyek ke `TEAM_PROJECTS` di `src/data/projectsData.js`
-Salin template berikut dan masukkan ke dalam array `TEAM_PROJECTS`:
+Lalu buat branch dengan namamu dan jalankan webnya:
+
+```bash
+git checkout -b feat/data-namakamu
+npm install
+npm run dev
+```
+
+Buka alamat yang muncul di terminal, biasanya `http://localhost:5173`. Biarkan tetap berjalan, karena setiap berkas yang kamu simpan langsung terlihat di sana.
+
+### 2. Isi profil dan kontak
+
+Buka `src/data/teamData.js`, cari namamu, lalu ganti isinya. Contoh:
+
+```js
+bio: 'Mahasiswa Sistem Informasi yang berfokus pada manajemen proyek. Terbiasa menyusun kebutuhan dan membagi tugas tim.',
+skills: ['Product Management', 'Agile & Scrum', 'System Analysis'],
+github: 'https://github.com/username',
+linkedin: 'https://www.linkedin.com/in/username',
+email: 'nama@gmail.com',
+instagram: 'https://www.instagram.com/username/',
+photo: '/foto/namakamu.png'
+```
+
+- Semua tautan harus lengkap dengan `https://`.
+- Email akan terlihat oleh semua pengunjung.
+- Kalau kontaknya tidak ada, isi `''`. Tautannya tidak akan ditampilkan.
+- `role` dan `contributions` di berkas ini adalah peran dan tugasmu di **pembuatan web ini**, bukan di proyek lain.
+
+### 3. Tambahkan foto
+
+1. Pakai foto sendiri yang menghadap kamera, terlihat dari kepala sampai bahu.
+2. Hapus latarnya, potong jadi kotak 1:1, lalu simpan sebagai PNG atau WebP transparan. Warna anggotamu akan terlihat di belakangnya.
+3. Simpan di `public/foto/` dengan nama huruf kecil tanpa spasi, misalnya `farhan.png`.
+4. Isi `photo` di langkah 2 dengan `/foto/farhan.png`. Huruf besar dan kecilnya harus sama persis.
+
+### 4. Tambahkan proyek
+
+Buka `src/data/projectsData.js`, lalu tempel ini di dalam `TEAM_PROJECTS`, tepat sebelum tanda `]` paling akhir:
 
 ```js
 {
-  id: 'slug-proyek-unik',
-  title: 'Judul Proyek — Deskripsi Singkat',
-  category: 'Web App', // Pilihan: 'Web App' | 'UI/UX' | 'Mobile' | 'Game' | 'Data'
+  id: 'nama-proyek',
+  title: 'Nama Proyek — Penjelasan Singkat',
+  category: 'Web App',
   status: 'Web Platform',
-  summary: 'Ringkasan singkat proyek (1-2 kalimat).',
-  problem: 'Masalah utama yang diselesaikan proyek ini.',
+  summary: 'Ringkasan proyek dalam 1-2 kalimat.',
+  problem: 'Masalah yang diselesaikan.',
   solution: 'Solusi yang dibangun.',
   techStack: ['Vue 3', 'Tailwind CSS'],
-  memberIds: ['farhan'], // Gunakan ID anggota dari tabel di bawah (bisa lebih dari 1)
-  features: [
-    'Fitur utama 1.',
-    'Fitur utama 2.'
-  ],
+  memberIds: ['farhan'],
+  features: ['Fitur utama 1.', 'Fitur utama 2.'],
   flow: {
-    shape: 'line', // 'stairs' | 'line' | 'box' | 'split' (split butuh source: '...')
+    shape: 'line',
     steps: ['Langkah 1', 'Langkah 2', 'Langkah 3']
   },
   contributions: {
     farhan: { role: 'Peranmu di proyek ini', tasks: ['Tugas 1.', 'Tugas 2.'] }
   },
-  demoUrl: '', // Isi URL live demo jika ada, kosongkan '' jika hanya repo GitHub
-  repoUrl: 'https://github.com/username/nama-repo' // Kosongkan '' jika repo privat
+  demoUrl: '',
+  repoUrl: 'https://github.com/username/nama-repo'
 }
 ```
 
-**Daftar `memberIds` Anggota:**
-
-| Nama Anggota | `memberIds` |
+| Isian | Aturan |
 | :--- | :--- |
-| Farhan | `'farhan'` |
-| Muhammad Rayhan Garcia Lubis | `'rayhan'` |
-| Muhamad Fahry Ar Raafi | `'fahry'` |
-| Yonathan Hezron | `'yonathan'` |
-| Muhammad Fathir Arhaj | `'fathir'` |
-| Charles Prayoga Sanjaya | `'charles'` |
+| `id` | Huruf kecil dan tanda hubung, tidak boleh sama dengan proyek lain |
+| `category` | Pilih satu: `Web App`, `UI/UX`, `Mobile`, `Game`, `Data` |
+| `memberIds` | ID dari tabel di atas. Lebih dari satu ID berarti proyek kelompok dan warnanya netral |
+| `flow.shape` | `stairs` untuk tahapan, `line` untuk alur lurus, `box` untuk yang offline, `split` untuk satu sumber ke beberapa tujuan (tambahkan `source: '...'`) |
+| `problem`, `solution`, `demoUrl`, `repoUrl` | Boleh `''` kalau tidak ada |
 
-### 3. Uji lokal sebelum push
+Proyek otomatis muncul di halaman Proyek, profilmu, dan Beranda saat namamu dipilih.
 
-Tes ini juga memeriksa isianmu: ID ganda, kategori yang salah, tautan tanpa `https://`, atau foto yang berkasnya tidak ada.
+### 5. Periksa peranmu di proyek yang sudah ada
+
+- **Farhan, Rayhan, Yonathan, Fathir:** baca peran dan tugasmu di LiChick. Kalau belum sesuai, cari `lichick-preorder` di `src/data/projectsData.js`, lalu ubah isian di bawah namamu.
+- **Rayhan:** isi `role` dan `tasks` yang masih kosong di `hrms-antara`, `e-simpati`, dan `buku-tamu-digital`.
+
+### 6. Periksa isianmu
+
+Lihat hasilnya di browser, lalu hentikan web dengan **Ctrl + C** dan jalankan:
 
 ```bash
 npm run test
 npm run build
 ```
 
-### 4. Commit, push & buat Pull Request
+Kalau ada tulisan merah, baca nama proyek atau anggota yang disebut. Penyebab yang paling sering:
+
+| Masalah | Perbaikan |
+| :--- | :--- |
+| Halaman kosong atau `Unexpected token` | Ada koma, kutip, atau kurung yang kurang. Tiap proyek dipisah koma |
+| Teks berisi tanda `'`, misalnya `Jum'at` | Tulis `\'` atau apit teksnya dengan `"..."` |
+| Foto tidak muncul | Nama berkas dan isian `photo` tidak sama persis |
+| Tautan dianggap salah | Belum diawali `https://` |
+
+### 7. Kirim ke GitHub
+
 ```bash
 git add src/data public/foto
-git commit -m "feat(data): tambah data dan proyek NamaKamu"
-git push -u origin feat/projects-namakamu
+git commit -m "feat(data): tambah data NamaKamu"
+git push -u origin feat/data-namakamu
 ```
-Setelah push, buka link Pull Request di GitHub untuk di-merge ke `main`.
+
+Buka tautan **Create a pull request** yang muncul di terminal, klik **Create pull request**, lalu kabari grup supaya digabungkan ke `main`.
+
+Kalau `push` ditolak karena tidak punya akses, minta Rayhan menambahkan akun GitHub-mu sebagai *collaborator* di repositori ini.
