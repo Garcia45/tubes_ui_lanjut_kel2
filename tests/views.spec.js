@@ -5,6 +5,7 @@ import { createMemoryHistory, createRouter } from 'vue-router'
 import { usePortfolioStore } from '@/stores/usePortfolioStore'
 import { TEAM_MEMBERS } from '@/data/teamData'
 import { TEAM_PROJECTS } from '@/data/projectsData'
+import SocialLink from '@/components/common/SocialLink.vue'
 import HomeView from '@/views/HomeView.vue'
 import ProjectsView from '@/views/ProjectsView.vue'
 import ProjectDetailView from '@/views/ProjectDetailView.vue'
@@ -117,5 +118,32 @@ describe('Halaman Proyek dan detail', () => {
   it('memberi tahu saat proyek atau anggota tidak ditemukan', async () => {
     expect((await open('/project/tidak-ada')).wrapper.text()).toContain('Proyek Tidak Ditemukan')
     expect((await open('/member/tidak-ada')).wrapper.text()).toContain('Anggota Tidak Ditemukan')
+  })
+
+  it('menampilkan empat tautan berlogo di profil', async () => {
+    const { wrapper } = await open('/member/fahry')
+    const links = wrapper.findAll('[data-social]')
+
+    expect(links.map((link) => [link.attributes('data-social'), link.attributes('href')])).toEqual([
+      ['github', 'https://github.com/raafisupremacy'],
+      ['linkedin', 'https://www.linkedin.com/in/muhamad-fahry-ar-raafi-26a5a62b7'],
+      ['email', 'mailto:fahryraafi@gmail.com'],
+      ['instagram', 'https://www.instagram.com/fahryraafi/']
+    ])
+    expect(links.every((link) => link.find('svg').exists())).toBe(true)
+  })
+
+  it('menampilkan empat tautan yang sama untuk keenam anggota di daftar kontak', async () => {
+    const { wrapper } = await open('/')
+    const rows = wrapper
+      .findAll('[data-testid="contact-row"]')
+      .map((row) => row.findAll('[data-social]').map((link) => link.attributes('data-social')))
+
+    expect(rows).toEqual(Array(6).fill(['github', 'linkedin', 'email', 'instagram']))
+  })
+
+  it('tidak menampilkan tautan yang alamatnya kosong', () => {
+    const wrapper = mount(SocialLink, { props: { type: 'instagram', member: { name: 'Farhan' } } })
+    expect(wrapper.find('a').exists()).toBe(false)
   })
 })

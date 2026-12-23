@@ -12,6 +12,9 @@ export const TEAM_IDENTITY = {
  * `role`: peran di pembuatan situs ini. Peran di tiap proyek diisi di `contributions` pada
  * projectsData.js.
  *
+ * `instagram`: selama masih 'https://www.instagram.com/', tautannya membuka halaman depan
+ * Instagram. Ganti dengan alamat profil, misalnya 'https://www.instagram.com/username/'.
+ *
  * `photo`: hapus latar fotonya, simpan sebagai PNG atau WebP transparan di `public/foto/`, lalu
  * isi path-nya, misalnya '/foto/farhan.png'. Potong pas di bahu, supaya orangnya berdiri di atas
  * warna anggota. Selama kosong, yang tampil adalah siluet.
@@ -33,6 +36,7 @@ export const TEAM_MEMBERS = [
     github: 'https://github.com/Garcia45/tubes_ui_lanjut_kel2',
     linkedin: 'https://linkedin.com/in/farhan-si2302',
     email: 'farhan@si2302-team02.id',
+    instagram: 'https://www.instagram.com/',
     photo: ''
   },
   {
@@ -51,6 +55,7 @@ export const TEAM_MEMBERS = [
     github: 'https://github.com/Garcia45',
     linkedin: 'https://linkedin.com/in/rayhan-garcia-si2302',
     email: 'rayhan.garcia@si2302-team02.id',
+    instagram: 'https://www.instagram.com/',
     photo: ''
   },
   {
@@ -69,6 +74,7 @@ export const TEAM_MEMBERS = [
     github: 'https://github.com/raafisupremacy',
     linkedin: 'https://www.linkedin.com/in/muhamad-fahry-ar-raafi-26a5a62b7',
     email: 'fahryraafi@gmail.com',
+    instagram: 'https://www.instagram.com/fahryraafi/',
     photo: '/foto/fahry.webp'
   },
   {
@@ -87,6 +93,7 @@ export const TEAM_MEMBERS = [
     github: 'https://github.com/Garcia45/tubes_ui_lanjut_kel2',
     linkedin: 'https://linkedin.com/in/yonatahan-hezron-si2302',
     email: 'yonatahan.hezron@si2302-team02.id',
+    instagram: 'https://www.instagram.com/',
     photo: ''
   },
   {
@@ -105,6 +112,7 @@ export const TEAM_MEMBERS = [
     github: 'https://github.com/Garcia45/tubes_ui_lanjut_kel2',
     linkedin: 'https://linkedin.com/in/fathir-arhaj-si2302',
     email: 'fathir.arhaj@si2302-team02.id',
+    instagram: 'https://www.instagram.com/',
     photo: ''
   },
   {
@@ -123,6 +131,7 @@ export const TEAM_MEMBERS = [
     github: 'https://github.com/Garcia45/tubes_ui_lanjut_kel2',
     linkedin: 'https://linkedin.com/in/charles-prayoga-si2302',
     email: 'charles.prayoga@si2302-team02.id',
+    instagram: 'https://www.instagram.com/',
     photo: ''
   }
 ]

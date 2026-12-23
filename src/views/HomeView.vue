@@ -9,6 +9,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { usePortfolioStore } from '@/stores/usePortfolioStore'
 import { TEAM_IDENTITY } from '@/data/teamData'
 import { memberBand, shortName } from '@/utils/portfolio'
+import SocialLink from '@/components/common/SocialLink.vue'
 import BaseButton from '@/components/common/BaseButton.vue'
 import SkeletonCard from '@/components/common/SkeletonCard.vue'
 import ErrorState from '@/components/common/ErrorState.vue'
@@ -197,13 +198,17 @@ const principles = [
           v-for="member in store.members"
           :key="member.id"
           data-testid="contact-row"
-          class="reveal md:grid md:min-h-11 md:grid-cols-[1fr_7rem_7rem_7rem] md:items-center"
+          class="reveal md:grid md:min-h-11 md:grid-cols-[1fr_6.75rem_7.25rem_6rem_7rem] md:items-center"
         >
           <p class="text-body-lg font-semibold">{{ member.name }}</p>
-          <div class="flex gap-8 md:contents">
-            <a :href="`mailto:${member.email}`" class="text-link justify-self-start" :aria-label="`Email ${member.name}`">Email</a>
-            <a :href="member.github" target="_blank" rel="noopener noreferrer" class="text-link justify-self-start" :aria-label="`GitHub ${member.name}`">GitHub</a>
-            <a :href="member.linkedin" target="_blank" rel="noopener noreferrer" class="text-link justify-self-start" :aria-label="`LinkedIn ${member.name}`">LinkedIn</a>
+          <div class="grid grid-cols-[auto_auto] justify-start gap-x-10 md:contents">
+            <SocialLink
+              v-for="type in ['github', 'linkedin', 'email', 'instagram']"
+              :key="type"
+              :type="type"
+              :member="member"
+              class="justify-self-start"
+            />
           </div>
         </li>
       </ul>

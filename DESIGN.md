@@ -402,7 +402,8 @@ Motion explains what just happened: who was picked, and where a page came from. 
 - **Fact list:** label in secondary text, value below it in ink.
 - **Button:** one filled style, for the single main action of a view. Everything else is an underlined text link or text button.
 - **Form field:** label above, 1px border, 52px tall on mobile and 44px on desktop. Used for the search field and the member select on the Proyek page. The site has no contact form.
-- **Contact list:** one plain row per member with the full name and the links Email, GitHub and LinkedIn in aligned columns. No photos, icons or boxes. A link that does not exist yet is left out.
+- **Contact list:** one plain row per member with the full name and the links GitHub, LinkedIn, Email and Instagram in aligned columns. No photos or boxes. A link that does not exist yet is left out.
+- **Contact link:** a logo with its name next to it (20px on mobile, 17.5px on desktop, following the text scale), in the text colour of the area. The logo already marks it as a link, so the underline appears on hover only. Every member shows all four, two by two on mobile and in one line on desktop. A link without an address is left out.
 - **Notification:** an ink bar at the bottom right, full width on mobile, with a "Tutup" button. In dark mode it is `#EEF1F6` with dark text.
 - **Loading:** flat blocks in the skeleton colour, matching the size of the real text.
 - **Empty and error states:** left-aligned heading, one sentence and one action.
@@ -416,7 +417,7 @@ Motion explains what just happened: who was picked, and where a page came from. 
 - Do give each new project a flow taken from how it really works.
 - Do check that long names and titles fit at 390px.
 - Don't use cards, card grids or rounded containers.
-- Don't use icons, chips, badges, avatars or initials in boxes.
+- Don't use icons, except the logos on contact links. Don't use chips, badges, avatars or initials in boxes.
 - Don't use gradients, shadows, glows or thick outlines around coloured areas.
 - Don't use serif, italic or monospace type, or small uppercase labels.
 - Don't put member colours on buttons, links or text.

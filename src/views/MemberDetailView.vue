@@ -4,10 +4,13 @@ import { useRoute } from 'vue-router'
 import { usePortfolioStore } from '@/stores/usePortfolioStore'
 import { hasFullPhoto, memberBand, shortName } from '@/utils/portfolio'
 import { morph } from '@/utils/motion'
+import SocialLink from '@/components/common/SocialLink.vue'
 import MemberFigure from '@/components/common/MemberFigure.vue'
 import SkeletonCard from '@/components/common/SkeletonCard.vue'
 import ErrorState from '@/components/common/ErrorState.vue'
 import ProjectRow from '@/components/features/ProjectRow.vue'
+
+const SOCIALS = ['github', 'linkedin', 'email', 'instagram']
 
 const route = useRoute()
 const store = usePortfolioStore()
@@ -41,11 +44,9 @@ watchEffect(() => {
         </nav>
         <h1 class="mt-6 text-member md:mt-auto">{{ member.name }}</h1>
         <p class="mt-4 font-display text-heading-md font-bold">{{ member.role }}</p>
-        <div class="mt-4 flex flex-wrap items-center gap-x-8">
-          <p class="tabular-nums">NIM {{ member.nim }}</p>
-          <a :href="member.github" target="_blank" rel="noopener noreferrer" class="text-link">GitHub</a>
-          <a :href="member.linkedin" target="_blank" rel="noopener noreferrer" class="text-link">LinkedIn</a>
-          <a :href="`mailto:${member.email}`" class="text-link">Email</a>
+        <p class="mt-4 tabular-nums">NIM {{ member.nim }}</p>
+        <div class="mt-1 grid grid-cols-[auto_auto] justify-start gap-x-10 lg:flex lg:flex-wrap lg:gap-x-7">
+          <SocialLink v-for="type in SOCIALS" :key="type" :type="type" :member="member" />
         </div>
       </div>
       <div class="mt-8 flex items-end justify-center md:col-span-5 md:mt-0">
