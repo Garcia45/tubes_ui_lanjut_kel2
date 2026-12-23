@@ -1,237 +1,182 @@
 <script setup>
-import { computed } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
-import {
-  ArrowLeft,
-  ChevronRight,
-  ExternalLink,
-  Github,
-  Check
-} from 'lucide-vue-next'
+import { computed, watchEffect } from 'vue'
+import { useRoute } from 'vue-router'
 import { usePortfolioStore } from '@/stores/usePortfolioStore'
-import BaseButton from '@/components/common/BaseButton.vue'
-import SkillBadge from '@/components/common/SkillBadge.vue'
+import { projectBand, shortName, splitTitle } from '@/utils/portfolio'
+import { morph } from '@/utils/motion'
 import SkeletonCard from '@/components/common/SkeletonCard.vue'
+import ErrorState from '@/components/common/ErrorState.vue'
+import FlowDiagram from '@/components/common/FlowDiagram.vue'
 
 const route = useRoute()
-const router = useRouter()
 const store = usePortfolioStore()
 
 const project = computed(() => store.getProjectById(route.params.id))
+const heading = computed(() => splitTitle(project.value?.title))
 
-const contributors = computed(() => {
-  if (!project.value) return []
-  return project.value.memberIds
-    .map((id) => store.getMemberById(id))
-    .filter(Boolean)
+const contributors = computed(() =>
+  (project.value?.memberIds ?? []).map((id) => store.getMemberById(id)).filter(Boolean)
+)
+const owner = computed(() => contributors.value[0] ?? null)
+
+/** Peran dan tugas tiap kontributor. Yang belum mengisi tetap disebut apa adanya. */
+const work = computed(() =>
+  contributors.value.map((member) => {
+    const entry = project.value.contributions?.[member.id]
+    return { member, role: entry?.role ?? '', tasks: entry?.tasks ?? [] }
+  })
+)
+
+const nextProject = computed(() => {
+  if (!owner.value) return null
+  const list = store.getProjectsByMemberId(owner.value.id)
+  if (list.length < 2) return null
+  const index = list.findIndex((item) => item.id === project.value.id)
+  return list[(index + 1) % list.length]
+})
+
+watchEffect(() => {
+  if (project.value) document.title = `${heading.value.name} — SI-23-02 Collective`
 })
 </script>
 
 <template>
-  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
-    <!-- Breadcrumb & Back -->
-    <div class="flex flex-wrap items-center justify-between gap-4 pb-8 border-b border-rule dark:border-ruleDark">
-      <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs sm:text-sm text-muted dark:text-pewter">
-        <RouterLink to="/" class="hover:text-ink dark:hover:text-chalk transition-colors">
-          Home
-        </RouterLink>
-        <ChevronRight class="h-3.5 w-3.5" aria-hidden="true" />
-        <RouterLink
-          :to="{ path: '/', hash: '#proyek' }"
-          class="hover:text-ink dark:hover:text-chalk transition-colors"
-        >
-          Proyek
-        </RouterLink>
-        <ChevronRight class="h-3.5 w-3.5" aria-hidden="true" />
-        <span class="font-semibold text-ink dark:text-chalk truncate max-w-[220px] sm:max-w-md">
-          {{ project ? project.title : 'Detail Proyek' }}
-        </span>
+  <SkeletonCard v-if="store.isLoading" variant="page" />
+  <ErrorState v-else-if="store.error" :message="store.error" @retry="store.fetchPortfolioData()" />
+
+  <article v-else-if="project" :key="project.id" :style="projectBand(project)">
+    <header class="band px-margin pb-10 pt-3 md:pb-14 md:pt-6" :style="morph('proyek', project.id)">
+      <nav aria-label="Breadcrumb" class="text-small">
+        <ol class="flex flex-wrap items-center gap-x-2">
+          <li><RouterLink to="/" class="text-link">Home</RouterLink></li>
+          <li v-if="owner" class="before:mr-2 before:content-['/']">
+            <RouterLink :to="{ path: '/', query: { anggota: owner.id } }" class="text-link">
+              {{ owner.name }}
+            </RouterLink>
+          </li>
+          <li aria-current="page" class="before:mr-2 before:content-['/']">{{ heading.name }}</li>
+        </ol>
       </nav>
-
-      <BaseButton variant="outline" size="sm" @click="router.push({ path: '/', hash: '#proyek' })">
-        <ArrowLeft class="h-4 w-4" aria-hidden="true" />
-        <span>Kembali ke Proyek</span>
-      </BaseButton>
-    </div>
-
-    <!-- Loading -->
-    <div v-if="store.isLoading" class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
-      <SkeletonCard type="project" />
-      <SkeletonCard type="member" />
-    </div>
-
-    <!-- Not Found -->
-    <div
-      v-else-if="!project"
-      class="mt-12 rounded-card border border-rule dark:border-ruleDark bg-cardstock dark:bg-folio p-10 text-center max-w-xl mx-auto"
-    >
-      <h1 class="font-editorial text-2xl font-medium text-ink dark:text-chalk">
-        Proyek Tidak Ditemukan
+      <h1
+        class="mt-5 w-fit text-project md:mt-8"
+        :style="morph('judul', project.id, 'morph-text')"
+      >
+        {{ heading.name }}
       </h1>
-      <p class="mt-2 text-sm text-muted dark:text-pewter">
-        Proyek dengan ID <span class="font-mono font-semibold">{{ route.params.id }}</span> tidak ditemukan dalam katalog Kelompok 2.
-      </p>
-      <div class="mt-6">
-        <BaseButton variant="primary" @click="router.push({ path: '/', hash: '#proyek' })">
-          Lihat Semua Proyek
-        </BaseButton>
+      <p v-if="heading.subtitle" class="mt-4 text-lead font-semibold">{{ heading.subtitle }}</p>
+    </header>
+
+    <div class="px-margin py-10 lg:grid lg:grid-cols-12 lg:gap-10 lg:py-[72px]">
+      <div class="space-y-12 lg:col-span-7 [&_p]:max-w-[65ch]">
+        <section class="reveal">
+          <h2 class="mb-4 text-heading-md">Tentang proyek ini</h2>
+          <p class="text-lead">{{ project.summary }}</p>
+        </section>
+
+        <section v-for="{ member, role, tasks } in work" :key="member.id" class="reveal" data-testid="project-work">
+          <h2 class="mb-4 text-heading-md">Yang dikerjakan {{ shortName(member) }}</h2>
+          <p v-if="role" class="mb-3 font-semibold">{{ role }}</p>
+          <ul v-if="tasks.length" class="space-y-3">
+            <li v-for="task in tasks" :key="task"><p>{{ task }}</p></li>
+          </ul>
+          <p v-if="!role && !tasks.length" class="text-ink-soft">
+            {{ shortName(member) }} belum menuliskan peran dan tugasnya di proyek ini.
+          </p>
+        </section>
+
+        <section class="reveal">
+          <h2 class="mb-4 text-heading-md">Masalah</h2>
+          <p>{{ project.problem }}</p>
+        </section>
+        <section class="reveal">
+          <h2 class="mb-4 text-heading-md">Solusi</h2>
+          <p>{{ project.solution }}</p>
+        </section>
+        <section v-if="project.features?.length" class="reveal">
+          <h2 class="mb-4 text-heading-md">Fitur utama</h2>
+          <ul class="space-y-5">
+            <li v-for="feature in project.features" :key="feature"><p>{{ feature }}</p></li>
+          </ul>
+        </section>
       </div>
-    </div>
 
-    <!-- Editorial Case Study -->
-    <div v-else class="pt-10 space-y-14">
-      <!-- Masthead -->
-      <header class="space-y-6 pb-10 border-b border-rule dark:border-ruleDark">
-        <div class="flex flex-wrap items-center gap-2.5">
-          <SkillBadge :label="project.category" variant="primary" />
-          <span class="font-mono tabular-nums-strict text-xs text-muted dark:text-pewter">
-            {{ project.year }} · {{ project.status }}
-          </span>
-        </div>
-
-        <h1 class="font-editorial text-3xl sm:text-5xl font-medium text-ink dark:text-chalk leading-tight max-w-4xl">
-          {{ project.title }}
-        </h1>
-
-        <p class="text-base sm:text-lg text-muted dark:text-pewter leading-relaxed max-w-[62ch]">
-          {{ project.summary }}
-        </p>
-
-        <div class="flex flex-wrap items-center gap-3 pt-2">
-          <a
-            v-if="project.demoUrl"
-            :href="project.demoUrl"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 rounded-lg bg-accent hover:bg-accent-hover dark:bg-accent-dark dark:hover:bg-accent-darkHover px-5 py-2.5 text-sm font-semibold text-paper dark:text-obsidian transition-colors"
-          >
-            <ExternalLink class="h-4 w-4" aria-hidden="true" />
-            <span>Live Demo</span>
-          </a>
+      <aside class="mt-12 lg:col-span-4 lg:col-start-9 lg:mt-0">
+        <div class="lg:sticky lg:top-10">
+          <dl class="space-y-5">
+            <div>
+              <dt class="text-ink-soft">Kategori</dt>
+              <dd>{{ project.category }}</dd>
+            </div>
+            <div>
+              <dt class="text-ink-soft">Tahun</dt>
+              <dd>{{ project.year }}</dd>
+            </div>
+            <div v-if="project.status">
+              <dt class="text-ink-soft">Jenis</dt>
+              <dd>{{ project.status }}</dd>
+            </div>
+            <div>
+              <dt class="text-ink-soft">Teknologi</dt>
+              <dd>{{ project.techStack.join(', ') }}</dd>
+            </div>
+            <div>
+              <dt class="text-ink-soft">Kontributor</dt>
+              <dd v-for="member in contributors" :key="member.id">
+                <RouterLink :to="{ name: 'member-detail', params: { id: member.id } }" class="text-link">
+                  {{ member.name }}
+                </RouterLink>
+              </dd>
+            </div>
+          </dl>
           <a
             v-if="project.repoUrl"
             :href="project.repoUrl"
             target="_blank"
             rel="noopener noreferrer"
-            :class="[
-              'inline-flex items-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold transition-colors',
-              project.demoUrl
-                ? 'border border-rule dark:border-ruleDark bg-cardstock dark:bg-folio text-ink dark:text-chalk hover:border-ink/40 dark:hover:border-pewter/50'
-                : 'bg-accent hover:bg-accent-hover dark:bg-accent-dark dark:hover:bg-accent-darkHover text-paper dark:text-obsidian'
-            ]"
+            class="press mt-8 inline-flex h-[52px] items-center md:h-[44px] rounded-control bg-ink px-6 font-semibold text-page hover:bg-ink-hover"
           >
-            <Github class="h-4 w-4" aria-hidden="true" />
-            <span>Repository GitHub</span>
+            Repository GitHub
           </a>
-        </div>
-
-        <!-- Metrics Strip -->
-        <div
-          v-if="project.metrics?.length"
-          class="mt-8 grid grid-cols-1 sm:grid-cols-3 rounded-card border border-rule dark:border-ruleDark bg-cardstock dark:bg-folio divide-y sm:divide-y-0 sm:divide-x divide-rule dark:divide-ruleDark"
-        >
-          <div v-for="metric in project.metrics" :key="metric.label" class="p-5 sm:p-6">
-            <p class="font-editorial text-2xl sm:text-3xl font-medium text-ink dark:text-chalk tabular-nums-strict">
-              {{ metric.value }}
-            </p>
-            <p class="mt-1 text-xs text-muted dark:text-pewter">
-              {{ metric.label }}
-            </p>
-          </div>
-        </div>
-      </header>
-
-      <!-- Problem & Solution Editorial Columns -->
-      <section class="grid grid-cols-1 md:grid-cols-2 gap-10 pb-12 border-b border-rule dark:border-ruleDark">
-        <div class="space-y-3">
-          <h2 class="text-sm font-bold text-ink dark:text-chalk pb-2 border-b border-rule dark:border-ruleDark">
-            Latar Belakang Masalah
-          </h2>
-          <p class="text-sm sm:text-base text-muted dark:text-pewter leading-relaxed">
-            {{ project.problem }}
+          <p v-if="project.demoUrl" class="mt-3">
+            <a :href="project.demoUrl" target="_blank" rel="noopener noreferrer" class="text-link">
+              Buka demo
+            </a>
           </p>
         </div>
-
-        <div class="space-y-3">
-          <h2 class="text-sm font-bold text-ink dark:text-chalk pb-2 border-b border-accent dark:border-accent-dark">
-            Solusi yang Dibangun
-          </h2>
-          <p class="text-sm sm:text-base text-muted dark:text-pewter leading-relaxed">
-            {{ project.solution }}
-          </p>
-        </div>
-      </section>
-
-      <!-- Key Features + Tech Stack & Contributors -->
-      <section class="grid grid-cols-1 lg:grid-cols-12 gap-12">
-        <div class="lg:col-span-7 space-y-4">
-          <h2 class="font-editorial text-2xl font-medium text-ink dark:text-chalk">
-            Fitur Utama
-          </h2>
-          <ul class="divide-y divide-rule dark:divide-ruleDark border-y border-rule dark:border-ruleDark">
-            <li
-              v-for="(feature, idx) in project.features"
-              :key="idx"
-              class="py-4 flex items-start gap-3 text-sm sm:text-base text-ink/90 dark:text-chalk/90 leading-relaxed"
-            >
-              <Check class="h-4 w-4 text-accent dark:text-accent-dark shrink-0 mt-1" aria-hidden="true" />
-              <span>{{ feature }}</span>
-            </li>
-          </ul>
-        </div>
-
-        <div class="lg:col-span-5 lg:pl-10 lg:border-l border-rule dark:border-ruleDark space-y-10">
-          <!-- Tech Stack -->
-          <div class="space-y-3">
-            <h2 class="text-sm font-bold text-ink dark:text-chalk">
-              Tech Stack
-            </h2>
-            <div class="flex flex-wrap gap-2">
-              <SkillBadge
-                v-for="tech in project.techStack"
-                :key="tech"
-                :label="tech"
-                variant="mono"
-              />
-            </div>
-          </div>
-
-          <!-- Contributors -->
-          <div class="space-y-3">
-            <h2 class="text-sm font-bold text-ink dark:text-chalk">
-              Kontributor Kelompok 2 ({{ contributors.length }})
-            </h2>
-
-            <ul class="divide-y divide-rule dark:divide-ruleDark border-y border-rule dark:border-ruleDark">
-              <li v-for="member in contributors" :key="member.id">
-                <RouterLink
-                  :to="`/member/${member.id}`"
-                  class="group py-3.5 flex items-center justify-between gap-3"
-                >
-                  <div class="flex items-center gap-3 min-w-0">
-                    <span
-                      class="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-rule dark:border-ruleDark bg-cardstock dark:bg-folio font-editorial text-xs font-medium text-ink dark:text-chalk group-hover:border-accent dark:group-hover:border-accent-dark group-hover:text-accent dark:group-hover:text-accent-dark transition-colors"
-                    >
-                      {{ member.initials }}
-                    </span>
-                    <div class="min-w-0">
-                      <p class="truncate text-sm font-semibold text-ink dark:text-chalk group-hover:text-accent dark:group-hover:text-accent-dark transition-colors">
-                        {{ member.name }}
-                      </p>
-                      <p class="truncate font-mono tabular-nums-strict text-xs text-muted dark:text-pewter">
-                        NIM {{ member.nim }}
-                      </p>
-                    </div>
-                  </div>
-                  <span class="text-xs font-semibold text-muted dark:text-pewter group-hover:text-accent dark:group-hover:text-accent-dark transition-colors">
-                    Profil →
-                  </span>
-                </RouterLink>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </section>
+      </aside>
     </div>
-  </div>
+
+    <section v-if="project.flow" class="band px-margin py-10 md:py-14">
+      <h2 class="mb-8 text-heading-md">Cara kerjanya</h2>
+      <FlowDiagram v-bind="project.flow" class="wide-flow" />
+    </section>
+
+    <p v-if="nextProject" class="px-margin py-14">
+      <RouterLink
+        :to="{ name: 'project-detail', params: { id: nextProject.id } }"
+        data-testid="next-project"
+        class="block w-fit"
+      >
+        Proyek {{ shortName(owner) }} berikutnya
+        <span class="mt-2 block font-display text-band font-bold underline decoration-4 underline-offset-8">
+          {{ splitTitle(nextProject.title).name }}
+        </span>
+      </RouterLink>
+    </p>
+  </article>
+
+  <section v-else class="px-margin py-16">
+    <h1 class="text-heading-lg">Proyek Tidak Ditemukan</h1>
+    <p class="my-4">Proyek ini tidak ada di katalog Kelompok 2 atau alamatnya salah ketik.</p>
+    <RouterLink :to="{ name: 'projects' }" class="text-link">Lihat Katalog Proyek</RouterLink>
+  </section>
 </template>
+
+<style scoped>
+/* Di halaman detail, diagram memakai lebar penuh, jadi anak tangganya lebih lebar. */
+@media (min-width: 768px) {
+  .wide-flow {
+    --stair: 17%;
+  }
+}
+</style>

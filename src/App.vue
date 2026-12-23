@@ -17,10 +17,10 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="min-h-screen flex flex-col bg-paper dark:bg-obsidian text-ink dark:text-chalk transition-colors duration-200">
+  <div class="flex min-h-screen flex-col">
     <AppNavbar />
 
-    <main class="flex-1">
+    <main>
       <RouterView />
     </main>
 

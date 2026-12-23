@@ -1,57 +1,38 @@
 <script setup>
+/** Blok polos berukuran sama dengan isi aslinya selama data dimuat. */
 defineProps({
-  type: {
+  variant: {
     type: String,
-    default: 'member',
-    validator: (value) => ['member', 'project'].includes(value)
+    default: 'members',
+    validator: (value) => ['members', 'rows', 'page'].includes(value)
   }
 })
+
+const nameWidths = ['45%', '85%', '80%', '70%', '75%', '80%']
 </script>
 
 <template>
-  <div
-    data-testid="skeleton-card"
-    aria-hidden="true"
-    class="rounded-card border border-rule dark:border-ruleDark bg-cardstock dark:bg-folio overflow-hidden animate-pulse"
-  >
-    <template v-if="type === 'project'">
-      <div class="px-6 py-4 border-b border-rule dark:border-ruleDark flex items-center justify-between">
-        <div class="h-5 w-20 rounded bg-stonewarm dark:bg-surfaceDark" />
-        <div class="h-4 w-24 rounded bg-stonewarm dark:bg-surfaceDark" />
-      </div>
-      <div class="p-6 space-y-4">
-        <div class="h-6 w-4/5 rounded bg-stonewarm dark:bg-surfaceDark" />
-        <div class="space-y-2">
-          <div class="h-3.5 w-full rounded bg-stonewarm dark:bg-surfaceDark" />
-          <div class="h-3.5 w-5/6 rounded bg-stonewarm dark:bg-surfaceDark" />
-        </div>
-        <div class="flex gap-2 pt-2">
-          <div class="h-6 w-16 rounded bg-stonewarm dark:bg-surfaceDark" />
-          <div class="h-6 w-20 rounded bg-stonewarm dark:bg-surfaceDark" />
-          <div class="h-6 w-14 rounded bg-stonewarm dark:bg-surfaceDark" />
-        </div>
-      </div>
-    </template>
+  <div data-testid="skeleton" role="status">
+    <span class="sr-only">Memuat data</span>
 
-    <template v-else>
-      <div class="p-6 space-y-5">
-        <div class="flex items-center gap-4">
-          <div class="h-12 w-12 rounded-lg bg-stonewarm dark:bg-surfaceDark shrink-0" />
-          <div class="space-y-2 flex-1">
-            <div class="h-5 w-2/3 rounded bg-stonewarm dark:bg-surfaceDark" />
-            <div class="h-3.5 w-1/3 rounded bg-stonewarm dark:bg-surfaceDark" />
-          </div>
-        </div>
-        <div class="space-y-2">
-          <div class="h-3.5 w-full rounded bg-stonewarm dark:bg-surfaceDark" />
-          <div class="h-3.5 w-5/6 rounded bg-stonewarm dark:bg-surfaceDark" />
-        </div>
-        <div class="flex flex-wrap gap-2">
-          <div class="h-6 w-20 rounded bg-stonewarm dark:bg-surfaceDark" />
-          <div class="h-6 w-24 rounded bg-stonewarm dark:bg-surfaceDark" />
-          <div class="h-6 w-16 rounded bg-stonewarm dark:bg-surfaceDark" />
-        </div>
+    <div v-if="variant === 'members'" class="grid grid-cols-3 gap-x-0.5 gap-y-5 md:mx-margin md:grid-cols-6">
+      <div v-for="(width, index) in nameWidths" :key="index">
+        <div class="aspect-square bg-idle-box" />
+        <div class="ml-3 mt-3 h-6 bg-idle-box md:ml-0 md:h-8" :style="{ width }" />
       </div>
-    </template>
+    </div>
+
+    <div v-else-if="variant === 'rows'" class="grid gap-0.5">
+      <div v-for="n in 4" :key="n" class="h-24 bg-idle-box" />
+    </div>
+
+    <div v-else>
+      <div class="h-[320px] bg-idle-box" />
+      <div class="grid gap-4 px-margin py-16">
+        <div class="h-10 w-1/3 bg-idle-box" />
+        <div class="h-6 w-2/3 bg-idle-box" />
+        <div class="h-6 w-1/2 bg-idle-box" />
+      </div>
+    </div>
   </div>
 </template>

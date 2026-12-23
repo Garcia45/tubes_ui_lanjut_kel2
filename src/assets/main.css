@@ -5,44 +5,75 @@
 @layer base {
   :root {
     color-scheme: light;
+    --margin: 20px;
+
+    --page: #dfe4eb;
+    --ink: #161b26;
+    --ink-soft: #4a5160;
+    --ink-hover: #343b4a;
+    --idle: #5a6170;
+    --idle-box: #c9d0da;
+    --idle-figure: #8e97a6;
+    --figure: #dfe4eb;
+
+    --member-farhan: #4b6079;
+    --member-rayhan: #6b2230;
+    --member-fahry: #1b2f5b;
+    --member-yonatahan: #8a4a3c;
+    --member-fathir: #275566;
+    --member-charles: #43242c;
   }
 
   .dark {
     color-scheme: dark;
+
+    --page: #121826;
+    --ink: #eef1f6;
+    --ink-soft: #a9b1c0;
+    --ink-hover: #cfd5e0;
+    --idle: #8a93a5;
+    --idle-box: #232b3c;
+    --idle-figure: #566075;
+
+    --member-farhan: #56708f;
+    --member-rayhan: #842b3d;
+    --member-fahry: #2c4a8a;
+    --member-yonatahan: #9a5545;
+    --member-fathir: #2f687c;
+    --member-charles: #6a3945;
+  }
+
+  @media (min-width: 768px) {
+    :root {
+      /* Isi berhenti melebar di 1480px, sedangkan bidang warna tetap selebar layar. */
+      --margin: max(40px, 5vw, calc((100vw - 1480px) / 2));
+    }
+
+    /* Skala desktop 87,5%: semua ukuran rem ikut mengecil bersama. */
+    html {
+      font-size: 87.5%;
+    }
   }
 
   html {
-    scroll-behavior: smooth;
-    font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    font-family: 'Sofia Sans', ui-sans-serif, system-ui, sans-serif;
     text-rendering: optimizeLegibility;
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
-    background-color: #F6F4EF;
-    color: #161614;
-    caret-color: #C84B31;
-  }
-
-  .dark body {
-    background-color: #111110;
-    color: #F2EFE9;
-    caret-color: #E5694E;
-  }
-
-  /* Browser surfaces themed to the editorial world */
-  ::selection {
-    background-color: #C84B31;
-    color: #F6F4EF;
-  }
-
-  .dark ::selection {
-    background-color: #E5694E;
-    color: #111110;
+    background-color: var(--page);
+    color: var(--ink);
+    font-size: 1.125rem;
+    line-height: 1.5;
   }
 
   h1,
   h2,
   h3 {
+    font-family: 'Sofia Sans Extra Condensed', 'Archivo Narrow', 'Arial Narrow', sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.005em;
     text-wrap: balance;
   }
 
@@ -50,78 +81,34 @@
     text-wrap: pretty;
   }
 
-  a {
-    text-underline-offset: 0.2em;
+  ::selection {
+    background-color: var(--ink);
+    color: var(--page);
   }
 
   :focus-visible {
-    outline: 2px solid #C84B31;
-    outline-offset: 2px;
-  }
-
-  .dark :focus-visible {
-    outline-color: #E5694E;
-  }
-
-  /* Restrained editorial scrollbar */
-  ::-webkit-scrollbar {
-    width: 10px;
-    height: 10px;
-  }
-
-  ::-webkit-scrollbar-track {
-    background: #ECE8DF;
-  }
-
-  .dark ::-webkit-scrollbar-track {
-    background: #191917;
-  }
-
-  ::-webkit-scrollbar-thumb {
-    background: #C5BFB3;
-    border: 2px solid #ECE8DF;
-    border-radius: 9999px;
-  }
-
-  .dark ::-webkit-scrollbar-thumb {
-    background: #3A3934;
-    border-color: #191917;
-  }
-
-  ::-webkit-scrollbar-thumb:hover {
-    background: #9B9589;
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
   }
 }
 
-@layer utilities {
-  .font-editorial {
-    font-family: 'Newsreader', Georgia, Cambria, serif;
-    letter-spacing: -0.02em;
+@layer components {
+  /* Tautan dan tombol teks: selalu bergaris bawah, area sentuh minimal 44px. */
+  .text-link {
+    @apply inline-flex min-h-[44px] items-center underline decoration-1 underline-offset-4;
   }
 
-  .tabular-nums-strict {
-    font-variant-numeric: tabular-nums;
+  .text-link:hover {
+    @apply decoration-2;
   }
-}
 
-/* Authored transitions: exponential ease-out, concise */
-.toast-enter-active,
-.toast-leave-active {
-  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.22s ease;
-}
+  .field {
+    @apply h-[52px] md:h-[44px] rounded-control border border-ink-soft bg-page px-4 text-body text-ink placeholder:text-ink-soft placeholder:opacity-100;
+  }
 
-.toast-enter-from,
-.toast-leave-to {
-  opacity: 0;
-  transform: translateY(12px);
-}
-
-.fade-enter-active,
-.fade-leave-active {
-  transition: opacity 0.18s ease;
-}
-
-.fade-enter-from,
-.fade-leave-to {
-  opacity: 0;
+  /* Bidang warna milik anggota. Warnanya diisi lewat style --band. */
+  .band {
+    background-color: var(--band, var(--ink));
+    color: #fff;
+  }
 }

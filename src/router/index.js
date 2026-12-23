@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import HomeView from '@/views/HomeView.vue'
+import ProjectsView from '@/views/ProjectsView.vue'
 import MemberDetailView from '@/views/MemberDetailView.vue'
 import ProjectDetailView from '@/views/ProjectDetailView.vue'
 import NotFoundView from '@/views/NotFoundView.vue'
@@ -11,6 +12,14 @@ const routes = [
     component: HomeView,
     meta: {
       title: 'SI-23-02 Collective (Team 02) — Team Portfolio & Project Showcase'
+    }
+  },
+  {
+    path: '/proyek',
+    name: 'projects',
+    component: ProjectsView,
+    meta: {
+      title: 'Proyek — Kelompok 2 (SI-23-02)'
     }
   },
   {
@@ -47,13 +56,13 @@ const router = createRouter({
       return savedPosition
     }
     if (to.hash) {
-      return {
-        el: to.hash,
-        top: 84,
-        behavior: 'smooth'
-      }
+      return { el: to.hash, behavior: 'smooth' }
     }
-    return { top: 0, behavior: 'smooth' }
+    // Memilih anggota hanya mengubah query di Beranda, jadi posisi gulir tidak boleh bergeser.
+    if (to.path === from.path) {
+      return false
+    }
+    return { top: 0 }
   }
 })
 
