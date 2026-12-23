@@ -8,7 +8,7 @@
 | **Program Studi** | S1 Sistem Informasi |
 | **Tech Stack Utama** | Vue 3 (`<script setup>`), Vite, Tailwind CSS, Pinia, Vue Router, Axios, Vitest |
 | **Repositori GitHub** | `https://github.com/Garcia45/tubes_ui_lanjut_kel2` |
-| **Status** | Build produksi berhasil · 73/73 tes lulus (23 Desember 2026) |
+| **Status** | Build produksi berhasil · 77/77 tes lulus (23 Desember 2026) |
 
 ---
 
@@ -134,7 +134,8 @@ tubes_ui_lanjut_kel2/
 │   │   └── usePortfolioStore.js
 │   ├── utils/
 │   │   ├── motion.js
-│   │   └── portfolio.js
+│   │   ├── portfolio.js
+│   │   └── scroll.js
 │   ├── views/
 │   │   ├── HomeView.vue
 │   │   ├── MemberDetailView.vue
@@ -149,6 +150,7 @@ tubes_ui_lanjut_kel2/
 │   ├── MemberCard.spec.js
 │   ├── motion.spec.js
 │   ├── portfolioStore.spec.js
+│   ├── scroll.spec.js
 │   └── views.spec.js
 ├── DESIGN.md
 ├── index.html
@@ -274,7 +276,7 @@ Pengujian otomatis dilakukan pada tingkat komponen, halaman, dan logika store me
 
 ### 7.2 Hasil Pengujian
 
-*Dijalankan 23 Desember 2026 dengan `vitest run`: **6 file tes lulus (6/6), 73 tes lulus (73/73)**. Jumlahnya bertambah sendiri saat ada proyek baru, karena data dan halaman detail tiap proyek ikut dites.*
+*Dijalankan 23 Desember 2026 dengan `vitest run`: **7 file tes lulus (7/7), 77 tes lulus (77/77)**. Jumlahnya bertambah sendiri saat ada proyek baru, karena data dan halaman detail tiap proyek ikut dites.*
 
 | File Tes | Jumlah | Yang Diuji | Hasil |
 | :--- | :-: | :--- | :-: |
@@ -283,6 +285,7 @@ Pengujian otomatis dilakukan pada tingkat komponen, halaman, dan logika store me
 | `tests/MemberCard.spec.js` | 9 | Nama, foto dan siluet, event `select`, kelengkapan NIM dan role 6 anggota, lima anggota lain menjadi abu-abu saat satu dipilih, Escape dan tombol panah | **PASS** |
 | `tests/portfolioStore.spec.js` | 10 | Pengambilan data, tampil tanpa menunggu API, error state, filter kategori/pencarian/anggota, reset filter, Dark Mode di `localStorage`, selalu mulai dari Light Mode, browser yang memblokir `localStorage`, simulasi yang ditekan bertumpuk | **PASS** |
 | `tests/motion.spec.js` | 3 | Pindah halaman di browser tanpa View Transitions, dan gerak yang mati saat perangkat meminta gerakan dikurangi | **PASS** |
+| `tests/scroll.spec.js` | 4 | Posisi halaman tetap saat refresh, menu dan tautan Kontak tetap membuka bagiannya, penyimpanan browser yang diblokir | **PASS** |
 | `tests/views.spec.js` | 31 | Beranda, pilihan anggota, pencarian dan Reset Filter, detail setiap proyek, proyek kelompok, judul tab, tautan kontak, halaman yang tidak ditemukan | **PASS** |
 
 ---

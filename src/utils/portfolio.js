@@ -1,3 +1,5 @@
+import { sectionSelector } from '@/utils/scroll'
+
 /** Warna milik anggota. Nilainya ada di src/assets/main.css (--member-<id>). */
 export function memberBand(memberId) {
   return { '--band': `var(--member-${memberId}, var(--idle))` }
@@ -32,7 +34,7 @@ export function hasFullPhoto(member) {
 export async function goToHomeSection(router, hash) {
   const current = router.currentRoute.value
   if (current.path === '/' && current.hash === hash) {
-    document.querySelector(hash)?.scrollIntoView({ behavior: 'smooth' })
+    document.querySelector(sectionSelector(hash))?.scrollIntoView({ behavior: 'smooth' })
     return
   }
   await router.push({ path: '/', hash })
