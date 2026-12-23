@@ -21,24 +21,28 @@ Website **Team Portfolio & Project Showcase** resmi **Kelompok 2 — Kelas SI-23
 - **Daftar Kontak** enam anggota: GitHub, LinkedIn, Email, dan Instagram.
 - **Dark/Light Mode** tersimpan di `localStorage`, dan tampilan menyesuaikan HP, tablet, serta laptop.
 - **Panel Demo Presentasi di Footer** (*Simulasi Loading / Error API*) untuk menunjukkan `SkeletonCard`, `ErrorState`, dan tombol **Coba Lagi** saat presentasi.
-- **Tes otomatis** dengan Vitest & Vue Test Utils (**81/81 lulus**).
+- **Tes otomatis** dengan Vitest & Vue Test Utils untuk data, state, komponen, dan halaman.
 - **Dokumentasi:** [`docs/PRD.md`](docs/PRD.md), [`docs/PITCH_DECK_OUTLINE.md`](docs/PITCH_DECK_OUTLINE.md), [`docs/PANDUAN_BELAJAR.md`](docs/PANDUAN_BELAJAR.md), dan aturan desain di [`DESIGN.md`](DESIGN.md).
 
 ## Menjalankan Proyek Secara Lokal
 
+Pasang dulu [Git](https://git-scm.com) dan [Node.js](https://nodejs.org) versi LTS, lalu jalankan di terminal:
+
 ```bash
-# 1. Install dependencies
+git clone https://github.com/Garcia45/tubes_ui_lanjut_kel2.git
+cd tubes_ui_lanjut_kel2
 npm install
-
-# 2. Jalankan development server
 npm run dev
-
-# 3. Jalankan automated unit tests (Vitest)
-npm run test
-
-# 4. Build versi produksi
-npm run build
 ```
+
+Buka alamat yang muncul di terminal, biasanya `http://localhost:5173`. Untuk menghentikannya, tekan **Ctrl + C**.
+
+| Perintah | Kegunaan |
+| :--- | :--- |
+| `npm run dev` | Menjalankan web untuk pengembangan |
+| `npm run test` | Menjalankan semua tes otomatis |
+| `npm run build` | Membuat versi produksi di folder `dist` |
+| `npm run preview` | Membuka hasil `build`, biasanya di `http://localhost:4173` |
 
 ## Mengonlinekan ke Vercel
 
