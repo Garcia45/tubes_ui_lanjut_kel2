@@ -99,15 +99,24 @@ const principles = [
         :aria-label="`Proyek ${selectedMember.name}`"
         class="pt-5 md:pt-8"
       >
-        <div class="px-margin pb-5 md:flex md:items-baseline md:justify-between md:gap-6 md:pb-6">
+        <div class="px-margin pb-5 md:flex md:items-center md:justify-between md:gap-6 md:pb-6">
           <div aria-live="polite">
             <p class="mb-1 font-semibold md:sr-only">{{ selectedMember.name }}</p>
             <h2 :key="selectedMember.id" class="panel-in text-role" data-testid="member-role">{{ selectedMember.role }}</h2>
             <p class="mt-1 text-ink-soft">Peran dalam pengembangan situs ini</p>
           </div>
-          <p v-if="selectedProjects.length" class="mt-2 whitespace-nowrap md:mt-0">
-            {{ selectedProjects.length }} proyek
-          </p>
+          <div class="mt-4 flex flex-wrap items-center gap-x-6 gap-y-3 md:mt-0 md:shrink-0 md:flex-nowrap">
+            <RouterLink
+              :to="{ name: 'member-detail', params: { id: selectedMember.id } }"
+              data-testid="profile-link"
+              class="press inline-flex h-[52px] items-center whitespace-nowrap rounded-control bg-ink px-6 font-semibold text-page hover:bg-ink-hover md:order-last md:h-[44px]"
+            >
+              Lihat Profil Lengkap
+            </RouterLink>
+            <p v-if="selectedProjects.length" class="whitespace-nowrap">
+              {{ selectedProjects.length }} proyek
+            </p>
+          </div>
         </div>
 
         <div v-if="selectedProjects.length" :key="selectedMember.id" class="sweep-in grid gap-0.5">
@@ -126,15 +135,6 @@ const principles = [
             </p>
           </div>
         </div>
-
-        <p class="px-margin pt-5">
-          <RouterLink
-            :to="{ name: 'member-detail', params: { id: selectedMember.id } }"
-            class="text-link"
-          >
-            Lihat Profil
-          </RouterLink>
-        </p>
       </section>
 
       <section v-else class="pt-12 md:pt-[72px]" aria-labelledby="judul-karya">

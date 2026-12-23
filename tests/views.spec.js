@@ -68,6 +68,18 @@ describe('Beranda', () => {
     expect(rows.find((text) => text.includes('Hospital'))).toContain('Backend & System Architect')
   })
 
+  it('menampilkan tombol profil di atas daftar proyek, juga saat proyeknya kosong', async () => {
+    const { wrapper } = await open('/?anggota=fahry')
+    const button = wrapper.get('[data-testid="profile-link"]')
+    const firstRow = wrapper.get('[data-testid="project-row"]')
+    expect(button.attributes('href')).toBe('/member/fahry')
+    expect(button.element.compareDocumentPosition(firstRow.element)).toBe(Node.DOCUMENT_POSITION_FOLLOWING)
+
+    const empty = (await open('/?anggota=farhan')).wrapper
+    expect(empty.get('[data-testid="profile-link"]').attributes('href')).toBe('/member/farhan')
+    expect((await open('/')).wrapper.find('[data-testid="profile-link"]').exists()).toBe(false)
+  })
+
   it('mengatakan apa adanya saat anggota belum punya proyek', async () => {
     const { wrapper } = await open('/?anggota=farhan')
     expect(wrapper.get('[data-testid="no-projects"]').text()).toBe('Belum ada proyek yang ditampilkan.')

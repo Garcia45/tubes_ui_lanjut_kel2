@@ -381,7 +381,7 @@ Motion explains what just happened: who was picked, and where a page came from. 
 ## Voice & Content Strategy
 
 - Interface text is Indonesian, plain and short. Say what the thing is or does.
-- Buttons name their action: "Lihat Profil", "Coba Lagi", "Reset Filter".
+- Buttons name their action: "Lihat Profil Lengkap", "Coba Lagi", "Reset Filter".
 - Errors say what went wrong and how to fix it.
 - Show a member's role only after they are selected, on their profile, and as "Peran di proyek ini" on a project. The row of six shows names only.
 - Do not invent figures, testimonials, clients or awards.
@@ -391,7 +391,7 @@ Motion explains what just happened: who was picked, and where a page came from. 
 - **Header:** one 64px row without a border. Site name on the left, text links on the right. The current page's link is underlined.
 - **Member row:** six toggle buttons, one per member, each with a square photo box and the full name under it. Boxes and names each start at the same height across the row. None is selected at first.
 - **Selected member:** keeps their colour and ink name. The other five get a grey box, a greyscale photo and a grey name, and stay clickable. Clicking the same member again, "Lihat semua anggota" or Escape clears the selection. Left and right arrow keys change member. Screen readers hear which member is selected, so colour is not the only signal.
-- **Member role:** the role at 46px condensed directly under the row, with the number of projects on the same line and "Peran dalam pengembangan situs ini" below it. NIM and bio are on the profile page only.
+- **Member role:** the role at 46px condensed directly under the row, with "Peran dalam pengembangan situs ini" below it. On the right are the number of projects and the filled button "Lihat Profil Lengkap", always above the project list so nobody has to scroll to find it. NIM and bio are on the profile page only.
 - **Project detail:** opens from a project row. The order is fixed: what the website is about, what this member did (role and tasks), problem, solution, main features, then the flow. The breadcrumb leads back to the home page with the member still selected.
 - **Project row:** one link, 84px tall. Title on the left; owner on the right, or the member's role in that project when a member is selected ("Kategori, Tahun" until the role is filled in). Rows of the same colour are separated by a 2px line in the page colour. A member without projects gets one sentence instead of rows.
 - **Member photo:** one person, facing the camera, from head to chest. The background is removed (PNG or WebP), so the person stands on the member's colour, and the image ends at the shoulders. A JPG keeps its own background and fills the whole box, so use it only as a stopgap. All six use the same distance, camera height and light. Until a photo exists, use the flat `#DFE4EB` silhouette.
