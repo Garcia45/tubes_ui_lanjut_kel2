@@ -8,7 +8,7 @@ import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { usePortfolioStore } from '@/stores/usePortfolioStore'
 import { TEAM_IDENTITY } from '@/data/teamData'
-import { memberBand, shortName } from '@/utils/portfolio'
+import { memberBand } from '@/utils/portfolio'
 import SocialLink from '@/components/common/SocialLink.vue'
 import BaseButton from '@/components/common/BaseButton.vue'
 import SkeletonCard from '@/components/common/SkeletonCard.vue'
@@ -103,7 +103,7 @@ const principles = [
           <div aria-live="polite">
             <p class="mb-1 font-semibold md:sr-only">{{ selectedMember.name }}</p>
             <h2 :key="selectedMember.id" class="panel-in text-role" data-testid="member-role">{{ selectedMember.role }}</h2>
-            <p class="mt-1 text-ink-soft">Peran di pembuatan situs ini</p>
+            <p class="mt-1 text-ink-soft">Peran dalam pengembangan situs ini</p>
           </div>
           <p v-if="selectedProjects.length" class="mt-2 whitespace-nowrap md:mt-0">
             {{ selectedProjects.length }} proyek
@@ -122,7 +122,7 @@ const principles = [
         <div v-else :key="`kosong-${selectedMember.id}`" class="sweep-in">
           <div class="band px-margin py-10" :style="memberBand(selectedMember.id)">
             <p data-testid="no-projects">
-              {{ shortName(selectedMember) }} belum menambahkan proyek.
+              Belum ada proyek yang ditampilkan.
             </p>
           </div>
         </div>
@@ -139,7 +139,7 @@ const principles = [
 
       <section v-else class="pt-12 md:pt-[72px]" aria-labelledby="judul-karya">
         <h2 id="judul-karya" class="px-margin pb-5 text-heading-lg md:pb-8">
-          Satu karya dari tiap anggota
+          Proyek pilihan
         </h2>
         <ul data-testid="featured-list">
           <li v-for="{ member, project } in featured" :key="member.id" class="reveal-sweep">
@@ -161,11 +161,11 @@ const principles = [
     </template>
 
     <section class="px-margin pt-20 lg:grid lg:grid-cols-12 lg:gap-10" aria-labelledby="judul-tentang">
-      <h2 id="judul-tentang" class="mb-6 text-heading-lg lg:col-span-4 lg:mb-0">Tentang situs ini</h2>
+      <h2 id="judul-tentang" class="mb-6 text-heading-lg lg:col-span-4 lg:mb-0">Tentang situs</h2>
       <div class="lg:col-span-8">
         <div class="reveal max-w-[65ch] space-y-5 text-body-lg">
           <p>
-            Profil keahlian dan karya enam anggota sebelumnya terpencar di CV, repositori pribadi,
+            Profil keahlian dan karya enam anggota sebelumnya tersebar di CV, repositori pribadi,
             dan berkas presentasi terpisah.
           </p>
           <p>

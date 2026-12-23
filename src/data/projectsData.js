@@ -174,7 +174,7 @@ export const TEAM_PROJECTS = [
     },
     contributions: {
       fahry: {
-        role: 'Full-Stack Web Developer, proyek solo',
+        role: 'Full-Stack Web Developer, proyek individu',
         tasks: [
           'Membangun pipeline Laravel API untuk menarik, membersihkan, dan mengagregasi data Google Sheets.',
           'Mengimplementasikan analisis YTD dan MoM, perankingan proyek, filter, pencarian, dan caching.',
@@ -206,7 +206,7 @@ export const TEAM_PROJECTS = [
     },
     contributions: {
       fahry: {
-        role: 'Native Android Developer, proyek solo',
+        role: 'Native Android Developer, proyek individu',
         tasks: [
           'Membangun aplikasi native dengan Kotlin, Jetpack Compose, Material 3, MVVM, Repository Pattern, dan Room Database.',
           'Mengintegrasikan CameraX dan ML Kit OCR untuk mengambil total belanja dari struk fisik.',
@@ -239,7 +239,7 @@ export const TEAM_PROJECTS = [
     },
     contributions: {
       fahry: {
-        role: 'Full-Stack Developer, proyek solo',
+        role: 'Full-Stack Developer, proyek individu',
         tasks: [
           'Merancang alur sesi tanpa login, unggah struk, manajemen partisipan, dan kalkulasi proporsional.',
           'Membangun aplikasi dengan Next.js App Router, Server Actions, Prisma ORM, dan PostgreSQL.',
@@ -272,7 +272,7 @@ export const TEAM_PROJECTS = [
     },
     contributions: {
       fahry: {
-        role: 'Full-Stack Developer, proyek solo',
+        role: 'Full-Stack Developer, proyek individu',
         tasks: [
           'Merancang dan mengembangkan manajemen inventaris, alur booking, dan kalkulasi biaya pengantaran.',
           'Mengimplementasikan live chat real-time berbasis WebSocket.',

@@ -2,7 +2,7 @@
 import { computed, watchEffect } from 'vue'
 import { useRoute } from 'vue-router'
 import { usePortfolioStore } from '@/stores/usePortfolioStore'
-import { hasFullPhoto, memberBand, shortName } from '@/utils/portfolio'
+import { hasFullPhoto, memberBand } from '@/utils/portfolio'
 import { morph } from '@/utils/motion'
 import SocialLink from '@/components/common/SocialLink.vue'
 import MemberFigure from '@/components/common/MemberFigure.vue'
@@ -62,7 +62,7 @@ watchEffect(() => {
     <div class="px-margin pt-10 lg:grid lg:grid-cols-12 lg:gap-10 lg:pt-20">
       <div class="lg:col-span-7">
         <p class="text-bio">{{ member.bio }}</p>
-        <h2 class="mb-4 mt-12 text-heading-md">Kontribusi di situs ini</h2>
+        <h2 class="mb-4 mt-12 text-heading-md">Kontribusi pada situs ini</h2>
         <ul class="max-w-[65ch] space-y-5">
           <li v-for="item in member.contributions" :key="item">{{ item }}</li>
         </ul>
@@ -86,12 +86,12 @@ watchEffect(() => {
         />
       </div>
       <p v-else class="px-margin" data-testid="no-projects">
-        {{ shortName(member) }} belum menambahkan proyek.
+        Belum ada proyek yang ditampilkan.
       </p>
     </section>
 
     <section class="px-margin pb-14 pt-20" aria-labelledby="judul-lain">
-      <h2 id="judul-lain" class="mb-4 font-sans text-body font-semibold tracking-normal">Anggota lain</h2>
+      <h2 id="judul-lain" class="mb-4 font-sans text-body font-semibold tracking-normal">Anggota lainnya</h2>
       <ul>
         <li v-for="other in others" :key="other.id" class="reveal">
           <RouterLink
@@ -107,7 +107,7 @@ watchEffect(() => {
 
   <section v-else class="px-margin py-16">
     <h1 class="text-heading-lg">Anggota Tidak Ditemukan</h1>
-    <p class="my-4">Profil ini tidak ada di Kelompok 2 atau alamatnya salah ketik.</p>
+    <p class="my-4">Profil ini tidak tersedia, atau alamatnya tidak tepat.</p>
     <RouterLink :to="{ path: '/', hash: '#tim' }" class="text-link">Lihat semua anggota</RouterLink>
   </section>
 </template>

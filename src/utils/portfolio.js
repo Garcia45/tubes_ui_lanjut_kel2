@@ -14,11 +14,6 @@ export function splitTitle(title = '') {
   return { name, subtitle: rest.join(' — ') }
 }
 
-/** Nama panggilan untuk judul seperti "Proyek Rayhan". */
-export function shortName(member) {
-  return member?.nickname || member?.name || ''
-}
-
 /** JPG selalu punya latar, jadi fotonya mengisi penuh kotak. PNG transparan tidak. */
 export function hasFullPhoto(member) {
   return /\.jpe?g$/i.test(member?.photo ?? '')

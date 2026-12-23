@@ -70,7 +70,7 @@ describe('Beranda', () => {
 
   it('mengatakan apa adanya saat anggota belum punya proyek', async () => {
     const { wrapper } = await open('/?anggota=farhan')
-    expect(wrapper.get('[data-testid="no-projects"]').text()).toBe('Farhan belum menambahkan proyek.')
+    expect(wrapper.get('[data-testid="no-projects"]').text()).toBe('Belum ada proyek yang ditampilkan.')
   })
 })
 
@@ -103,7 +103,21 @@ describe('Halaman Proyek dan detail', () => {
 
     expect(work).toContain('Peran Uji')
     expect(work).toContain('Tugas uji')
-    expect(work).not.toContain('belum menuliskan')
+    expect(work).toContain('Peran dan tanggung jawab')
+    expect(work).not.toContain('Belum dicantumkan')
+  })
+
+  it('menyebut nama tiap kontributor hanya kalau proyeknya dikerjakan lebih dari satu anggota', async () => {
+    const contributions = { rayhan: { role: 'Peran A', tasks: [] } }
+    store.projects = [{ ...TEAM_PROJECTS[0], memberIds: ['rayhan'], contributions }]
+    const solo = (await open(`/project/${TEAM_PROJECTS[0].id}`)).wrapper
+    expect(solo.get('[data-testid="project-work"]').text()).not.toContain('Rayhan')
+
+    store.projects = [{ ...TEAM_PROJECTS[0], memberIds: ['rayhan', 'fahry'], contributions }]
+    const team = (await open(`/project/${TEAM_PROJECTS[0].id}`)).wrapper
+    const work = team.get('[data-testid="project-work"]').text()
+    expect(work).toContain('Muhammad Rayhan Garcia Lubis')
+    expect(work).toMatch(/Muhamad Fahry Ar Raafi\s*Belum dicantumkan/)
   })
 
   it('menyembunyikan tahun, masalah, dan solusi yang belum diisi', async () => {

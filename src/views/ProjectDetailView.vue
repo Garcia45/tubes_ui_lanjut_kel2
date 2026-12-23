@@ -2,7 +2,7 @@
 import { computed, watchEffect } from 'vue'
 import { useRoute } from 'vue-router'
 import { usePortfolioStore } from '@/stores/usePortfolioStore'
-import { projectBand, shortName, splitTitle } from '@/utils/portfolio'
+import { projectBand, splitTitle } from '@/utils/portfolio'
 import { morph } from '@/utils/motion'
 import SkeletonCard from '@/components/common/SkeletonCard.vue'
 import ErrorState from '@/components/common/ErrorState.vue'
@@ -69,19 +69,22 @@ watchEffect(() => {
     <div class="px-margin py-10 lg:grid lg:grid-cols-12 lg:gap-10 lg:py-[72px]">
       <div class="space-y-12 lg:col-span-7 [&_p]:max-w-[65ch]">
         <section class="reveal">
-          <h2 class="mb-4 text-heading-md">Tentang proyek ini</h2>
+          <h2 class="mb-4 text-heading-md">Ringkasan</h2>
           <p class="text-lead">{{ project.summary }}</p>
         </section>
 
-        <section v-for="{ member, role, tasks } in work" :key="member.id" class="reveal" data-testid="project-work">
-          <h2 class="mb-4 text-heading-md">Yang dikerjakan {{ shortName(member) }}</h2>
-          <p v-if="role" class="mb-3 font-semibold">{{ role }}</p>
-          <ul v-if="tasks.length" class="space-y-3">
-            <li v-for="task in tasks" :key="task"><p>{{ task }}</p></li>
-          </ul>
-          <p v-if="!role && !tasks.length" class="text-ink-soft">
-            {{ shortName(member) }} belum menuliskan peran dan tugasnya di proyek ini.
-          </p>
+        <section class="reveal" data-testid="project-work">
+          <h2 class="mb-4 text-heading-md">Peran dan tanggung jawab</h2>
+          <div class="space-y-8">
+            <div v-for="{ member, role, tasks } in work" :key="member.id">
+              <p v-if="work.length > 1" class="text-ink-soft">{{ member.name }}</p>
+              <p v-if="role" class="mb-3 font-semibold">{{ role }}</p>
+              <ul v-if="tasks.length" class="space-y-3">
+                <li v-for="task in tasks" :key="task"><p>{{ task }}</p></li>
+              </ul>
+              <p v-if="!role && !tasks.length" class="text-ink-soft">Belum dicantumkan.</p>
+            </div>
+          </div>
         </section>
 
         <section v-if="project.problem" class="reveal">
@@ -139,7 +142,7 @@ watchEffect(() => {
           </a>
           <p v-if="project.demoUrl" class="mt-3">
             <a :href="project.demoUrl" target="_blank" rel="noopener noreferrer" class="text-link">
-              Buka demo
+              Lihat Demo
             </a>
           </p>
         </div>
@@ -147,7 +150,7 @@ watchEffect(() => {
     </div>
 
     <section v-if="project.flow" class="band px-margin py-10 md:py-14">
-      <h2 class="mb-8 text-heading-md">Cara kerjanya</h2>
+      <h2 class="mb-8 text-heading-md">Alur sistem</h2>
       <FlowDiagram v-bind="project.flow" class="wide-flow" />
     </section>
 
@@ -157,7 +160,7 @@ watchEffect(() => {
         data-testid="next-project"
         class="block w-fit"
       >
-        Proyek {{ shortName(owner) }} berikutnya
+        Proyek berikutnya
         <span class="mt-2 block font-display text-band font-bold underline decoration-4 underline-offset-8">
           {{ splitTitle(nextProject.title).name }}
         </span>
@@ -167,7 +170,7 @@ watchEffect(() => {
 
   <section v-else class="px-margin py-16">
     <h1 class="text-heading-lg">Proyek Tidak Ditemukan</h1>
-    <p class="my-4">Proyek ini tidak ada di katalog Kelompok 2 atau alamatnya salah ketik.</p>
+    <p class="my-4">Proyek ini tidak tersedia di katalog, atau alamatnya tidak tepat.</p>
     <RouterLink :to="{ name: 'projects' }" class="text-link">Lihat Katalog Proyek</RouterLink>
   </section>
 </template>
