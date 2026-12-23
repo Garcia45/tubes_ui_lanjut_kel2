@@ -38,10 +38,57 @@ export const TEAM_PROJECTS = [
       steps: ['Lowongan', 'Administrasi', 'Tes', 'Interview', 'Offering']
     },
     contributions: {
-      rayhan: { role: '', tasks: [] }
+      rayhan: {
+        role: 'Full-Stack Web Developer',
+        tasks: [
+          'Mengembangkan modul kepegawaian (mutasi, promosi, riwayat karir, autocomplete AJAX) dan portal rekrutmen lengkap dari lowongan, jadwal interview, multi-pewawancara, scoring, hingga konversi pegawai.',
+          'Membangun sistem notifikasi in-app, pusat monitoring kontrak pegawai, dan pengiriman email notifikasi pelamar berbasis SMTP.',
+          'Menerapkan keamanan Two-Factor Authentication (2FA), RBAC, CAPTCHA, audit trail & activity logging, serta proteksi folder upload dan session cookie.',
+          'Mengimplementasikan ekspor laporan Excel resmi LKBN Antara dengan PhpSpreadsheet serta pembaruan UI dashboard dan dark mode.'
+        ]
+      }
     },
     demoUrl: '',
-    repoUrl: ''
+    repoUrl: 'https://github.com/Garcia45/Hrms-antara'
+  },
+  {
+    id: '774-hub',
+    title: '774 HUB — Web Ordering, POS & RFM Promotion Engine',
+    category: 'Web App',
+    status: 'Proyek Capstone',
+    summary:
+      'Sistem pemesanan mandiri QR meja, Point of Sale (POS) kasir, Kitchen Display System (KDS), invoice digital, program loyalitas poin, dan mesin promosi perilaku berbasis segmentasi analitik RFM (Recency, Frequency, Monetary).',
+    problem:
+      'Operasional pemesanan, kasir, dapur, pencatatan loyalitas, dan promosi pelanggan sering berjalan di sistem terpisah sehingga memicu rekonsiliasi manual, antrean dapur lambat, serta promo yang tidak tepat sasaran.',
+    solution:
+      'Membangun sistem terpusat berkonsep Transaction as the Hub menggunakan Laravel 12, Vue 3, Livewire, dan Tailwind CSS v4 yang menghubungkan QR meja pelanggan, pembayaran Tunai/QRIS, KDS real-time, invoice PDF/Email, loyalitas poin, serta segmentasi RFM 90 hari.',
+    techStack: ['Laravel 12', 'Vue 3', 'Tailwind CSS v4', 'Livewire', 'Chart.js', 'DomPDF', 'Docker'],
+    memberIds: ['rayhan'],
+    features: [
+      'Pemesanan mandiri lewat QR meja dengan nomor meja terisi otomatis serta pembayaran Tunai di Kasir dan QRIS Digital.',
+      'Kasir POS terintegrasi dengan editor item pesanan belum dibayar, pencarian member, dan cetak struk termal fisik.',
+      'Kitchen Display System (KDS) real-time yang otomatis menampilkan antrean dapur setelah status transaksi Dibayar.',
+      'Invoice digital HTML + lampiran PDF otomatis lewat Email/WhatsApp dengan mekanisme retry.',
+      'Program loyalitas poin reward dan Behavioral Promotion Engine berbasis segmentasi analitik RFM 90 hari.',
+      'Laporan penjualan & KPI pendapatan operasional dengan kontrol akses 6 peran (RBAC).'
+    ],
+    flow: {
+      shape: 'stairs',
+      steps: ['QR Meja', 'Bayar POS/QRIS', 'Dapur KDS', 'Invoice & Poin', 'Promo RFM']
+    },
+    contributions: {
+      rayhan: {
+        role: 'Full-Stack Developer & Maintainer, proyek capstone',
+        tasks: [
+          'Membangun fitur POS kasir termasuk cetak struk termal fisik, editor item pesanan belum dibayar, pencarian member, dan perbaikan QA pada alur POS & KDS.',
+          'Mengembangkan invoice digital HTML Mailable dengan lampiran PDF melalui Gmail SMTP serta meningkatkan deliverability email.',
+          'Mengimplementasikan pintasan penukaran poin loyalitas saat checkout, kompresi foto menu, dan penyesuaian hak akses RBAC.',
+          'Menangani integrasi pull request tim serta perbaikan error simulasi QRIS pada deployment container.'
+        ]
+      }
+    },
+    demoUrl: '',
+    repoUrl: 'https://github.com/Capstone-35/Capstone-035'
   },
   {
     id: 'e-simpati',
@@ -67,7 +114,13 @@ export const TEAM_PROJECTS = [
       steps: ['Donatur', 'Sekolah', 'Siswa']
     },
     contributions: {
-      rayhan: { role: '', tasks: [] }
+      rayhan: {
+        role: 'Frontend Developer, proyek tim',
+        tasks: [
+          'Membangun tampilan halaman pihak sekolah (Dashboard, Tambah Siswa, dan Edit Siswa) menggunakan React, Inertia.js, dan Tailwind CSS.',
+          'Menyelaraskan antarmuka pengelolaan data siswa dengan alur autentikasi dan tabel interaktif pada platform.'
+        ]
+      }
     },
     demoUrl: '',
     repoUrl: 'https://github.com/Garcia45/E-SIMPATI'
@@ -96,7 +149,14 @@ export const TEAM_PROJECTS = [
       steps: ['Tamu dicatat', 'Tersimpan di HP', 'Rekap harian']
     },
     contributions: {
-      rayhan: { role: '', tasks: [] }
+      rayhan: {
+        role: 'Android & Backend Developer, proyek tim',
+        tasks: [
+          'Membangun MVP aplikasi Android Buku Tamu Digital berbahasa Kotlin dengan penyimpanan lokal Room (SQLite).',
+          'Memperbaiki dukungan edge-to-edge window insets Android 15 dan menyempurnakan komposisi tata letak mobile.',
+          'Mengembangkan backend PHP REST API serta mengintegrasikannya dengan aplikasi Android.'
+        ]
+      }
     },
     demoUrl: '',
     repoUrl: 'https://github.com/Garcia45/BukuTamuDigital'

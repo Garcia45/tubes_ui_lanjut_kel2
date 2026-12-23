@@ -202,12 +202,14 @@ describe('Halaman Proyek dan detail', () => {
   })
 
   it('menyembunyikan masalah dan solusi yang kosong, dan tidak menampilkan tahun', async () => {
-    store.projects = [{ ...TEAM_PROJECTS[0], year: '2026', problem: '', solution: '' }]
+    store.projects = [{ ...TEAM_PROJECTS[0], year: '2026', problem: '', solution: '', contributions: {} }]
     const detail = (await open(`/project/${TEAM_PROJECTS[0].id}`)).wrapper.text()
     ;['Tahun', 'Masalah', 'Solusi'].forEach((label) => expect(detail).not.toContain(label))
 
     const { wrapper } = await open('/?anggota=rayhan')
-    expect(wrapper.get('[data-testid="project-row"]').text()).toMatch(/Web App$/)
+    const row = wrapper.get('[data-testid="project-row"]').text()
+    expect(row).not.toContain('2026')
+    expect(row).toMatch(/Web App$/)
   })
 
   it('memberi tahu saat proyek atau anggota tidak ditemukan', async () => {

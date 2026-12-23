@@ -37,17 +37,17 @@ export const TEAM_MEMBERS = [
     name: 'Muhammad Rayhan Garcia Lubis',
     nim: '102042300187',
     role: 'UI/UX Designer & Design System Lead',
-    bio: 'Merancang arsitektur informasi, wireframe, design system responsif Dark/Light Mode, serta menerapkan prinsip Nielsen\'s Usability Heuristics di setiap interaksi pengguna.',
-    skills: ['UI/UX Design', 'Design System', 'Figma', 'Tailwind CSS', 'Usability Heuristics'],
+    bio: 'Mahasiswa Sistem Informasi Telkom University dengan fokus pada desain antarmuka (UI/UX), pengembangan web full-stack, dan aplikasi mobile Android. Berpengalaman membangun sistem HRMS LKBN Antara, platform bantuan pendidikan berbasis Laravel dan React, serta aplikasi Buku Tamu Digital berbasis Kotlin.',
+    skills: ['UI/UX Design', 'Design System', 'Figma', 'Tailwind CSS', 'PHP & Laravel', 'React & Next.js', 'MySQL', 'Kotlin & Android'],
     contributions: [
       'Merancang token warna, tipografi, grid layout, dan tema Dark/Light Mode yang konsisten.',
       'Menerapkan Nielsen\'s Usability Heuristics pada navigasi dan feedback sistem.',
       'Menyusun spesifikasi visual untuk kartu anggota, katalog proyek, dan halaman detail.'
     ],
     github: 'https://github.com/Garcia45',
-    linkedin: 'https://linkedin.com/in/rayhan-garcia-si2302',
-    email: 'rayhan.garcia@si2302-team02.id',
-    instagram: 'https://www.instagram.com/',
+    linkedin: 'https://www.linkedin.com/in/muhammad-rayhan-garcia-lubis-502540406',
+    email: 'rayhangarcialubis@gmail.com',
+    instagram: 'https://www.instagram.com/rgarcialubis_/',
     photo: '/foto/rayhan.webp'
   },
   {
