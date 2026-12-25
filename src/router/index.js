@@ -2,6 +2,7 @@ import { createRouter, createWebHistory, START_LOCATION } from 'vue-router'
 import { getScrollBeforeReload, sectionSelector } from '@/utils/scroll'
 import HomeView from '@/views/HomeView.vue'
 import ProjectsView from '@/views/ProjectsView.vue'
+import ManageProjectsView from '@/views/ManageProjectsView.vue'
 import MemberDetailView from '@/views/MemberDetailView.vue'
 import ProjectDetailView from '@/views/ProjectDetailView.vue'
 import NotFoundView from '@/views/NotFoundView.vue'
@@ -21,6 +22,14 @@ const routes = [
     component: ProjectsView,
     meta: {
       title: 'Proyek — SI-23-02 Collective'
+    }
+  },
+  {
+    path: '/kelola',
+    name: 'manage-projects',
+    component: ManageProjectsView,
+    meta: {
+      title: 'Kelola Proyek — SI-23-02 Collective'
     }
   },
   {

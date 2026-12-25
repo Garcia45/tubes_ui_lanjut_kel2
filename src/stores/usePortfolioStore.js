@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia'
-import apiService from '@/services/apiService'
+import apiService, { createProjectSlug } from '@/services/apiService'
 import { PROJECT_CATEGORIES } from '@/data/projectsData'
 
 const THEME_STORAGE_KEY = 'si2302-collective-theme'
@@ -23,6 +23,52 @@ function saveTheme(value) {
   }
 }
 
+function normalizeProjectPayload(payload, existing = null) {
+  const memberIds = Array.isArray(payload.memberIds) ? [...payload.memberIds] : []
+  const techStack = Array.isArray(payload.techStack)
+    ? payload.techStack.map((item) => item.trim()).filter(Boolean)
+    : []
+  const features = Array.isArray(payload.features)
+    ? payload.features.map((item) => item.trim()).filter(Boolean)
+    : []
+
+  const contributions = {}
+  memberIds.forEach((memberId) => {
+    const incoming = payload.contributions?.[memberId]
+    const previous = existing?.contributions?.[memberId]
+    if (incoming) {
+      contributions[memberId] = {
+        role: (incoming.role ?? '').trim(),
+        tasks: (incoming.tasks ?? []).map((t) => t.trim()).filter(Boolean)
+      }
+    } else if (previous) {
+      contributions[memberId] = {
+        role: previous.role ?? '',
+        tasks: [...(previous.tasks ?? [])]
+      }
+    } else {
+      contributions[memberId] = { role: '', tasks: [] }
+    }
+  })
+
+  return {
+    id: existing?.id ?? payload.id,
+    title: payload.title.trim(),
+    category: payload.category,
+    status: (payload.status ?? '').trim() || (memberIds.length > 1 ? 'Proyek kelompok' : 'Proyek individu'),
+    summary: payload.summary.trim(),
+    problem: (payload.problem ?? '').trim(),
+    solution: (payload.solution ?? '').trim(),
+    techStack,
+    memberIds,
+    features,
+    flow: existing?.flow,
+    contributions,
+    demoUrl: (payload.demoUrl ?? '').trim(),
+    repoUrl: (payload.repoUrl ?? '').trim()
+  }
+}
+
 export const usePortfolioStore = defineStore('portfolio', {
   state: () => ({
     members: [],
@@ -31,6 +77,8 @@ export const usePortfolioStore = defineStore('portfolio', {
     selectedMemberId: 'all',
     searchQuery: '',
     isLoading: false,
+    isMutating: false,
+    hasCustomProjects: false,
     error: null,
     isDarkMode: false,
     toast: {
@@ -87,6 +135,14 @@ export const usePortfolioStore = defineStore('portfolio', {
       return (id) => state.members.find((member) => member.id === id) || null
     },
 
+    getMemberByNim(state) {
+      return (nim) => {
+        const cleaned = String(nim ?? '').trim()
+        if (!cleaned) return null
+        return state.members.find((member) => member.nim === cleaned) || null
+      }
+    },
+
     getProjectById(state) {
       return (id) => state.projects.find((project) => project.id === id) || null
     },
@@ -124,7 +180,10 @@ export const usePortfolioStore = defineStore('portfolio', {
       this.error = null
       this.isLoading = Boolean(options.simulateMode)
       if (!options.simulateMode) {
-        Object.assign(this, apiService.getLocalData())
+        const local = apiService.getLocalData()
+        this.members = local.members
+        this.projects = local.projects
+        this.hasCustomProjects = Boolean(local.hasCustomProjects)
         this.apiMeta = { ...this.apiMeta, status: 'syncing' }
       }
 
@@ -136,6 +195,7 @@ export const usePortfolioStore = defineStore('portfolio', {
         if (request !== latestRequest) return false
         this.members = result.members
         this.projects = result.projects
+        this.hasCustomProjects = Boolean(result.hasCustomProjects)
         this.apiMeta = result.meta
       } catch (err) {
         if (request !== latestRequest) return false
@@ -149,6 +209,97 @@ export const usePortfolioStore = defineStore('portfolio', {
 
       this.isLoading = false
       return true
+    },
+
+    verifyMemberNim(nim) {
+      const member = this.getMemberByNim(nim)
+      if (!member) {
+        const message = 'NIM tidak terdaftar sebagai anggota Kelompok 2 (SI-23-02).'
+        this.showToast(message, 'error')
+        throw new Error(message)
+      }
+      return member
+    },
+
+    async addProject(payload, verifierNim) {
+      const author = this.verifyMemberNim(verifierNim)
+      this.isMutating = true
+      try {
+        const existingIds = this.projects.map((item) => item.id)
+        const id = createProjectSlug(payload.title, existingIds)
+        const normalized = normalizeProjectPayload({ ...payload, id })
+        const { project } = await apiService.createProject(normalized)
+        this.projects = [project, ...this.projects]
+        apiService.saveProjects(this.projects)
+        this.hasCustomProjects = true
+        this.showToast(`Proyek "${project.title}" berhasil ditambahkan oleh ${author.name}.`, 'success')
+        return project
+      } catch (err) {
+        this.showToast(err?.message || 'Gagal menambahkan proyek.', 'error')
+        throw err
+      } finally {
+        this.isMutating = false
+      }
+    },
+
+    async updateProject(id, payload, verifierNim) {
+      const author = this.verifyMemberNim(verifierNim)
+      const index = this.projects.findIndex((item) => item.id === id)
+      if (index === -1) {
+        this.showToast('Proyek tidak ditemukan.', 'error')
+        return null
+      }
+
+      this.isMutating = true
+      try {
+        const existing = this.projects[index]
+        const normalized = normalizeProjectPayload(payload, existing)
+        const { project } = await apiService.updateProject(id, normalized)
+        const next = [...this.projects]
+        next[index] = project
+        this.projects = next
+        apiService.saveProjects(this.projects)
+        this.hasCustomProjects = true
+        this.showToast(`Perubahan pada "${project.title}" disimpan oleh ${author.name}.`, 'success')
+        return project
+      } catch (err) {
+        this.showToast(err?.message || 'Gagal menyimpan perubahan proyek.', 'error')
+        throw err
+      } finally {
+        this.isMutating = false
+      }
+    },
+
+    async deleteProject(id, verifierNim) {
+      const author = this.verifyMemberNim(verifierNim)
+      const target = this.projects.find((item) => item.id === id)
+      if (!target) {
+        this.showToast('Proyek tidak ditemukan.', 'error')
+        return false
+      }
+
+      this.isMutating = true
+      try {
+        await apiService.deleteProject(id)
+        this.projects = this.projects.filter((item) => item.id !== id)
+        apiService.saveProjects(this.projects)
+        this.hasCustomProjects = true
+        this.showToast(`Proyek "${target.title}" dihapus oleh ${author.name}.`, 'success')
+        return true
+      } catch (err) {
+        this.showToast(err?.message || 'Gagal menghapus proyek.', 'error')
+        throw err
+      } finally {
+        this.isMutating = false
+      }
+    },
+
+    resetProjectsToDefault(verifierNim) {
+      const author = this.verifyMemberNim(verifierNim)
+      apiService.clearSavedProjects()
+      this.projects = apiService.getDefaultProjects()
+      this.hasCustomProjects = false
+      this.showToast(`Daftar proyek dikembalikan ke data awal oleh ${author.name}.`, 'info')
     },
 
     resetFilters() {

@@ -13,12 +13,14 @@ const isMenuOpen = ref(false)
 const navItems = [
   { id: 'tim', label: 'Tim Kami', to: { path: '/', hash: '#tim' } },
   { id: 'proyek', label: 'Proyek', to: { name: 'projects' } },
+  { id: 'kelola', label: 'Kelola', to: { name: 'manage-projects' } },
   { id: 'kontak', label: 'Kontak', to: { path: '/', hash: '#kontak' } }
 ]
 
 const activeId = computed(() => {
   if (route.name === 'member-detail') return 'tim'
   if (route.name === 'projects' || route.name === 'project-detail') return 'proyek'
+  if (route.name === 'manage-projects') return 'kelola'
   return ''
 })
 
