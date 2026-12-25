@@ -597,5 +597,80 @@ export const TEAM_PROJECTS = [
     },
     demoUrl: '',
     repoUrl: 'https://github.com/RefaD-ux/TUBESPAW05'
+  },
+  {
+    id: 'sigap',
+    title: 'SIGAP — Sarana Informasi Gerakan Aktivitas Pendampingan',
+    category: 'Web App',
+    status: 'Parent Site',
+    summary:
+      'Website pendampingan orang tua (parent site) untuk memantau aktivitas, perkembangan, dan jadwal pendampingan anak di sekolah secara terpusat dan terstruktur.',
+    problem:
+      'Informasi aktivitas belajar, kehadiran, dan catatan pendampingan anak di sekolah sering tersebar di pesan chat sehingga orang tua kesulitan memantau perkembangan anak secara runtut.',
+    solution:
+      'Menghadirkan platform parent site terpusat yang merangkum aktivitas harian, catatan pendampingan sekolah, serta perkembangan anak dalam satu antarmuka yang mudah dipantau orang tua.',
+    techStack: ['Vue 3', 'Tailwind CSS', 'JavaScript'],
+    memberIds: ['farhan'],
+    features: [
+      'Ringkasan aktivitas harian dan jadwal pendampingan anak di sekolah.',
+      'Catatan perkembangan dan umpan balik pendampingan dari pihak sekolah untuk orang tua.',
+      'Pemantauan status kegiatan dan riwayat pendampingan secara terstruktur.',
+      'Antarmuka web yang ringkas dan responsif untuk akses cepat orang tua.'
+    ],
+    flow: {
+      shape: 'line',
+      steps: ['Aktivitas Sekolah', 'Catatan Pendampingan', 'Pantauan Orang Tua']
+    },
+    contributions: {
+      farhan: {
+        role: 'Product Manager & Web Developer, proyek individu',
+        tasks: [
+          'Merumuskan konsep produk, kebutuhan orang tua dan sekolah, serta alur informasi SIGAP.',
+          'Merancang antarmuka parent site dan struktur tampilan pemantauan aktivitas anak.',
+          'Mengembangkan aplikasi web SIGAP secara bertahap dan menguji kemudahan penggunaannya.'
+        ]
+      }
+    },
+    demoUrl: '',
+    repoUrl: ''
+  },
+  {
+    id: 'uyuy-jastip',
+    title: 'Uyuy Jastip — Sistem Informasi Pre-Order Parfum',
+    category: 'Web App',
+    status: 'Proyek Capstone',
+    summary:
+      'Platform web pengelolaan pre-order (PO) jasa titip parfum berbasis Laravel 12 dengan pemisahan peran Customer, Admin, dan Owner, verifikasi pembayaran BCA Merchant, analitik eksekutif, serta log audit sistem.',
+    problem:
+      'Pengelolaan pre-order parfum dengan sekitar 200 pelanggan per minggu yang sebelumnya tersebar di WhatsApp, Instagram, TikTok, dan Threads membuat pesanan rawan terlewat, bukti transfer sulit dilacak, dan rekap pengadaan ke vendor memakan waktu.',
+    solution:
+      'Membangun sistem informasi pre-order terintegrasi berbasis Laravel 12, Blade, Bootstrap 5, dan MySQL dengan kontrol akses RBAC 3 peran, penyimpanan privat bukti pembayaran, pelacakan status 5 tahap, rekap kebutuhan botol ekspor CSV, serta dashboard analitik Owner.',
+    techStack: ['Laravel 12', 'PHP', 'Blade', 'Bootstrap 5', 'MySQL', 'Vite', 'GSAP', 'PHPUnit'],
+    memberIds: ['farhan'],
+    features: [
+      'Katalog parfum dengan varian ukuran (35, 60, 100 ml), detail aroma (top, middle, base notes), dan jadwal periode PO aktif.',
+      'Checkout pre-order dengan unggah bukti transfer BCA Merchant ke penyimpanan privat dan verifikasi manual Admin.',
+      'Pelacakan 5 tahapan status pesanan (Menunggu Pembayaran sampai Selesai) beserta pengajuan pembatalan.',
+      'Dashboard analitik Owner (omzet terverifikasi, tren per periode PO, top 5 parfum terlaris), direktori pelanggan, dan log audit aktivitas.',
+      'Rekapitulasi dan ekspor CSV kebutuhan botol per varian untuk pengadaan langsung ke vendor In Parfume.',
+      'Kontrol akses 3 peran (Customer, Admin, Owner) dengan isolasi data pelanggan dan pengujian otomatis PHPUnit.'
+    ],
+    flow: {
+      shape: 'stairs',
+      steps: ['Pilih Parfum', 'Checkout PO', 'Verifikasi BCA', 'Rekap Vendor', 'Selesai']
+    },
+    contributions: {
+      farhan: {
+        role: 'Full-Stack & UX Developer, proyek capstone',
+        tasks: [
+          'Membangun dashboard analitik Owner, fitur audit log sistem (/owner/aktivitas), manajemen pelanggan, dan halaman profil pelanggan.',
+          'Menyempurnakan alur storefront (katalog, detail produk, keranjang, pesanan, pagination, dan rekap vendor) beserta halaman error editorial (403, 404, 500).',
+          'Melakukan hardening kontras antarmuka dan responsivitas lintas perangkat pada sistem desain Editorial Stone v2.',
+          'Menulis pengujian otomatis fitur UX dan responsivitas dengan PHPUnit.'
+        ]
+      }
+    },
+    demoUrl: '',
+    repoUrl: 'https://github.com/arilaso123/Capstone'
   }
 ]
