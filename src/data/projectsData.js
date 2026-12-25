@@ -162,6 +162,157 @@ export const TEAM_PROJECTS = [
     repoUrl: 'https://github.com/Garcia45/BukuTamuDigital'
   },
   {
+    id: 'sigap',
+    title: 'SIGAP — Sarana Informasi Gerakan Aktivitas Pendampingan',
+    category: 'Web App',
+    status: 'Parent Site',
+    summary:
+      'Portal orang tua dan pendampingan literasi anak jenjang Sekolah Dasar yang menghubungkan Admin Sekolah, Wali Kelas, Orang Tua, dan Kepala Sekolah, lengkap dengan manajemen nilai/KKM, jurnal membaca, rekomendasi literasi adaptif, dan dasbor monitoring eksekutif.',
+    problem:
+      'Informasi pengumuman sekolah, capaian nilai terhadap KKM, catatan guru, dan aktivitas pendampingan membaca di rumah sering tersebar di berbagai saluran sehingga orang tua maupun sekolah kesulitan memantau perkembangan literasi anak secara runtut.',
+    solution:
+      'Membangun portal web universal dengan pemisahan Backend Express.js/Prisma/MySQL dan Frontend Next.js 15/React 19/Tailwind CSS v4, dilengkapi mesin rekomendasi literasi berbasis aturan (usia, kelas, KKM) yang terintegrasi Open Library & Project Gutenberg serta keamanan sesi cookie HttpOnly HMAC-SHA256 dan RBAC 4 peran.',
+    techStack: ['Next.js 15', 'React 19', 'TypeScript', 'Tailwind CSS v4', 'Express.js', 'Prisma', 'MySQL', 'Recharts'],
+    memberIds: ['farhan'],
+    features: [
+      'Manajemen data induk sekolah universal: profil sekolah, tahun ajaran dengan salin struktur kelas/mapel, akun 4 peran, dan dukungan lebih dari satu anak per akun orang tua.',
+      'Pengelolaan mata pelajaran, standar KKM per mapel, input nilai tugas/ujian, serta catatan personal wali kelas untuk orang tua.',
+      'Mesin rekomendasi literasi adaptif (Penguatan Dasar < KKM, Pengayaan Prestasi ≥ KKM, Literasi Harian) terintegrasi Open Library & Project Gutenberg.',
+      'Jurnal pendampingan membaca di rumah dengan verifikasi wali kelas, umpan balik, dan lencana apresiasi.',
+      'Info sekolah, kalender akademik, agenda kelas, serta dasbor monitoring eksekutif dengan grafik perbandingan kelas dan tren 6 minggu.',
+      'Keamanan autentikasi bcryptjs, sesi cookie HttpOnly bertanda tangan HMAC-SHA256, dan pembatasan akses RBAC 4 peran.'
+    ],
+    flow: {
+      shape: 'stairs',
+      steps: ['Input Nilai & KKM', 'Rekomendasi Bacaan', 'Jurnal Orang Tua', 'Apresiasi Guru', 'Monitoring Sekolah']
+    },
+    contributions: {
+      farhan: {
+        role: 'Full-Stack Web Developer & Product Manager, proyek individu',
+        tasks: [
+          'Merancang arsitektur terpisah Backend (Express.js, Prisma, MySQL) dan Frontend (Next.js 15, React 19, Tailwind CSS v4 dengan token OKLCH).',
+          'Mengembangkan mesin rekomendasi literasi berbasis aturan (usia, kelas, KKM) serta integrasi API literatur Open Library dan Project Gutenberg.',
+          'Membangun kontrol akses RBAC 4 peran (Admin Sekolah, Wali Kelas, Orang Tua, Kepala Sekolah), autentikasi bcryptjs, dan sesi cookie HttpOnly HMAC-SHA256.',
+          'Menyusun modul nilai/KKM, jurnal pendampingan, katalog literasi, info sekolah, dan dasbor monitoring eksekutif dengan Recharts.'
+        ]
+      }
+    },
+    demoUrl: '',
+    repoUrl: 'https://github.com/HansMain/SIGAP'
+  },
+  {
+    id: 'uyuy-jastip',
+    title: 'Uyuy Jastip — Sistem Informasi Pre-Order Parfum',
+    category: 'Web App',
+    status: 'Proyek Capstone',
+    summary:
+      'Platform web pengelolaan pre-order (PO) jasa titip parfum berbasis Laravel 12 dengan pemisahan peran Customer, Admin, dan Owner, verifikasi pembayaran BCA Merchant, analitik eksekutif, serta log audit sistem.',
+    problem:
+      'Pengelolaan pre-order parfum dengan sekitar 200 pelanggan per minggu yang sebelumnya tersebar di WhatsApp, Instagram, TikTok, dan Threads membuat pesanan rawan terlewat, bukti transfer sulit dilacak, dan rekap pengadaan ke vendor memakan waktu.',
+    solution:
+      'Membangun sistem informasi pre-order terintegrasi berbasis Laravel 12, Blade, Bootstrap 5, dan MySQL dengan kontrol akses RBAC 3 peran, penyimpanan privat bukti pembayaran, pelacakan status 5 tahap, rekap kebutuhan botol ekspor CSV, serta dashboard analitik Owner.',
+    techStack: ['Laravel 12', 'PHP', 'Blade', 'Bootstrap 5', 'MySQL', 'Vite', 'GSAP', 'PHPUnit'],
+    memberIds: ['farhan'],
+    features: [
+      'Katalog parfum dengan varian ukuran (35, 60, 100 ml), detail aroma (top, middle, base notes), dan jadwal periode PO aktif.',
+      'Checkout pre-order dengan unggah bukti transfer BCA Merchant ke penyimpanan privat dan verifikasi manual Admin.',
+      'Pelacakan 5 tahapan status pesanan (Menunggu Pembayaran sampai Selesai) beserta pengajuan pembatalan.',
+      'Dashboard analitik Owner (omzet terverifikasi, tren per periode PO, top 5 parfum terlaris), direktori pelanggan, dan log audit aktivitas.',
+      'Rekapitulasi dan ekspor CSV kebutuhan botol per varian untuk pengadaan langsung ke vendor In Parfume.',
+      'Kontrol akses 3 peran (Customer, Admin, Owner) dengan isolasi data pelanggan dan pengujian otomatis PHPUnit.'
+    ],
+    flow: {
+      shape: 'stairs',
+      steps: ['Pilih Parfum', 'Checkout PO', 'Verifikasi BCA', 'Rekap Vendor', 'Selesai']
+    },
+    contributions: {
+      farhan: {
+        role: 'Full-Stack & UX Developer, proyek capstone',
+        tasks: [
+          'Membangun dashboard analitik Owner, fitur audit log sistem (/owner/aktivitas), manajemen pelanggan, dan halaman profil pelanggan.',
+          'Menyempurnakan alur storefront (katalog, detail produk, keranjang, pesanan, pagination, dan rekap vendor) beserta halaman error editorial (403, 404, 500).',
+          'Melakukan hardening kontras antarmuka dan responsivitas lintas perangkat pada sistem desain Editorial Stone v2.',
+          'Menulis pengujian otomatis fitur UX dan responsivitas dengan PHPUnit.'
+        ]
+      }
+    },
+    demoUrl: '',
+    repoUrl: 'https://github.com/arilaso123/Capstone'
+  },
+  {
+    id: 'gatherly',
+    title: 'Gatherly — Aplikasi Katalog & Manajemen Acara',
+    category: 'Web App',
+    status: 'Web Platform',
+    summary:
+      'Aplikasi web katalog acara, pendaftaran peserta dengan tiket digital otomatis, serta dasbor manajemen panitia berbasis Vue 3 (Composition API), Vue Router, dan integrasi REST API asinkron (MockAPI).',
+    problem:
+      'Penelusuran informasi acara, pendaftaran peserta dengan kuota terbatas, hingga pengelolaan daftar acara oleh panitia membutuhkan antarmuka web yang terstruktur, responsif terhadap kondisi jaringan, dan memisahkan alur publik dengan panel penyelenggara.',
+    solution:
+      'Membangun SPA berbasis Vue 3 dan Vite dengan arsitektur multi-layout (publik dan organizer dashboard), composable state terpusat, validasi formulir real-time, penerbitan kode tiket digital unik (GTH-xxxx), serta penanganan 4 kondisi UI (Loading Skeleton, Error, Empty, Data) terhadap REST API.',
+    techStack: ['Vue 3', 'Vite', 'Vue Router', 'Pinia', 'JavaScript', 'REST API (MockAPI)'],
+    memberIds: ['farhan'],
+    features: [
+      'Katalog acara publik dengan pencarian, filter kategori, animasi Skeleton Shimmer, tombol muat ulang, dan penanganan status error jaringan.',
+      'Formulir pendaftaran peserta dengan validasi real-time per kolom, pengecekan kuota, dan penerbitan Tiket Digital berkode booking unik (GTH-xxxx).',
+      'Halaman Tiket Saya untuk meninjau daftar acara yang diikuti, membuka kembali tiket digital, dan membatalkan pendaftaran.',
+      'Dasbor Panitia (Organizer) dengan statistik ringkas, pembuatan acara baru (POST), penandaan acara selesai (PUT), dan penghapusan acara (DELETE) beserta cascading delete tiket.'
+    ],
+    flow: {
+      shape: 'stairs',
+      steps: ['Cari Acara', 'Daftar Peserta', 'Tiket Digital', 'Kelola Panitia']
+    },
+    contributions: {
+      farhan: {
+        role: 'Frontend Developer, proyek individu',
+        tasks: [
+          'Merancang arsitektur aplikasi Vue 3 bertahap dari Modul 1 sampai Modul 6 mencakup multi-layout routing dan sistem tata letak grid 12 kolom.',
+          'Membangun komponen reusable (AppButton, AppCard, AppModal, EventCard) dan composable useEvents untuk sinkronisasi state dengan localStorage serta REST API.',
+          'Mengimplementasikan alur pendaftaran peserta, penerbitan tiket digital, dasbor manajemen panitia CRUD, dan 4 kondisi UI asinkron.'
+        ]
+      }
+    },
+    demoUrl: '',
+    repoUrl: 'https://github.com/HansMain/FARHAN_102042300164_UILANJUT'
+  },
+  {
+    id: 'digital-guestbook',
+    title: 'Digital Guestbook — Aplikasi Pencatatan Kunjungan Android',
+    category: 'Mobile',
+    status: 'Android App',
+    summary:
+      'Aplikasi Android native offline-first berbasis Kotlin dan Room Database (SQLite) untuk registrasi akun, pencatatan kunjungan tamu (CRUD), pencarian real-time, rekap harian, serta isolasi data antar pengguna.',
+    problem:
+      'Pencatatan tamu secara manual di buku kertas rawan rusak atau hilang, menyulitkan pencarian riwayat kunjungan secara cepat, serta menghambat rekapitulasi jumlah tamu harian.',
+    solution:
+      'Membangun aplikasi Android native berbahasa Kotlin dengan penyimpanan lokal Room (SQLite), Kotlin Coroutines, ViewBinding, dan SessionManager berbasis SharedPreferences sehingga seluruh pencatatan berjalan penuh secara offline dengan isolasi data per akun.',
+    techStack: ['Kotlin', 'Android', 'Room (SQLite)', 'Coroutines', 'Material Components', 'ViewBinding'],
+    memberIds: ['farhan'],
+    features: [
+      'Autentikasi multi-user (Register & Login) dengan validasi username unik, auto-login via SharedPreferences, dan konfirmasi logout.',
+      'Dashboard rekapitulasi jumlah tamu hari ini, total keseluruhan tamu, dan pengelompokan kunjungan per tanggal berformat lokal Indonesia.',
+      'CRUD data tamu (nama, alamat/instansi, keperluan) dengan pencatatan timestamp otomatis dan daftar RecyclerView terurut terbaru.',
+      'Pencarian real-time menggunakan TextWatcher berdasarkan nama, alamat, maupun keperluan tamu.',
+      'Isolasi data penuh antar akun melalui relasi Foreign Key user_id dengan ON DELETE CASCADE.'
+    ],
+    flow: {
+      shape: 'box',
+      steps: ['Login Akun', 'Catat & Cari Tamu', 'Rekap Harian Offline']
+    },
+    contributions: {
+      farhan: {
+        role: 'Native Android Developer, proyek individu',
+        tasks: [
+          'Merancang skema database lokal Room (user_164 dan guest_164 berelasi Foreign Key) beserta DAO query CRUD, pencarian, dan rekap harian.',
+          'Membangun 5 layar Activity (Login, Register, Dashboard, GuestList, GuestForm) menggunakan Kotlin, ViewBinding, RecyclerView, dan Material Components.',
+          'Mengimplementasikan pengelolaan sesi auto-login dengan SharedPreferences, format tanggal lokal Indonesia, dan operasi asinkron dengan Kotlin Coroutines.'
+        ]
+      }
+    },
+    demoUrl: '',
+    repoUrl: 'https://github.com/HansMain/BukuTamuDigital_164'
+  },
+  {
     id: 'lichick-preorder',
     title: 'LiChick by LUCUIH — Platform Pre-Order Kuliner',
     category: 'Web App',
