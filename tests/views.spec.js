@@ -8,6 +8,7 @@ import { TEAM_PROJECTS } from '@/data/projectsData'
 import SocialLink from '@/components/common/SocialLink.vue'
 import HomeView from '@/views/HomeView.vue'
 import ProjectsView from '@/views/ProjectsView.vue'
+import ManageProjectsView from '@/views/ManageProjectsView.vue'
 import ProjectDetailView from '@/views/ProjectDetailView.vue'
 import MemberDetailView from '@/views/MemberDetailView.vue'
 import appRouter from '@/router'
@@ -20,6 +21,7 @@ async function open(path) {
     routes: [
       { path: '/', name: 'home', component: HomeView },
       { path: '/proyek', name: 'projects', component: ProjectsView },
+      { path: '/kelola', name: 'manage-projects', component: ManageProjectsView },
       { path: '/member/:id', name: 'member-detail', component: MemberDetailView },
       { path: '/project/:id', name: 'project-detail', component: ProjectDetailView }
     ]
@@ -40,6 +42,7 @@ beforeEach(() => {
 describe('Tombol kembali', () => {
   it.each([
     ['/proyek', '/'],
+    ['/kelola', '/proyek'],
     ['/project/makeu', '/proyek'],
     ['/member/fahry', '/#tim']
   ])('ada di %s', async (path, fallback) => {

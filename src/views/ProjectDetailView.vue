@@ -155,6 +155,15 @@ watchEffect(() => {
               Lihat Demo
             </a>
           </p>
+          <p class="mt-3">
+            <RouterLink
+              :to="{ name: 'manage-projects', query: { edit: project.id } }"
+              data-testid="edit-project-link"
+              class="text-link text-small text-ink-soft hover:text-ink"
+            >
+              Edit proyek ini
+            </RouterLink>
+          </p>
         </div>
       </div>
     </div>

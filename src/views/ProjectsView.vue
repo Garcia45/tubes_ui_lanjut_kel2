@@ -18,7 +18,16 @@ function getContributors(memberIds) {
   <div>
     <div class="px-margin pb-10 pt-5 md:pt-6">
       <BackButton fallback="/" class="mb-6 md:mb-8" />
-      <h1 class="mb-6 text-title md:mb-10">Proyek</h1>
+      <div class="mb-6 flex flex-wrap items-end justify-between gap-4 md:mb-10">
+        <h1 class="text-title">Proyek</h1>
+        <RouterLink
+          :to="{ name: 'manage-projects' }"
+          data-testid="manage-projects-link"
+          class="text-link font-semibold"
+        >
+          Kelola Proyek
+        </RouterLink>
+      </div>
       <ProjectFilterBar
         v-model:search-query="store.searchQuery"
         v-model:selected-category="store.selectedCategory"

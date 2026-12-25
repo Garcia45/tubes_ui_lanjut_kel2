@@ -41,34 +41,40 @@ async function triggerSimulation(mode) {
     <p>© {{ new Date().getFullYear() }} Kelompok 2 (<span class="whitespace-nowrap">SI-23-02</span>)</p>
     <p data-testid="api-status">{{ apiStatus }}</p>
 
-    <div class="relative" @keydown.esc="isPanelOpen = false">
-      <button
-        type="button"
-        data-testid="demo-sim-toggle"
-        class="text-link"
-        :aria-expanded="isPanelOpen ? 'true' : 'false'"
-        @click="isPanelOpen = !isPanelOpen"
-      >
-        Simulasi Loading / Error API
-      </button>
-      <Transition name="pop">
-        <div
-          v-if="isPanelOpen"
-          data-testid="demo-sim-panel"
-          style="--pop-from: 8px"
-          class="absolute bottom-full left-0 z-30 mb-2 flex w-64 flex-col items-start rounded-control border border-ink-soft bg-page px-5 py-3 md:left-auto md:right-0"
+    <div class="flex flex-wrap items-center gap-x-6 gap-y-1">
+      <RouterLink :to="{ name: 'manage-projects' }" class="text-link">
+        Kelola Proyek
+      </RouterLink>
+
+      <div class="relative" @keydown.esc="isPanelOpen = false">
+        <button
+          type="button"
+          data-testid="demo-sim-toggle"
+          class="text-link"
+          :aria-expanded="isPanelOpen ? 'true' : 'false'"
+          @click="isPanelOpen = !isPanelOpen"
         >
-          <button type="button" class="text-link" @click="triggerSimulation('loading')">
-            Simulasi Loading
-          </button>
-          <button type="button" class="text-link" @click="triggerSimulation('error')">
-            Simulasi Error API
-          </button>
-          <button type="button" class="text-link" @click="triggerSimulation('normal')">
-            Pulihkan Mode Normal
-          </button>
-        </div>
-      </Transition>
+          Simulasi Loading / Error API
+        </button>
+        <Transition name="pop">
+          <div
+            v-if="isPanelOpen"
+            data-testid="demo-sim-panel"
+            style="--pop-from: 8px"
+            class="absolute bottom-full left-0 z-30 mb-2 flex w-64 flex-col items-start rounded-control border border-ink-soft bg-page px-5 py-3 md:left-auto md:right-0"
+          >
+            <button type="button" class="text-link" @click="triggerSimulation('loading')">
+              Simulasi Loading
+            </button>
+            <button type="button" class="text-link" @click="triggerSimulation('error')">
+              Simulasi Error API
+            </button>
+            <button type="button" class="text-link" @click="triggerSimulation('normal')">
+              Pulihkan Mode Normal
+            </button>
+          </div>
+        </Transition>
+      </div>
     </div>
   </footer>
 </template>
