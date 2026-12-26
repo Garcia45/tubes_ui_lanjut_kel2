@@ -122,7 +122,7 @@ export const TEAM_MEMBERS = [
     linkedin: 'https://www.linkedin.com/in/yonathan-hezron/',
     email: 'yonathan.hezron@si2302-team02.id',
     instagram: 'https://www.instagram.com/',
-    photo: ''
+    photo: '/foto/yonathan.webp'
   },
   {
     id: 'fathir',
