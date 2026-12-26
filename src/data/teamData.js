@@ -120,8 +120,8 @@ export const TEAM_MEMBERS = [
     ],
     github: 'https://github.com/natannielz',
     linkedin: 'https://www.linkedin.com/in/yonathan-hezron/',
-    email: 'yonathan.hezron@si2302-team02.id',
-    instagram: 'https://www.instagram.com/',
+    email: 'stghezron@gmail.com',
+    instagram: 'https://www.instagram.com/nezti.ten/',
     photo: '/foto/yonathan.webp'
   },
   {
