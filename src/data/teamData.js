@@ -143,10 +143,10 @@ export const TEAM_MEMBERS = [
       'Melakukan pengujian end-to-end responsivitas Desktop/Tablet/Mobile serta skenario error recovery.',
       'Mengelola workflow Git, verifikasi Vite production build, dan publikasi ke GitHub repository.'
     ],
-    github: 'https://github.com/Garcia45/tubes_ui_lanjut_kel2',
+    github: 'https://github.com/CharlesThegoodguy',
     linkedin: 'https://linkedin.com/in/charles-prayoga-si2302',
     email: 'charles.prayoga@si2302-team02.id',
     instagram: 'https://www.instagram.com/',
-    photo: ''
+    photo: '/foto/charles.png'
   }
 ]

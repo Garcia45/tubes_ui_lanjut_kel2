@@ -713,6 +713,44 @@ export const TEAM_PROJECTS = [
     repoUrl: 'https://github.com/kelompok-f-si24/SI2402-KELF'
   },
   {
+    id: 'campcer',
+    title: 'Campcer — Sistem Pemesanan Camping Ground',
+    category: 'Web App',
+    status: 'Proyek pribadi',
+    summary:
+      'Aplikasi pemesanan camping ground berbasis web dengan autentikasi pengguna, dashboard admin, dan pengelolaan reservasi.',
+    problem:
+      'Pemesanan lapak camping, pengelolaan ketersediaan, dan pencatatan reservasi memerlukan satu sistem terpusat agar proses bagi pengguna dan admin berjalan lebih teratur.',
+    solution:
+      'Membangun aplikasi React/Vite dengan backend Node.js & Express serta database MySQL, dilengkapi autentikasi JWT, dashboard admin, dan alur reservasi.',
+    techStack: ['React', 'Vite', 'TypeScript', 'Tailwind CSS', 'Node.js', 'Express', 'MySQL', 'JWT'],
+    memberIds: ['charles'],
+    features: [
+      'Autentikasi pengguna dan admin dengan JSON Web Token.',
+      'Dashboard admin untuk memantau serta mengelola data reservasi.',
+      'Pengelolaan informasi dan ketersediaan camping ground.',
+      'Antarmuka pemesanan berbasis React dan Tailwind CSS.',
+      'Backend REST API dengan Express dan penyimpanan MySQL.'
+    ],
+    flow: {
+      shape: 'stairs',
+      steps: ['Pilih camping ground', 'Login', 'Buat reservasi', 'Kelola di dashboard']
+    },
+    contributions: {
+      charles: {
+        role: 'Full-Stack Web Developer',
+        tasks: [
+          'Mengembangkan aplikasi web Campcer beserta alur pemesanan camping ground.',
+          'Menyusun antarmuka pengguna menggunakan React, Vite, dan Tailwind CSS.',
+          'Mengimplementasikan autentikasi dan API backend untuk manajemen reservasi.',
+          'Menghubungkan aplikasi dengan database MySQL dan dokumentasi konfigurasi proyek.'
+        ]
+      }
+    },
+    demoUrl: '',
+    repoUrl: 'https://github.com/CharlesThegoodguy/Campcer'
+  },
+  {
     id: 'kosku',
     title: 'Kosku — Platform Pencarian dan Booking Kos',
     category: 'Web App',
