@@ -748,5 +748,177 @@ export const TEAM_PROJECTS = [
     },
     demoUrl: '',
     repoUrl: 'https://github.com/RefaD-ux/TUBESPAW05'
+  },
+  {
+    id: 'unit-toko',
+    title: 'Unit Toko — Platform Operasional Toko Koperasi',
+    category: 'Web App',
+    status: 'Proyek capstone, masih dikerjakan',
+    summary:
+      'Platform operasional toko koperasi untuk cabang BNI, dari katalog dan pesanan sampai pengiriman dan invoice.',
+    problem:
+      'Pemesanan toko koperasi tersebar di WhatsApp, telepon, dan berkas terpisah.',
+    solution:
+      'Menyatukan pemesanan, persetujuan, stok, dan penagihan dalam satu aplikasi. Setiap persetujuan dilakukan orang yang berbeda dari pengajunya. Demo yang bisa dibuka masih pratinjau tampilan.',
+    techStack: ['C#', '.NET', 'Next.js', 'MongoDB'],
+    memberIds: ['yonathan'],
+    features: [
+      'Katalog per kemasan, keranjang, dan pesanan cabang.',
+      'Persetujuan, stok, dan pengadaan ke pemasok.',
+      'Pengiriman dengan surat jalan dan bukti penerimaan.',
+      'Invoice dan bukti pembayaran dengan bantuan OCR.'
+    ],
+    flow: {
+      shape: 'line',
+      steps: ['Pesanan cabang', 'Persetujuan', 'Pengiriman', 'Invoice']
+    },
+    contributions: {
+      yonathan: {
+        role: 'Full-Stack Web Developer',
+        tasks: [
+          'Mengembangkan tampilan dengan Next.js dan layanan dengan .NET dan MongoDB.',
+          'Membangun alur pesanan, persetujuan, pengiriman, dan invoice.'
+        ]
+      }
+    },
+    demoUrl: 'https://unit-toko-bni.vercel.app',
+    repoUrl: 'https://github.com/natannielz/Capstone'
+  },
+  {
+    id: 'warehouse',
+    title: 'WareHouse — Sistem Manajemen Gudang',
+    category: 'Web App',
+    status: 'Web Platform',
+    summary:
+      'Sistem manajemen gudang untuk Warung Pakpahan. Stok berubah otomatis setiap ada barang masuk atau keluar.',
+    problem: '',
+    solution:
+      'Memindahkan aplikasi React yang terhubung ke API Laravel menjadi satu aplikasi Laravel dan Blade dengan tampilan yang sama, supaya cukup dijalankan dengan satu perintah.',
+    techStack: ['Laravel', 'Blade', 'Alpine.js', 'Chart.js'],
+    memberIds: ['yonathan'],
+    features: [
+      'Stok otomatis dari barang masuk dan keluar, dengan peringatan stok menipis.',
+      'Recycle Bin untuk memulihkan produk yang dihapus.',
+      'Laporan penjualan, inventori, dan keuntungan.',
+      'Ekspor ke CSV, Excel, dan PDF.'
+    ],
+    flow: {
+      shape: 'split',
+      source: 'Stok',
+      steps: ['Penjualan', 'Inventori', 'Keuntungan']
+    },
+    contributions: {
+      yonathan: {
+        role: 'Full-Stack Web Developer',
+        tasks: [
+          'Memindahkan aplikasi dari React dan API Laravel ke Laravel dan Blade.',
+          'Membangun pencatatan stok, laporan, dan ekspor data.'
+        ]
+      }
+    },
+    demoUrl: '',
+    repoUrl: 'https://github.com/natannielz/WareHouse_Website'
+  },
+  {
+    id: 'bagipangan',
+    title: 'BagiPangan — Penyaluran Makanan Berlebih',
+    category: 'Web App',
+    status: 'Prototipe',
+    summary:
+      'Platform yang menyalurkan makanan berlebih dari donatur ke penerima, supaya tidak terbuang.',
+    problem: '',
+    solution:
+      'Donatur mengunggah makanan berlebih, admin memeriksanya sebelum tampil, lalu penerima mengklaim dan mengambilnya langsung. Foto bukti pengambilan menutup prosesnya.',
+    techStack: ['Laravel', 'Alpine.js', 'Tailwind CSS'],
+    memberIds: ['yonathan'],
+    features: [
+      'Tiga peran: donatur, penerima, dan admin.',
+      'Pencarian donasi menurut kategori dan lokasi.',
+      'Bukti pengambilan berupa foto.',
+      'Catatan audit dan laporan untuk admin.'
+    ],
+    flow: {
+      shape: 'stairs',
+      steps: ['Donasi', 'Pemeriksaan', 'Klaim', 'Pengambilan']
+    },
+    contributions: {
+      yonathan: {
+        role: 'Full-Stack Web Developer',
+        tasks: [
+          'Membangun alur donasi, klaim, dan bukti pengambilan.',
+          'Membuat halaman pemeriksaan, catatan audit, dan laporan admin.'
+        ]
+      }
+    },
+    demoUrl: '',
+    repoUrl: 'https://github.com/natannielz/BagiPangan_Proto'
+  },
+  {
+    id: 'infrastructure-builder',
+    title: 'Infrastructure Builder — Kanvas Arsitektur Jaringan',
+    category: 'Web App',
+    status: 'Alat interaktif',
+    summary:
+      'Kanvas untuk menggambar arsitektur jaringan: seret komponennya, sambungkan, lalu lihat datanya mengalir.',
+    problem: '',
+    solution:
+      'Menjelaskan apa yang terjadi di balik sebuah permintaan web. Komponen seperti DNS, firewall, load balancer, dan database punya penjelasan singkat, dan tersedia contoh siap pakai.',
+    techStack: ['React', 'Tailwind CSS', 'Vite'],
+    memberIds: ['yonathan'],
+    features: [
+      'Seret dan sambungkan komponen di kanvas.',
+      'Animasi aliran data yang bisa dijeda dan diatur kecepatannya.',
+      'Peta kecil, zoom, dan pintasan keyboard.',
+      'Simpan sebagai PNG atau JSON.'
+    ],
+    flow: {
+      shape: 'box',
+      steps: ['Seret komponen', 'Sambungkan', 'Jalankan aliran', 'Simpan']
+    },
+    contributions: {
+      yonathan: {
+        role: 'Frontend Developer',
+        tasks: [
+          'Membangun kanvas interaktif dan animasi aliran data dengan React.',
+          'Menyusun penjelasan komponen dan contoh arsitektur siap pakai.'
+        ]
+      }
+    },
+    demoUrl: '',
+    repoUrl: 'https://github.com/natannielz/Network-Visual'
+  },
+  {
+    id: 'weight-of-the-world',
+    title: 'Weight of the World — Cerita Interaktif 3D',
+    category: 'Web App',
+    status: 'Web interaktif',
+    summary:
+      'Ulasan lagu NieR: Automata dalam bentuk cerita yang dibuka dengan gulir, lengkap dengan adegan 3D.',
+    problem: '',
+    solution:
+      'Halaman dibuka seperti komputer tua yang sedang menyala. Setelah itu ulasannya muncul bagian demi bagian mengikuti gulir, dengan latar 3D yang ikut berubah.',
+    techStack: ['React', 'React Three Fiber', 'Framer Motion'],
+    memberIds: ['yonathan'],
+    features: [
+      'Pembuka bergaya terminal.',
+      'Cerita yang dibagi menjadi beberapa adegan.',
+      'Latar 3D dengan React Three Fiber.',
+      'Pemutar musik di dalam halaman.'
+    ],
+    flow: {
+      shape: 'line',
+      steps: ['Pembuka terminal', 'Gulir cerita', 'Latar 3D berubah']
+    },
+    contributions: {
+      yonathan: {
+        role: 'Frontend Developer',
+        tasks: [
+          'Menyusun cerita dan animasi yang mengikuti gulir.',
+          'Membangun adegan 3D dengan React Three Fiber.'
+        ]
+      }
+    },
+    demoUrl: '',
+    repoUrl: 'https://github.com/natannielz/The-weight-of-the-world'
   }
 ]

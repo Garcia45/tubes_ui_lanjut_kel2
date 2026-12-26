@@ -101,14 +101,25 @@ export const TEAM_MEMBERS = [
     name: 'Yonathan Hezron',
     nim: '102042300161',
     role: 'Frontend Developer (Pages & Routing)',
-    bio: 'Mengimplementasikan halaman utama, halaman detail dinamis berbasis Vue Router, dan mikro-interaksi.',
-    skills: ['Vue Router', 'Interactive UI', 'Form Validation', 'Responsive Web', 'JavaScript ES6+'],
+    bio: 'Mahasiswa Sistem Informasi Telkom University yang membangun aplikasi web full-stack. Pernah magang di bagian Automation and Digitalization PT Ecogreen Oleochemicals Batam (Juli–September 2026), mengembangkan dan menguji aplikasi internal dengan Laravel, Vue 3, PostgreSQL, dan Docker. Memegang sertifikat CCSA dari BNSP serta MTCRE dan MTCNA dari MikroTik.',
+    skills: [
+      'Full-Stack Development',
+      'Vue 3 & Vue Router',
+      'React & Next.js',
+      'Laravel & PHP',
+      'C# & .NET',
+      'PostgreSQL & MongoDB',
+      'Docker',
+      'Network Engineering (MTCRE, MTCNA)',
+      'Cyber Security (CCSA)',
+      'Market Research'
+    ],
     contributions: [
       'Mengembangkan HomeView, MemberDetailView, ProjectDetailView, dan NotFoundView.',
       'Mengonfigurasi routing dinamis (/member/:id, /project/:id) serta smooth scroll navigation.'
     ],
-    github: 'https://github.com/Garcia45/tubes_ui_lanjut_kel2',
-    linkedin: 'https://linkedin.com/in/yonathan-hezron-si2302',
+    github: 'https://github.com/natannielz',
+    linkedin: 'https://www.linkedin.com/in/yonathan-hezron/',
     email: 'yonathan.hezron@si2302-team02.id',
     instagram: 'https://www.instagram.com/',
     photo: ''
