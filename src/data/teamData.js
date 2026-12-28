@@ -25,14 +25,16 @@ export const TEAM_MEMBERS = [
       'System Analysis',
       'Agile, Scrum & PRD',
       'Cyber Security',
-      'Next.js & React',
+      'Next.js, React & Inertia.js',
       'Express.js & REST API',
       'Laravel & PHP',
       'TypeScript & JavaScript',
       'MySQL & Prisma',
       'Vue 3 & Tailwind CSS',
       'Kotlin & Android (Room)',
-      'Quality Assurance & PHPUnit'
+      'Visualisasi Data (Recharts)',
+      'Quality Assurance & PHPUnit',
+      'Git & GitHub'
     ],
     contributions: [
       'Menyusun Product Requirements Document (PRD) dan struktur Pitch Deck Kelompok 2.',
