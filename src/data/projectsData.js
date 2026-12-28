@@ -188,7 +188,7 @@ export const TEAM_PROJECTS = [
     },
     contributions: {
       farhan: {
-        role: 'Full-Stack Web Developer & Product Manager, proyek individu',
+        role: 'Full-Stack Web Developer & Product Manager, Individual Project',
         tasks: [
           'Merancang arsitektur terpisah Backend (Express.js, Prisma, MySQL) dan Frontend (Next.js 15, React 19, Tailwind CSS v4 dengan token OKLCH).',
           'Mengembangkan mesin rekomendasi literasi berbasis aturan (usia, kelas, KKM) serta integrasi API literatur Open Library dan Project Gutenberg.',
@@ -204,7 +204,7 @@ export const TEAM_PROJECTS = [
     id: 'uyuy-jastip',
     title: 'Uyuy Jastip — Sistem Informasi Pre-Order Parfum',
     category: 'Web App',
-    status: 'Proyek Capstone',
+    status: 'Team Project',
     summary:
       'Platform web pengelolaan pre-order (PO) jasa titip parfum berbasis Laravel 12 dengan pemisahan peran Customer, Admin, dan Owner, verifikasi pembayaran BCA Merchant, analitik eksekutif, serta log audit sistem.',
     problem:
@@ -227,7 +227,7 @@ export const TEAM_PROJECTS = [
     },
     contributions: {
       farhan: {
-        role: 'Full-Stack & UX Developer, proyek capstone',
+        role: 'Full-Stack & UX Developer, Team Project',
         tasks: [
           'Membangun dashboard analitik Owner, fitur audit log sistem (/owner/aktivitas), manajemen pelanggan, dan halaman profil pelanggan.',
           'Menyempurnakan alur storefront (katalog, detail produk, keranjang, pesanan, pagination, dan rekap vendor) beserta halaman error editorial (403, 404, 500).',
@@ -264,7 +264,7 @@ export const TEAM_PROJECTS = [
     },
     contributions: {
       farhan: {
-        role: 'Frontend Developer, proyek individu',
+        role: 'Frontend Developer, Individual Project',
         tasks: [
           'Merancang arsitektur aplikasi Vue 3 bertahap dari Modul 1 sampai Modul 6 mencakup multi-layout routing dan sistem tata letak grid 12 kolom.',
           'Membangun komponen reusable (AppButton, AppCard, AppModal, EventCard) dan composable useEvents untuk sinkronisasi state dengan localStorage serta REST API.',
@@ -301,7 +301,7 @@ export const TEAM_PROJECTS = [
     },
     contributions: {
       farhan: {
-        role: 'Native Android Developer, proyek individu',
+        role: 'Native Android Developer, Individual Project',
         tasks: [
           'Merancang skema database lokal Room (user_164 dan guest_164 berelasi Foreign Key) beserta DAO query CRUD, pencarian, dan rekap harian.',
           'Membangun 5 layar Activity (Login, Register, Dashboard, GuestList, GuestForm) menggunakan Kotlin, ViewBinding, RecyclerView, dan Material Components.',
@@ -311,6 +311,41 @@ export const TEAM_PROJECTS = [
     },
     demoUrl: '',
     repoUrl: 'https://github.com/HansMain/BukuTamuDigital_164'
+  },
+  {
+    id: 'e-simpati-ppl',
+    title: 'E-SIMPATI — Sistem Informasi Manajemen Pendataan & Transparansi',
+    category: 'Web App',
+    status: 'Team Project',
+    summary:
+      'Platform web donasi pendidikan yang menghubungkan donatur, sekolah terdaftar, dan admin dengan pemisahan backend Laravel 11 (Sanctum, Google OAuth, Midtrans) dan frontend React 19 SPA untuk transparansi penyaluran bantuan siswa.',
+    problem:
+      'Penyaluran bantuan pendidikan kepada siswa membutuhkan transparansi status donasi, verifikasi pendaftaran sekolah oleh admin, serta mekanisme penguncian donasi agar bantuan tidak tumpang tindih.',
+    solution:
+      'Membangun platform donasi pendidikan berarsitektur terpisah menggunakan Laravel 11 (Sanctum, Socialite, Midtrans, Inertia.js) dan React 19 SPA (React Router v7, Tailwind CSS v4, Recharts) dengan RBAC 3 peran (Admin, Sekolah, Donatur), persetujuan sekolah, dan pembayaran terintegrasi.',
+    techStack: ['Laravel 11', 'React 19', 'Tailwind CSS v4', 'Inertia.js', 'Midtrans', 'Sanctum', 'Recharts'],
+    memberIds: ['farhan'],
+    features: [
+      'Hak akses 3 peran (Admin, Sekolah, Donatur) dengan autentikasi session cookie Laravel Sanctum dan Google OAuth (Socialite).',
+      'Panel Admin untuk dashboard statistik total donasi tersalurkan, persetujuan pendaftaran sekolah (pending/disetujui/ditolak), serta aktivasi dan penonaktifan akun pengguna.',
+      'Alur donasi siswa dengan mekanisme penguncian 30 menit, pembayaran Midtrans, detail donasi, dan riwayat donasi lengkap bagi donatur.',
+      'Pemisahan arsitektur Backend Laravel 11 (REST API & Inertia) dan Frontend React 19 SPA dengan visualisasi data Recharts.'
+    ],
+    flow: {
+      shape: 'stairs',
+      steps: ['Daftar Sekolah', 'Verifikasi Admin', 'Pilih Siswa', 'Donasi Midtrans', 'Pantau Statistik']
+    },
+    contributions: {
+      farhan: {
+        role: 'Frontend Developer, Team Project',
+        tasks: [
+          'Membangun antarmuka seluruh halaman sisi Admin (Dashboard, Manajemen Akun, dan Persetujuan Pendaftaran Sekolah).',
+          'Menyelaraskan tata letak, navigasi, dan konsistensi tampilan halaman Admin dengan alur API backend Laravel.'
+        ]
+      }
+    },
+    demoUrl: '',
+    repoUrl: 'https://github.com/KELOMPOK-PPL-E/E-SIMPATI'
   },
   {
     id: 'lichick-preorder',
@@ -340,7 +375,7 @@ export const TEAM_PROJECTS = [
     },
     contributions: {
       farhan: {
-        role: 'Data & Quality Assurance, proyek kelompok',
+        role: 'Data & Quality Assurance, Team Project',
         tasks: [
           'Menyusun data pesanan yang perlu dicatat.',
           'Menentukan tahapan status pesanan, dari verifikasi pembayaran sampai selesai.',

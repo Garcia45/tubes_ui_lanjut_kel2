@@ -20,6 +20,12 @@ const member = computed(() => store.getMemberById(route.params.id))
 const projects = computed(() => (member.value ? store.getProjectsByMemberId(member.value.id) : []))
 const others = computed(() => store.members.filter((item) => item.id !== member.value?.id))
 
+function projectNote(project) {
+  if (project.status === 'Team Project') return 'Team Project'
+  if (project.contributions?.[member.value?.id]?.role?.includes('Team Project')) return 'Team Project'
+  return ''
+}
+
 watchEffect(() => {
   if (member.value) document.title = `${member.value.name} — SI-23-02 Collective`
 })
@@ -84,6 +90,7 @@ watchEffect(() => {
           v-for="project in projects"
           :key="project.id"
           :project="project"
+          :note="projectNote(project)"
           :style="memberBand(member.id)"
         />
       </div>
