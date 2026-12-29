@@ -104,12 +104,14 @@ describe('Beranda', () => {
     expect(button.attributes('href')).toBe('/member/fahry')
     expect(button.element.compareDocumentPosition(firstRow.element)).toBe(Node.DOCUMENT_POSITION_FOLLOWING)
 
+    store.projects = []
     const empty = (await open('/?anggota=charles')).wrapper
     expect(empty.get('[data-testid="profile-link"]').attributes('href')).toBe('/member/charles')
     expect((await open('/')).wrapper.find('[data-testid="profile-link"]').exists()).toBe(false)
   })
 
   it('mengatakan apa adanya saat anggota belum punya proyek', async () => {
+    store.projects = []
     const { wrapper } = await open('/?anggota=charles')
     expect(wrapper.get('[data-testid="no-projects"]').text()).toBe('Belum ada proyek yang ditampilkan.')
   })
