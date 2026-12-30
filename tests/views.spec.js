@@ -235,6 +235,18 @@ describe('Halaman Proyek dan detail', () => {
     expect(links.every((link) => link.find('svg').exists())).toBe(true)
   })
 
+  it('menampilkan kontak terbaru Charles di profil lengkapnya', async () => {
+    const { wrapper } = await open('/member/charles')
+    const links = wrapper.findAll('[data-social]')
+
+    expect(links.map((link) => [link.attributes('data-social'), link.attributes('href')])).toEqual([
+      ['github', 'https://github.com/CharlesThegoodguy'],
+      ['linkedin', 'https://www.linkedin.com/in/charles-prayoga-a861a72a0/'],
+      ['email', 'mailto:cvcatph@gmail.com'],
+      ['instagram', 'https://www.instagram.com/chrls.los/?hl=id']
+    ])
+  })
+
   it('menampilkan empat tautan yang sama untuk keenam anggota di daftar kontak', async () => {
     const { wrapper } = await open('/')
     const rows = wrapper

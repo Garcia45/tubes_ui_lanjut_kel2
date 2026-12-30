@@ -144,9 +144,9 @@ export const TEAM_MEMBERS = [
       'Mengelola workflow Git, verifikasi Vite production build, dan publikasi ke GitHub repository.'
     ],
     github: 'https://github.com/CharlesThegoodguy',
-    linkedin: 'https://linkedin.com/in/charles-prayoga-si2302',
-    email: 'charles.prayoga@si2302-team02.id',
-    instagram: 'https://www.instagram.com/',
+    linkedin: 'https://www.linkedin.com/in/charles-prayoga-a861a72a0/',
+    email: 'cvcatph@gmail.com',
+    instagram: 'https://www.instagram.com/chrls.los/?hl=id',
     photo: '/foto/charles.png'
   }
 ]
