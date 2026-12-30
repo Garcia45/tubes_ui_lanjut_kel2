@@ -25,6 +25,7 @@ const kind = computed(() => (isGroupProject(props.project) ? 'Proyek kelompok' :
  */
 const band = ref(null)
 const isTouched = ref(false)
+let isHovered = false
 const mainTech = computed(() => (props.project.techStack ?? []).slice(0, 3).join(', '))
 const summary = computed(() => props.note || kind.value)
 
@@ -36,6 +37,7 @@ function edgeOf(event) {
 /** Pindahkan bidang tanpa gerakan, misalnya ke sisi datangnya kursor. */
 function place(edge) {
   const el = band.value
+  if (!el) return
   el.style.transition = 'none'
   el.classList.remove('is-on')
   el.style.setProperty('--edge', edge)
@@ -45,15 +47,17 @@ function place(edge) {
 
 async function enter(event) {
   if (event.pointerType !== 'mouse') return
+  isHovered = true
   const edge = edgeOf(event)
   isTouched.value = true
   await nextTick()
-  if (!band.value) return
+  if (!isHovered || !band.value) return
   if (band.value.style.getPropertyValue('--edge') !== edge) place(edge)
   band.value.classList.add('is-on')
 }
 
 function leave(event) {
+  isHovered = false
   if (!band.value) return
   band.value.style.setProperty('--edge', edgeOf(event))
   band.value.classList.remove('is-on')

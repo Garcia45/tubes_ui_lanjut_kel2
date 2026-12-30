@@ -34,7 +34,13 @@ const editingProject = computed(() =>
   editingId.value ? store.getProjectById(editingId.value) : null
 )
 
-const matchedMember = computed(() => store.getMemberByNim(nimInput.value))
+const requiresPin = computed(
+  () => pendingAction.value?.type === 'delete' || pendingAction.value?.type === 'reset'
+)
+
+const matchedMember = computed(() =>
+  requiresPin.value ? null : store.getMemberByNim(nimInput.value)
+)
 
 const managedProjects = computed(() => {
   const q = searchText.value.trim().toLowerCase()
@@ -99,6 +105,8 @@ function closeForm() {
   formMode.value = null
   editingId.value = null
   pendingAction.value = null
+  nimInput.value = ''
+  nimError.value = ''
   if (route.query.aksi || route.query.edit) {
     router.replace({ name: 'manage-projects' })
   }
@@ -137,39 +145,46 @@ function requestReset() {
 }
 
 async function executeVerifiedAction() {
-  const cleanedNim = nimInput.value.trim()
-  if (!cleanedNim) {
-    nimError.value = 'Masukkan NIM anggota Kelompok 2 terlebih dahulu.'
-    return
-  }
-
-  const member = store.getMemberByNim(cleanedNim)
-  if (!member) {
-    nimError.value =
-      'NIM tidak terdaftar sebagai salah satu dari 6 anggota Kelompok 2 (SI-23-02).'
-    return
-  }
-
+  const cleanedInput = nimInput.value.trim()
   const action = pendingAction.value
   if (!action) return
+
+  if (requiresPin.value) {
+    if (!cleanedInput) {
+      nimError.value = 'Masukkan kode PIN terlebih dahulu.'
+      return
+    }
+  } else {
+    if (!cleanedInput) {
+      nimError.value = 'Masukkan NIM anggota Kelompok 2 terlebih dahulu.'
+      return
+    }
+
+    const member = store.getMemberByNim(cleanedInput)
+    if (!member) {
+      nimError.value =
+        'NIM tidak terdaftar sebagai salah satu dari 6 anggota Kelompok 2 (SI-23-02).'
+      return
+    }
+  }
 
   nimError.value = ''
   try {
     if (action.type === 'create') {
-      await store.addProject(action.payload, cleanedNim)
+      await store.addProject(action.payload, cleanedInput)
       closeForm()
     } else if (action.type === 'edit') {
-      await store.updateProject(action.id, action.payload, cleanedNim)
+      await store.updateProject(action.id, action.payload, cleanedInput)
       closeForm()
     } else if (action.type === 'delete') {
-      await store.deleteProject(action.id, cleanedNim)
+      await store.deleteProject(action.id, cleanedInput)
       if (editingId.value === action.id) {
         closeForm()
       } else {
         cancelVerification()
       }
     } else if (action.type === 'reset') {
-      store.resetProjectsToDefault(cleanedNim)
+      store.resetProjectsToDefault(cleanedInput)
       closeForm()
     }
   } catch (err) {
@@ -210,8 +225,8 @@ watch(
       <div>
         <h1 class="text-title">Kelola Proyek</h1>
         <p class="mt-3 max-w-[62ch] text-ink-soft">
-          Tambah, ubah, atau hapus proyek Kelompok 2. Untuk menyimpan perubahan, masukkan NIM salah
-          satu dari 6 anggota Kelompok 2 (SI-23-02) pada tahap konfirmasi akhir.
+          Tambah atau ubah proyek dengan verifikasi NIM anggota Kelompok 2 (SI-23-02), serta hapus
+          atau reset data menggunakan kode PIN khusus.
         </p>
       </div>
 
@@ -243,19 +258,24 @@ watch(
       aria-labelledby="judul-verifikasi-nim"
       class="mb-10 rounded-control border-2 border-ink bg-page p-6 md:p-8"
     >
-      <h2 id="judul-verifikasi-nim" class="text-heading-md">Verifikasi NIM Anggota Kelompok 2</h2>
+      <h2 id="judul-verifikasi-nim" class="text-heading-md">
+        {{ requiresPin ? 'Verifikasi Kode PIN' : 'Verifikasi NIM Anggota Kelompok 2' }}
+      </h2>
       <p class="mt-2 text-body">
         Aksi siap dijalankan: <span class="font-semibold">{{ pendingAction.label }}</span>.
       </p>
       <p class="mt-1 text-small text-ink-soft">
-        Hanya 6 anggota Kelompok 2 (SI-23-02) yang dapat menyimpan atau menghapus proyek. Masukkan
-        NIM Anda untuk mengonfirmasi.
+        {{
+          requiresPin
+            ? 'Aksi hapus dan reset data memerlukan kode PIN khusus. Masukkan PIN untuk mengonfirmasi.'
+            : 'Hanya 6 anggota Kelompok 2 (SI-23-02) yang dapat menyimpan proyek. Masukkan NIM Anda untuk mengonfirmasi.'
+        }}
       </p>
 
       <form class="mt-5 space-y-4" @submit.prevent="executeVerifiedAction">
         <div class="max-w-md space-y-1.5">
           <label for="verify-nim-input" class="block text-small font-semibold">
-            NIM Anggota Kelompok 2 *
+            {{ requiresPin ? 'Kode PIN *' : 'NIM Anggota Kelompok 2 *' }}
           </label>
           <input
             id="verify-nim-input"
@@ -265,7 +285,7 @@ watch(
             type="password"
             inputmode="numeric"
             autocomplete="off"
-            placeholder="Masukkan NIM anggota"
+            :placeholder="requiresPin ? 'Masukkan kode PIN' : 'Masukkan NIM anggota'"
             class="field w-full"
             :aria-invalid="!!nimError"
             @input="nimError = ''"

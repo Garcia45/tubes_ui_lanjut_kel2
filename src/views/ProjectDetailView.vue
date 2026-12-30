@@ -91,7 +91,7 @@ watchEffect(() => {
               <p v-if="isGroup" class="text-ink-soft">{{ member.name }}</p>
               <p v-if="role" class="mb-3 font-semibold">{{ role }}</p>
               <ul v-if="tasks.length" class="space-y-3">
-                <li v-for="task in tasks" :key="task"><p>{{ task }}</p></li>
+                <li v-for="(task, index) in tasks" :key="`${index}-${task}`"><p>{{ task }}</p></li>
               </ul>
             </div>
             <div v-if="unfilled.length" class="text-ink-soft">
@@ -112,7 +112,7 @@ watchEffect(() => {
         <section v-if="project.features?.length" class="reveal">
           <h2 class="mb-4 text-heading-md">Fitur utama</h2>
           <ul class="space-y-5">
-            <li v-for="feature in project.features" :key="feature"><p>{{ feature }}</p></li>
+            <li v-for="(feature, index) in project.features" :key="`${index}-${feature}`"><p>{{ feature }}</p></li>
           </ul>
         </section>
       </div>

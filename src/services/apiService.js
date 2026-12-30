@@ -4,6 +4,7 @@ import { TEAM_PROJECTS } from '@/data/projectsData'
 
 const API_BASE_URL = 'https://jsonplaceholder.typicode.com'
 export const PROJECTS_STORAGE_KEY = 'si2302-collective-projects-v1'
+const KNOWN_DEFAULTS_KEY = 'si2302-collective-known-defaults-v1'
 
 // Data tim ada di situs ini sendiri, jadi pengunjung tidak perlu menunggu API publik terlalu lama.
 const apiClient = axios.create({
@@ -34,13 +35,51 @@ function cloneProject(project) {
   }
 }
 
+function isValidStoredProject(item) {
+  return Boolean(
+    item &&
+      typeof item === 'object' &&
+      typeof item.id === 'string' &&
+      item.id.trim() &&
+      typeof item.title === 'string' &&
+      typeof item.summary === 'string' &&
+      typeof item.category === 'string'
+  )
+}
+
+function readKnownDefaultIds() {
+  if (typeof window === 'undefined') return null
+  try {
+    const raw = window.localStorage.getItem(KNOWN_DEFAULTS_KEY)
+    if (!raw) return null
+    const parsed = JSON.parse(raw)
+    return Array.isArray(parsed) ? parsed.filter((id) => typeof id === 'string') : null
+  } catch {
+    return null
+  }
+}
+
 function readSavedProjects() {
   if (typeof window === 'undefined') return null
   try {
     const raw = window.localStorage.getItem(PROJECTS_STORAGE_KEY)
     if (!raw) return null
     const parsed = JSON.parse(raw)
-    return Array.isArray(parsed) ? parsed.map(cloneProject) : null
+    if (!Array.isArray(parsed)) return null
+
+    const validSaved = parsed.filter(isValidStoredProject).map(cloneProject)
+    if (!validSaved.length && parsed.length > 0) return null
+
+    const savedIds = new Set(validSaved.map((item) => item.id))
+    const knownDefaults = readKnownDefaultIds()
+    // Jika belum ada daftar knownDefaults (cache lama), gabungkan proyek baru dari kode
+    // yang belum pernah ada di cache agar proyek baru dari Git tidak hilang.
+    const knownSet = new Set(knownDefaults ?? validSaved.map((item) => item.id))
+    const newDefaults = TEAM_PROJECTS.filter(
+      (item) => !savedIds.has(item.id) && !knownSet.has(item.id)
+    ).map(cloneProject)
+
+    return newDefaults.length ? [...validSaved, ...newDefaults] : validSaved
   } catch {
     return null
   }
@@ -50,6 +89,10 @@ function saveProjects(projects) {
   if (typeof window === 'undefined') return
   try {
     window.localStorage.setItem(PROJECTS_STORAGE_KEY, JSON.stringify(projects))
+    window.localStorage.setItem(
+      KNOWN_DEFAULTS_KEY,
+      JSON.stringify(TEAM_PROJECTS.map((item) => item.id))
+    )
   } catch {
     // Tetap berjalan di memori sesi ini bila localStorage diblokir browser.
   }
@@ -59,6 +102,7 @@ function clearSavedProjects() {
   if (typeof window === 'undefined') return
   try {
     window.localStorage.removeItem(PROJECTS_STORAGE_KEY)
+    window.localStorage.removeItem(KNOWN_DEFAULTS_KEY)
   } catch {
     // Abaikan bila localStorage tidak tersedia.
   }

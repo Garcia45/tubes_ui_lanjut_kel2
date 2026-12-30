@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { usePortfolioStore } from '@/stores/usePortfolioStore'
 import { goToHomeSection } from '@/utils/portfolio'
@@ -7,6 +7,21 @@ import { goToHomeSection } from '@/utils/portfolio'
 const store = usePortfolioStore()
 const router = useRouter()
 const isPanelOpen = ref(false)
+const panelContainer = ref(null)
+
+function handleOutsideClick(event) {
+  if (isPanelOpen.value && panelContainer.value && !panelContainer.value.contains(event.target)) {
+    isPanelOpen.value = false
+  }
+}
+
+onMounted(() => {
+  document.addEventListener('click', handleOutsideClick)
+})
+
+onBeforeUnmount(() => {
+  document.removeEventListener('click', handleOutsideClick)
+})
 
 const apiStatus = computed(() => {
   if (store.isLoading || store.apiMeta.status === 'syncing') return 'API: Memuat'
@@ -46,7 +61,7 @@ async function triggerSimulation(mode) {
         Kelola Proyek
       </RouterLink>
 
-      <div class="relative" @keydown.esc="isPanelOpen = false">
+      <div ref="panelContainer" class="relative" @keydown.esc="isPanelOpen = false">
         <button
           type="button"
           data-testid="demo-sim-toggle"

@@ -3,6 +3,7 @@ import apiService, { createProjectSlug } from '@/services/apiService'
 import { PROJECT_CATEGORIES } from '@/data/projectsData'
 
 const THEME_STORAGE_KEY = 'si2302-collective-theme'
+export const ADMIN_ACTION_PIN = '121007'
 let toastTimer = null
 let latestRequest = 0
 
@@ -221,6 +222,16 @@ export const usePortfolioStore = defineStore('portfolio', {
       return member
     },
 
+    verifyAdminPin(pin) {
+      const cleaned = String(pin ?? '').trim()
+      if (cleaned !== ADMIN_ACTION_PIN) {
+        const message = 'Kode PIN salah. Masukkan PIN yang benar untuk menghapus atau mereset data.'
+        this.showToast(message, 'error')
+        throw new Error(message)
+      }
+      return true
+    },
+
     async addProject(payload, verifierNim) {
       const author = this.verifyMemberNim(verifierNim)
       this.isMutating = true
@@ -270,8 +281,8 @@ export const usePortfolioStore = defineStore('portfolio', {
       }
     },
 
-    async deleteProject(id, verifierNim) {
-      const author = this.verifyMemberNim(verifierNim)
+    async deleteProject(id, pin) {
+      this.verifyAdminPin(pin)
       const target = this.projects.find((item) => item.id === id)
       if (!target) {
         this.showToast('Proyek tidak ditemukan.', 'error')
@@ -284,7 +295,7 @@ export const usePortfolioStore = defineStore('portfolio', {
         this.projects = this.projects.filter((item) => item.id !== id)
         apiService.saveProjects(this.projects)
         this.hasCustomProjects = true
-        this.showToast(`Proyek "${target.title}" dihapus oleh ${author.name}.`, 'success')
+        this.showToast(`Proyek "${target.title}" berhasil dihapus.`, 'success')
         return true
       } catch (err) {
         this.showToast(err?.message || 'Gagal menghapus proyek.', 'error')
@@ -294,12 +305,12 @@ export const usePortfolioStore = defineStore('portfolio', {
       }
     },
 
-    resetProjectsToDefault(verifierNim) {
-      const author = this.verifyMemberNim(verifierNim)
+    resetProjectsToDefault(pin) {
+      this.verifyAdminPin(pin)
       apiService.clearSavedProjects()
       this.projects = apiService.getDefaultProjects()
       this.hasCustomProjects = false
-      this.showToast(`Daftar proyek dikembalikan ke data awal oleh ${author.name}.`, 'info')
+      this.showToast('Daftar proyek dikembalikan ke data awal.', 'info')
     },
 
     resetFilters() {

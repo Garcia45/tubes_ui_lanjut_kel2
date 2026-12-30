@@ -50,7 +50,7 @@ onBeforeUnmount(() => observer?.disconnect())
     <ol v-if="shape === 'stairs'" class="grid gap-2 md:gap-4">
       <li
         v-for="(step, index) in steps"
-        :key="step"
+        :key="`${index}-${step}`"
         class="flex items-center gap-3"
         :style="{ marginLeft: `calc(${index} * var(--stair))` }"
       >
@@ -67,7 +67,7 @@ onBeforeUnmount(() => observer?.disconnect())
     </ol>
 
     <ol v-else-if="shape === 'line'" class="flex flex-col md:flex-row md:items-center">
-      <template v-for="(step, index) in steps" :key="step">
+      <template v-for="(step, index) in steps" :key="`${index}-${step}`">
         <li class="shrink-0 md:whitespace-nowrap">{{ step }}</li>
         <li v-if="index < steps.length - 1" class="md:min-w-8 md:flex-1 md:px-4" aria-hidden="true">
           <svg viewBox="0 0 16 32" class="draw-y my-2 ml-2 h-8 w-4 md:hidden">
@@ -82,7 +82,7 @@ onBeforeUnmount(() => observer?.disconnect())
     </ol>
 
     <ol v-else-if="shape === 'box'" class="border-2 border-current p-5 md:p-8">
-      <template v-for="(step, index) in steps" :key="step">
+      <template v-for="(step, index) in steps" :key="`${index}-${step}`">
         <li>{{ step }}</li>
         <li v-if="index < steps.length - 1" aria-hidden="true">
           <svg viewBox="0 0 16 32" class="draw-y my-1 ml-2 h-8 w-4">
@@ -96,7 +96,7 @@ onBeforeUnmount(() => observer?.disconnect())
       <p class="shrink-0 whitespace-nowrap md:pr-4">{{ source }}</p>
       <span class="hidden h-0.5 min-w-6 flex-1 bg-current md:block" aria-hidden="true" />
       <ul class="split ml-2 md:ml-0">
-        <li v-for="step in steps" :key="step" class="relative py-2 pl-14 md:py-4 md:pl-28">
+        <li v-for="(step, index) in steps" :key="`${index}-${step}`" class="relative py-2 pl-14 md:py-4 md:pl-28">
           <span class="draw-x branch" aria-hidden="true">
             <span class="h-0.5 flex-1 bg-current" />
             <svg viewBox="0 0 10 16" class="-ml-2.5 h-4 w-2.5"><path d="M1 2l7 6-7 6" /></svg>

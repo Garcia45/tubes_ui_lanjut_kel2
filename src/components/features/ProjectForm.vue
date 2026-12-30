@@ -1,5 +1,5 @@
 <script setup>
-import { computed, reactive, watch } from 'vue'
+import { computed, reactive, ref, watch } from 'vue'
 import BaseButton from '@/components/common/BaseButton.vue'
 
 const props = defineProps({
@@ -83,10 +83,20 @@ function hydrateFromProject(project) {
   Object.keys(touched).forEach((key) => {
     touched[key] = false
   })
+
+  isExtraOpen.value = Boolean(
+    form.problem.trim() ||
+      form.solution.trim() ||
+      form.featuresText.trim() ||
+      form.repoUrl.trim() ||
+      form.demoUrl.trim()
+  )
 }
 
+const isExtraOpen = ref(false)
+
 watch(
-  () => [props.mode, props.initialProject],
+  () => [props.mode, props.initialProject?.id ?? null],
   () => hydrateFromProject(props.mode === 'edit' ? props.initialProject : null),
   { immediate: true }
 )
@@ -126,17 +136,6 @@ const selectedMembers = computed(() =>
   form.memberIds
     .map((id) => props.members.find((member) => member.id === id))
     .filter(Boolean)
-)
-
-const hasExtraDetails = computed(
-  () =>
-    Boolean(
-      form.problem.trim() ||
-        form.solution.trim() ||
-        form.featuresText.trim() ||
-        form.repoUrl.trim() ||
-        form.demoUrl.trim()
-    )
 )
 
 function handleSubmit() {
@@ -344,7 +343,7 @@ function handleSubmit() {
     </div>
 
     <!-- Detail Tambahan (Progressive Disclosure) -->
-    <details :open="hasExtraDetails" class="border-t border-ink-soft/30 pt-5">
+    <details :open="isExtraOpen" class="border-t border-ink-soft/30 pt-5" @toggle="isExtraOpen = $event.target.open">
       <summary class="cursor-pointer select-none text-small font-semibold underline-offset-4 hover:underline">
         Detail Tambahan (Masalah, Solusi, Fitur Utama, Tautan GitHub &amp; Demo)
       </summary>

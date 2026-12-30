@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { flushPromises, mount } from '@vue/test-utils'
 import { createPinia, setActivePinia } from 'pinia'
 import { createMemoryHistory, createRouter } from 'vue-router'
-import { usePortfolioStore } from '@/stores/usePortfolioStore'
+import { ADMIN_ACTION_PIN, usePortfolioStore } from '@/stores/usePortfolioStore'
 import apiService, { PROJECTS_STORAGE_KEY } from '@/services/apiService'
 import { TEAM_MEMBERS } from '@/data/teamData'
 import { TEAM_PROJECTS } from '@/data/projectsData'
@@ -16,6 +16,7 @@ import MemberDetailView from '@/views/MemberDetailView.vue'
 const RAYHAN_NIM = '102042300187'
 const FARHAN_NIM = '102042300164'
 const INVALID_NIM = '999999999999'
+const INVALID_PIN = '000000'
 
 function makeRouter() {
   return createRouter({
@@ -57,7 +58,7 @@ describe('CRUD Proyek dengan Verifikasi NIM 6 Anggota', () => {
     }))
   })
 
-  it('menolak CRUD jika NIM bukan milik salah satu dari 6 anggota Kelompok 2', async () => {
+  it('menolak Create jika NIM tidak valid, dan menolak Delete/Reset jika PIN salah', async () => {
     const initialCount = store.projects.length
 
     await expect(
@@ -73,13 +74,17 @@ describe('CRUD Proyek dengan Verifikasi NIM 6 Anggota', () => {
       )
     ).rejects.toThrow('NIM tidak terdaftar')
 
-    await expect(store.deleteProject(TEAM_PROJECTS[0].id, INVALID_NIM)).rejects.toThrow(
-      'NIM tidak terdaftar'
+    await expect(store.deleteProject(TEAM_PROJECTS[0].id, INVALID_PIN)).rejects.toThrow(
+      'Kode PIN salah'
     )
+    await expect(store.deleteProject(TEAM_PROJECTS[0].id, RAYHAN_NIM)).rejects.toThrow(
+      'Kode PIN salah'
+    )
+    expect(() => store.resetProjectsToDefault(INVALID_PIN)).toThrow('Kode PIN salah')
     expect(store.projects).toHaveLength(initialCount)
   })
 
-  it('mengizinkan Create, Update, Delete, dan Reset di Pinia store bila NIM anggota valid', async () => {
+  it('mengizinkan Create & Update dengan NIM anggota, serta Delete & Reset dengan PIN', async () => {
     const initialCount = store.projects.length
 
     // Create dengan NIM Rayhan
@@ -118,12 +123,12 @@ describe('CRUD Proyek dengan Verifikasi NIM 6 Anggota', () => {
     expect(updated.title).toBe('KantinKu v2 — Sistem Pesan Kantin')
     expect(store.toast.message).toContain('Farhan')
 
-    // Delete dengan NIM Rayhan
-    expect(await store.deleteProject(created.id, RAYHAN_NIM)).toBe(true)
+    // Delete dengan PIN
+    expect(await store.deleteProject(created.id, ADMIN_ACTION_PIN)).toBe(true)
     expect(store.getProjectById(created.id)).toBeNull()
 
-    // Reset ke data awal dengan NIM Rayhan
-    store.resetProjectsToDefault(RAYHAN_NIM)
+    // Reset ke data awal dengan PIN
+    store.resetProjectsToDefault(ADMIN_ACTION_PIN)
     expect(store.hasCustomProjects).toBe(false)
     expect(window.localStorage.getItem(PROJECTS_STORAGE_KEY)).toBeNull()
     expect(store.projects).toHaveLength(TEAM_PROJECTS.length)
@@ -198,12 +203,41 @@ describe('CRUD Proyek dengan Verifikasi NIM 6 Anggota', () => {
     await flushPromises()
     expect(store.getProjectById(createdId).title).toBe('SIAKAD Mini — Portal Akademik SI')
 
-    // 3. Delete proyek lalu konfirmasi dengan NIM Rayhan
+    // 3. Delete proyek -> tolak PIN salah, lalu konfirmasi dengan PIN yang benar
     await wrapper.get(`[data-testid="delete-btn-${createdId}"]`).trigger('click')
     await flushPromises()
-    await wrapper.get('[data-testid="nim-verify-input"]').setValue(RAYHAN_NIM)
+    await wrapper.get('[data-testid="nim-verify-input"]').setValue(INVALID_PIN)
+    await wrapper.get('[data-testid="nim-verify-panel"] form').trigger('submit')
+    await flushPromises()
+    expect(wrapper.get('[data-testid="nim-verify-error"]').text()).toContain('Kode PIN salah')
+    expect(wrapper.find(`[data-testid="manage-row-${createdId}"]`).exists()).toBe(true)
+
+    await wrapper.get('[data-testid="nim-verify-input"]').setValue(ADMIN_ACTION_PIN)
     await wrapper.get('[data-testid="nim-verify-panel"] form').trigger('submit')
     await flushPromises()
     expect(wrapper.find(`[data-testid="manage-row-${createdId}"]`).exists()).toBe(false)
+  })
+
+  it('otomatis menggabungkan proyek baru dari kode jika localStorage menyimpan snapshot lama, dan aman dari data rusak', async () => {
+    // Simulasi cache lama yang hanya punya proyek Rayhan (sebelum Charles & Yonathan masuk Git)
+    const legacySnapshot = [
+      {
+        ...TEAM_PROJECTS[0],
+        title: 'HRMS Perum LKBN Antara -Human Resource Management System'
+      }
+    ]
+    window.localStorage.setItem(PROJECTS_STORAGE_KEY, JSON.stringify(legacySnapshot))
+
+    const loaded = apiService.getLocalData()
+    // Editan lokal tetap terjaga
+    expect(loaded.projects[0].title).toBe('HRMS Perum LKBN Antara -Human Resource Management System')
+    // Proyek Charles & Yonathan otomatis ikut tergabung
+    expect(loaded.projects.some((p) => p.memberIds.includes('charles'))).toBe(true)
+    expect(loaded.projects.some((p) => p.memberIds.includes('yonathan'))).toBe(true)
+
+    // Data localStorage rusak (array berisi null/invalid) tidak membuat aplikasi crash
+    window.localStorage.setItem(PROJECTS_STORAGE_KEY, JSON.stringify([null, { bad: true }]))
+    const fallback = apiService.getLocalData()
+    expect(fallback.projects).toHaveLength(TEAM_PROJECTS.length)
   })
 })

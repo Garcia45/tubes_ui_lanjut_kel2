@@ -23,7 +23,15 @@ export function withTransition(update) {
 export function installPageTransitions(router) {
   let finish = null
 
+  function flushPending() {
+    if (!finish) return
+    const done = finish
+    finish = null
+    done()
+  }
+
   router.beforeResolve((to, from) => {
+    flushPending()
     if (!from.name || to.path === from.path || !canTransition()) return undefined
 
     return new Promise((resolve) => {
@@ -44,6 +52,10 @@ export function installPageTransitions(router) {
     // Tunggu halaman baru terpasang dan posisi gulirnya kembali ke atas.
     await nextTick()
     setTimeout(done)
+  })
+
+  router.onError(() => {
+    flushPending()
   })
 }
 
