@@ -112,7 +112,7 @@ tubes_ui_lanjut_kel2/
 │   ├── tests/                     # Tes Vitest
 │   └── vercel.json                # Alamat seperti /proyek tetap terbuka saat di-refresh
 ├── backend/                       # API Laravel
-│   ├── app/                       # Controller, model, pemeriksa isian, NIM, dan PIN
+│   ├── app/                       # Controller, model, pemeriksa isian, dan PIN
 │   ├── database/                  # Tabel, data awal, dan berkas SQLite
 │   ├── routes/api.php             # Daftar alamat API
 │   └── tests/                     # Tes PHPUnit
@@ -200,8 +200,8 @@ API dibuat sendiri dengan Laravel, dan datanya disimpan di SQLite.
 | `GET /api/members` | Semua anggota | - |
 | `GET /api/projects` | Semua proyek | - |
 | `GET /api/projects/{id}` | Satu proyek | - |
-| `POST /api/projects` | Tambah proyek | NIM (`X-Member-Nim`) |
-| `PUT /api/projects/{id}` | Ubah proyek | NIM (`X-Member-Nim`) |
+| `POST /api/projects` | Tambah proyek | PIN (`X-Admin-Pin`) |
+| `PUT /api/projects/{id}` | Ubah proyek | PIN (`X-Admin-Pin`) |
 | `DELETE /api/projects/{id}` | Hapus proyek | PIN (`X-Admin-Pin`) |
 | `POST /api/projects/reset` | Kembalikan ke data awal | PIN (`X-Admin-Pin`) |
 
@@ -258,8 +258,8 @@ Pengujian otomatis dilakukan pada tingkat komponen, halaman, dan logika store me
 | `frontend/tests/scroll.spec.js` | 4 | Posisi halaman tetap saat refresh, menu dan tautan Kontak tetap membuka bagiannya, penyimpanan browser yang diblokir | **PASS** |
 | `frontend/tests/views.spec.js` | 51 | Beranda, pilihan anggota, pencarian dan Reset Filter, detail setiap proyek, proyek kelompok, judul tab, tautan kontak, halaman yang tidak ditemukan | **PASS** |
 | `frontend/tests/apiService.spec.js` | 11 | Permintaan ke API, data cadangan saat API mati, pesan error, kesamaan data awal frontend dan backend | **PASS** |
-| `frontend/tests/crud.spec.js` | 13 | Tambah, ubah, hapus, reset, NIM dan PIN salah, kegagalan menyimpan, perlindungan data di database | **PASS** |
-| `backend/tests/Feature/PortfolioApiTest.php` | 16 | Semua endpoint, NIM, PIN, isian yang salah, ID ganda, reset, seeder | **PASS** |
+| `frontend/tests/crud.spec.js` | 13 | Tambah, ubah, hapus, reset, PIN salah, kegagalan menyimpan, perlindungan data di database | **PASS** |
+| `backend/tests/Feature/PortfolioApiTest.php` | 16 | Semua endpoint, PIN, isian yang salah, ID ganda, reset, seeder | **PASS** |
 
 ---
 

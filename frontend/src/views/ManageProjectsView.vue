@@ -19,15 +19,15 @@ const searchText = ref('')
 const memberFilter = ref('all')
 const formContainer = ref(null)
 const verifyContainer = ref(null)
-const nimInputRef = ref(null)
+const pinInputRef = ref(null)
 
 /**
- * Aksi CRUD yang sudah selesai diisi dan menunggu verifikasi NIM salah satu dari 6 anggota.
+ * Aksi CRUD yang sudah selesai diisi dan menunggu kode PIN.
  * { type: 'create' | 'edit' | 'delete' | 'reset', id?: string, payload?: Object, label: string }
  */
 const pendingAction = ref(null)
-const nimInput = ref('')
-const nimError = ref('')
+const pinInput = ref('')
+const pinError = ref('')
 
 const formCategories = computed(() => store.categories.filter((item) => item !== 'Semua'))
 
@@ -37,14 +37,6 @@ const editingProject = computed(() =>
 
 // Form baru dibuka setelah data API datang, supaya isian lama tidak menimpa data di database.
 const isSyncing = computed(() => store.isLoading || store.apiMeta.status === 'syncing')
-
-const requiresPin = computed(
-  () => pendingAction.value?.type === 'delete' || pendingAction.value?.type === 'reset'
-)
-
-const matchedMember = computed(() =>
-  requiresPin.value ? null : store.getMemberByNim(nimInput.value)
-)
 
 const managedProjects = computed(() => {
   const q = searchText.value.trim().toLowerCase()
@@ -77,16 +69,16 @@ async function scrollToElement(elRef) {
 
 async function openVerification(action) {
   pendingAction.value = action
-  nimInput.value = ''
-  nimError.value = ''
+  pinInput.value = ''
+  pinError.value = ''
   await scrollToElement(verifyContainer)
-  nimInputRef.value?.focus()
+  pinInputRef.value?.focus()
 }
 
 function cancelVerification() {
   pendingAction.value = null
-  nimInput.value = ''
-  nimError.value = ''
+  pinInput.value = ''
+  pinError.value = ''
 }
 
 function openCreateForm() {
@@ -109,8 +101,8 @@ function closeForm() {
   formMode.value = null
   editingId.value = null
   pendingAction.value = null
-  nimInput.value = ''
-  nimError.value = ''
+  pinInput.value = ''
+  pinError.value = ''
   if (route.query.aksi || route.query.edit) {
     router.replace({ name: 'manage-projects' })
   }
@@ -149,30 +141,16 @@ function requestReset() {
 }
 
 async function executeVerifiedAction() {
-  const cleanedInput = nimInput.value.trim()
+  const cleanedInput = pinInput.value.trim()
   const action = pendingAction.value
   if (!action || store.isMutating) return
 
-  if (requiresPin.value) {
-    if (!cleanedInput) {
-      nimError.value = 'Masukkan kode PIN terlebih dahulu.'
-      return
-    }
-  } else {
-    if (!cleanedInput) {
-      nimError.value = 'Masukkan NIM anggota Kelompok 2 terlebih dahulu.'
-      return
-    }
-
-    const member = store.getMemberByNim(cleanedInput)
-    if (!member) {
-      nimError.value =
-        'NIM tidak terdaftar sebagai salah satu dari 6 anggota Kelompok 2 (SI-23-02).'
-      return
-    }
+  if (!cleanedInput) {
+    pinError.value = 'Masukkan kode PIN terlebih dahulu.'
+    return
   }
 
-  nimError.value = ''
+  pinError.value = ''
   try {
     if (action.type === 'create') {
       await store.addProject(action.payload, cleanedInput)
@@ -192,7 +170,7 @@ async function executeVerifiedAction() {
       closeForm()
     }
   } catch (err) {
-    nimError.value = err?.message || 'Verifikasi gagal.'
+    pinError.value = err?.message || 'Verifikasi gagal.'
   }
 }
 
@@ -230,8 +208,8 @@ watch(
       <div>
         <h1 class="text-title">Kelola Proyek</h1>
         <p class="mt-3 max-w-[62ch] text-ink-soft">
-          Tambah atau ubah proyek dengan verifikasi NIM anggota Kelompok 2 (SI-23-02), serta hapus
-          atau reset data menggunakan kode PIN khusus.
+          Tambah, ubah, atau hapus proyek Kelompok 2 (SI-23-02). Setiap perubahan dikonfirmasi dengan
+          kode PIN.
         </p>
       </div>
 
@@ -266,51 +244,42 @@ watch(
       Jalankan <code>php artisan serve</code> di folder <code>backend</code>, lalu muat ulang halaman.
     </p>
 
-    <!-- Step Verifikasi NIM (muncul setelah selesai isi form / klik Hapus / klik Reset) -->
+    <!-- Verifikasi PIN (muncul setelah selesai isi form / klik Hapus / klik Reset) -->
     <section
       v-if="pendingAction"
       ref="verifyContainer"
-      data-testid="nim-verify-panel"
-      aria-labelledby="judul-verifikasi-nim"
+      data-testid="pin-verify-panel"
+      aria-labelledby="judul-verifikasi-pin"
       class="mb-10 rounded-control border-2 border-ink bg-page p-6 md:p-8"
     >
-      <h2 id="judul-verifikasi-nim" class="text-heading-md">
-        {{ requiresPin ? 'Verifikasi Kode PIN' : 'Verifikasi NIM Anggota Kelompok 2' }}
+      <h2 id="judul-verifikasi-pin" class="text-heading-md">
+        Verifikasi Kode PIN
       </h2>
       <p class="mt-2 text-body">
         Aksi siap dijalankan: <span class="font-semibold">{{ pendingAction.label }}</span>.
       </p>
-      <p class="mt-1 text-small text-ink-soft">
-        {{
-          requiresPin
-            ? 'Aksi hapus dan reset data memerlukan kode PIN khusus. Masukkan PIN untuk mengonfirmasi.'
-            : 'Hanya 6 anggota Kelompok 2 (SI-23-02) yang dapat menyimpan proyek. Masukkan NIM Anda untuk mengonfirmasi.'
-        }}
-      </p>
+      <p class="mt-1 text-small text-ink-soft">Masukkan kode PIN kelompok untuk mengonfirmasi.</p>
 
       <form class="mt-5 space-y-4" @submit.prevent="executeVerifiedAction">
         <div class="max-w-md space-y-1.5">
-          <label for="verify-nim-input" class="block text-small font-semibold">
-            {{ requiresPin ? 'Kode PIN *' : 'NIM Anggota Kelompok 2 *' }}
+          <label for="verify-pin-input" class="block text-small font-semibold">
+            Kode PIN *
           </label>
           <input
-            id="verify-nim-input"
-            ref="nimInputRef"
-            v-model="nimInput"
-            data-testid="nim-verify-input"
+            id="verify-pin-input"
+            ref="pinInputRef"
+            v-model="pinInput"
+            data-testid="pin-verify-input"
             type="password"
             inputmode="numeric"
             autocomplete="off"
-            :placeholder="requiresPin ? 'Masukkan kode PIN' : 'Masukkan NIM anggota'"
+            placeholder="Masukkan kode PIN"
             class="field w-full"
-            :aria-invalid="!!nimError"
-            @input="nimError = ''"
+            :aria-invalid="!!pinError"
+            @input="pinError = ''"
           />
-          <p v-if="matchedMember" data-testid="nim-matched-member" class="text-small font-semibold">
-            Terverifikasi sebagai: {{ matchedMember.name }}
-          </p>
-          <p v-if="nimError" role="alert" data-testid="nim-verify-error" class="text-small underline decoration-2">
-            {{ nimError }}
+          <p v-if="pinError" role="alert" data-testid="pin-verify-error" class="text-small underline decoration-2">
+            {{ pinError }}
           </p>
         </div>
 
@@ -319,7 +288,7 @@ watch(
             type="submit"
             variant="primary"
             :is-loading="store.isMutating"
-            data-testid="nim-confirm-btn"
+            data-testid="pin-confirm-btn"
           >
             {{
               pendingAction.type === 'delete'
@@ -332,7 +301,7 @@ watch(
           <BaseButton
             variant="text"
             :disabled="store.isMutating"
-            data-testid="nim-cancel-btn"
+            data-testid="pin-cancel-btn"
             @click="cancelVerification"
           >
             {{

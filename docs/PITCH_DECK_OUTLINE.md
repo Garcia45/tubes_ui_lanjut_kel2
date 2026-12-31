@@ -146,7 +146,7 @@ Dokumen ini berisi poin siap tempel untuk **PowerPoint / Canva / Google Slides**
   - `frontend/tests/views.spec.js` — **51/51** (Beranda, pencarian, detail setiap proyek, kontak, 404).
   - `frontend/tests/apiService.spec.js` — **11/11** (permintaan ke API, data cadangan, pesan error).
   - `frontend/tests/crud.spec.js` — **13/13** (tambah, ubah, hapus, reset, dan kegagalan menyimpan).
-  - `backend/tests/Feature/PortfolioApiTest.php` — **16/16** (semua endpoint, NIM, PIN, dan isian yang salah).
+  - `backend/tests/Feature/PortfolioApiTest.php` — **16/16** (semua endpoint, PIN, dan isian yang salah).
 - **Total:** **11 file tes, 153 tes lulus (100%)** & `npm run build` sukses tanpa error.
 - *(Jalankan `npm run test` dan `php artisan test` sebelum presentasi, karena jumlah tes bertambah tiap ada proyek baru.)*
 

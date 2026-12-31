@@ -17,7 +17,7 @@ beforeAll(async () => {
     req.on('end', () => {
       const cors = {
         'Access-Control-Allow-Origin': '*',
-        'Access-Control-Allow-Headers': '*, content-type, x-member-nim, x-admin-pin',
+        'Access-Control-Allow-Headers': '*, content-type, x-admin-pin',
         'Access-Control-Allow-Methods': '*, PUT, DELETE'
       }
       if (req.method === 'OPTIONS') return res.writeHead(204, cors).end()
@@ -69,7 +69,7 @@ describe('apiService', () => {
     expect(result.projects).toEqual(TEAM_PROJECTS)
   })
 
-  it('mengirim NIM dan PIN lewat header, bukan lewat alamat', async () => {
+  it('mengirim PIN lewat header, bukan lewat alamat', async () => {
     reply = () => [200, { data: { id: 'x' } }]
     await apiService.createProject({ title: 'Baru' }, '123')
     await apiService.updateProject('x', { title: 'Ubah' }, '123')
@@ -83,8 +83,7 @@ describe('apiService', () => {
       'POST /api/projects/reset'
     ])
     expect(requests[0].body).toEqual({ title: 'Baru' })
-    expect(requests[0].headers['x-member-nim']).toBe('123')
-    expect(requests[2].headers['x-admin-pin']).toBe('456')
+    expect(requests.map(({ headers }) => headers['x-admin-pin'])).toEqual(['123', '123', '456', '456'])
   })
 
   it('tetap mendapat jawaban backend saat PIN berisi huruf yang tidak lazim', async () => {

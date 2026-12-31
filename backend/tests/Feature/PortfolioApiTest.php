@@ -15,11 +15,6 @@ class PortfolioApiTest extends TestCase
 
     private const PIN = ['X-Admin-Pin' => 'pin-untuk-tes'];
 
-    private function nim(): array
-    {
-        return ['X-Member-Nim' => $this->source('members')[0]['nim']];
-    }
-
     private function source(string $name): array
     {
         $data = File::json(database_path("data/{$name}.json"));
@@ -67,7 +62,7 @@ class PortfolioApiTest extends TestCase
 
     public function test_menambah_proyek_dan_menaruhnya_paling_atas(): void
     {
-        $this->postJson('/api/projects', $this->input(), $this->nim())
+        $this->postJson('/api/projects', $this->input(), self::PIN)
             ->assertCreated()
             ->assertJsonPath('data.id', 'kantinku-pesan-kantin')
             ->assertJsonPath('data.status', 'Proyek kelompok')
@@ -80,24 +75,24 @@ class PortfolioApiTest extends TestCase
 
     public function test_judul_yang_sama_tetap_mendapat_id_berbeda(): void
     {
-        $this->postJson('/api/projects', $this->input(), $this->nim());
-        $this->postJson('/api/projects', $this->input(), $this->nim())
+        $this->postJson('/api/projects', $this->input(), self::PIN);
+        $this->postJson('/api/projects', $this->input(), self::PIN)
             ->assertCreated()->assertJsonPath('data.id', 'kantinku-pesan-kantin-2');
-        $this->postJson('/api/projects', $this->input(['title' => '!!!']), $this->nim())
+        $this->postJson('/api/projects', $this->input(['title' => '!!!']), self::PIN)
             ->assertCreated()->assertJsonPath('data.id', 'proyek-baru');
     }
 
     public function test_mengubah_proyek_tanpa_mengubah_id_dan_urutan(): void
     {
         $flow = ['shape' => 'line', 'steps' => ['Pesan', 'Ambil']];
-        $this->putJson('/api/projects/hrms-antara', $this->input(['flow' => $flow, 'memberIds' => ['farhan']]), $this->nim())
+        $this->putJson('/api/projects/hrms-antara', $this->input(['flow' => $flow, 'memberIds' => ['farhan']]), self::PIN)
             ->assertOk()
             ->assertJsonPath('data.title', 'KantinKu — Pesan Kantin')
             ->assertJsonPath('data.flow', $flow)
             ->assertJsonPath('data.memberIds', ['farhan']);
 
         $this->getJson('/api/projects')->assertJsonPath('data.0.id', 'hrms-antara');
-        $this->putJson('/api/projects/tidak-ada', $this->input(), $this->nim())->assertNotFound();
+        $this->putJson('/api/projects/tidak-ada', $this->input(), self::PIN)->assertNotFound();
     }
 
     public function test_menghapus_dan_mereset_proyek(): void
@@ -110,15 +105,15 @@ class PortfolioApiTest extends TestCase
         $this->assertEquals($this->source('projects'), $data);
     }
 
-    public function test_menolak_nim_dan_pin_yang_salah(): void
+    public function test_semua_perubahan_ditolak_tanpa_pin_yang_benar(): void
     {
         $count = Project::count();
 
-        foreach ([[], ['X-Member-Nim' => '999']] as $headers) {
+        $nim = $this->source('members')[0]['nim'];
+
+        foreach ([[], ['X-Admin-Pin' => '000'], ['X-Admin-Pin' => $nim], ['X-Member-Nim' => $nim]] as $headers) {
             $this->postJson('/api/projects', $this->input(), $headers)->assertForbidden();
             $this->putJson('/api/projects/hrms-antara', $this->input(), $headers)->assertForbidden();
-        }
-        foreach ([[], ['X-Admin-Pin' => '000'], $this->nim()] as $headers) {
             $this->deleteJson('/api/projects/hrms-antara', [], $headers)->assertForbidden();
             $this->postJson('/api/projects/reset', [], $headers)->assertForbidden();
         }
@@ -129,6 +124,7 @@ class PortfolioApiTest extends TestCase
     public function test_pin_kosong_di_env_tidak_membuka_akses(): void
     {
         config(['portfolio.admin_pin' => '']);
+        $this->postJson('/api/projects', $this->input())->assertForbidden();
         $this->deleteJson('/api/projects/hrms-antara')->assertForbidden();
         $this->assertDatabaseHas('projects', ['id' => 'hrms-antara']);
     }
@@ -144,14 +140,14 @@ class PortfolioApiTest extends TestCase
             'repoUrl' => 'javascript:alert(1)',
         ];
 
-        $response = $this->postJson('/api/projects', $this->input($wrong), $this->nim())->assertUnprocessable();
+        $response = $this->postJson('/api/projects', $this->input($wrong), self::PIN)->assertUnprocessable();
         $response->assertJsonValidationErrors(['title', 'category', 'summary', 'techStack', 'memberIds.0', 'repoUrl']);
         $response->assertJsonPath('errors.title.0', 'Judul proyek minimal 3 karakter.');
     }
 
     public function test_seeder_yang_diulang_tidak_menghapus_proyek_baru(): void
     {
-        $this->postJson('/api/projects', $this->input(), $this->nim())->assertCreated();
+        $this->postJson('/api/projects', $this->input(), self::PIN)->assertCreated();
         $count = Project::count();
         $this->seed();
         $this->assertSame($count, Project::count());
@@ -168,18 +164,18 @@ class PortfolioApiTest extends TestCase
             ['flow' => ['shape' => 'split', 'steps' => ['a']]], ['features' => [['x']]], ['demoUrl' => ['x']],
         ];
         foreach ($cases as $case) {
-            $status = $this->postJson('/api/projects', $this->input($case), $this->nim())->status();
+            $status = $this->postJson('/api/projects', $this->input($case), self::PIN)->status();
             $this->assertSame(422, $status, json_encode($case));
         }
         $this->call('POST', '/api/projects', [], [], [], [
-            'HTTP_X_MEMBER_NIM' => $this->nim()['X-Member-Nim'], 'CONTENT_TYPE' => 'application/json',
+            'HTTP_X_ADMIN_PIN' => self::PIN['X-Admin-Pin'], 'CONTENT_TYPE' => 'application/json',
         ], '{rusak')->assertUnprocessable();
     }
 
     public function test_teks_berisi_simbol_disimpan_apa_adanya(): void
     {
         $text = "Jum'at <b>\"x\"</b> 🚀 '); DROP TABLE projects;--";
-        $id = $this->postJson('/api/projects', $this->input(['title' => $text, 'summary' => $text]), $this->nim())
+        $id = $this->postJson('/api/projects', $this->input(['title' => $text, 'summary' => $text]), self::PIN)
             ->assertCreated()->json('data.id');
 
         $this->getJson("/api/projects/{$id}")->assertJsonPath('data.title', $text)->assertJsonPath('data.summary', $text);
@@ -191,14 +187,14 @@ class PortfolioApiTest extends TestCase
         $this->postJson('/api/projects', $this->input([
             'memberIds' => ['farhan'],
             'contributions' => ['rayhan' => ['role' => 'X', 'tasks' => ['Y']]],
-        ]), $this->nim())->assertCreated()->assertJsonPath('data.contributions', ['farhan' => ['role' => '', 'tasks' => []]]);
+        ]), self::PIN)->assertCreated()->assertJsonPath('data.contributions', ['farhan' => ['role' => '', 'tasks' => []]]);
     }
 
     public function test_judul_panjang_yang_sama_tetap_unik(): void
     {
         $title = str_repeat('panjang sekali ', 9);
         foreach (range(1, 3) as $_) {
-            $ids[] = $this->postJson('/api/projects', $this->input(['title' => $title]), $this->nim())->assertCreated()->json('data.id');
+            $ids[] = $this->postJson('/api/projects', $this->input(['title' => $title]), self::PIN)->assertCreated()->json('data.id');
         }
         $this->assertCount(3, array_unique($ids));
     }
@@ -213,6 +209,6 @@ class PortfolioApiTest extends TestCase
     {
         Project::query()->delete();
         $this->getJson('/api/projects')->assertOk()->assertExactJson(['data' => []]);
-        $this->postJson('/api/projects', $this->input(), $this->nim())->assertCreated();
+        $this->postJson('/api/projects', $this->input(), self::PIN)->assertCreated();
     }
 }

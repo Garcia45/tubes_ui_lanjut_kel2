@@ -116,17 +116,17 @@ async function fetchPortfolioData({ simulateMode = 'normal', loadingDelayMs = 24
 }
 
 /** POST /api/projects. ID proyek dibuat oleh backend. */
-function createProject(project, nim) {
-  return send({ method: 'post', url: '/projects', data: project, headers: { 'X-Member-Nim': nim } })
+function createProject(project, pin) {
+  return send({ method: 'post', url: '/projects', data: project, headers: { 'X-Admin-Pin': pin } })
 }
 
 /** PUT /api/projects/:id */
-function updateProject(id, project, nim) {
+function updateProject(id, project, pin) {
   return send({
     method: 'put',
     url: `/projects/${encodeURIComponent(id)}`,
     data: project,
-    headers: { 'X-Member-Nim': nim }
+    headers: { 'X-Admin-Pin': pin }
   })
 }
 

@@ -14,8 +14,6 @@ import HomeView from '@/views/HomeView.vue'
 import MemberDetailView from '@/views/MemberDetailView.vue'
 
 const RAYHAN_NIM = '102042300187'
-const FARHAN_NIM = '102042300164'
-const INVALID_NIM = '999999999999'
 const VALID_PIN = 'pin-tes'
 const INVALID_PIN = '000000'
 
@@ -32,7 +30,7 @@ function makeRouter() {
   })
 }
 
-describe('CRUD Proyek dengan Verifikasi NIM 6 Anggota', () => {
+describe('CRUD Proyek dengan Verifikasi PIN', () => {
   let pinia
   let store
 
@@ -50,11 +48,14 @@ describe('CRUD Proyek dengan Verifikasi NIM 6 Anggota', () => {
       if (pin !== VALID_PIN) throw new Error('Kode PIN salah.')
     }
     const slug = (title) => title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
-    vi.spyOn(apiService, 'createProject').mockImplementation(async (project) => ({
-      ...project,
-      id: slug(project.title)
-    }))
-    vi.spyOn(apiService, 'updateProject').mockImplementation(async (id, project) => ({ ...project, id }))
+    vi.spyOn(apiService, 'createProject').mockImplementation(async (project, pin) => {
+      checkPin(pin)
+      return { ...project, id: slug(project.title) }
+    })
+    vi.spyOn(apiService, 'updateProject').mockImplementation(async (id, project, pin) => {
+      checkPin(pin)
+      return { ...project, id }
+    })
     vi.spyOn(apiService, 'deleteProject').mockImplementation(async (_id, pin) => checkPin(pin))
     vi.spyOn(apiService, 'resetProjects').mockImplementation(async (pin) => {
       checkPin(pin)
@@ -62,7 +63,7 @@ describe('CRUD Proyek dengan Verifikasi NIM 6 Anggota', () => {
     })
   })
 
-  it('menolak Create jika NIM tidak valid, dan menolak Delete/Reset jika PIN salah', async () => {
+  it('menolak Create, Update, Delete, dan Reset jika PIN salah, termasuk jika diisi NIM', async () => {
     const initialCount = store.projects.length
 
     await expect(
@@ -70,13 +71,16 @@ describe('CRUD Proyek dengan Verifikasi NIM 6 Anggota', () => {
         {
           title: 'Proyek Ilegal',
           category: 'Web App',
-          summary: 'Mencoba menambah tanpa NIM anggota Kelompok 2.',
+          summary: 'Mencoba menambah tanpa PIN yang benar.',
           techStack: ['Vue 3'],
           memberIds: ['rayhan']
         },
-        INVALID_NIM
+        RAYHAN_NIM
       )
-    ).rejects.toThrow('NIM tidak terdaftar')
+    ).rejects.toThrow('Kode PIN salah')
+    await expect(
+      store.updateProject(TEAM_PROJECTS[0].id, TEAM_PROJECTS[0], INVALID_PIN)
+    ).rejects.toThrow('Kode PIN salah')
 
     await expect(store.deleteProject(TEAM_PROJECTS[0].id, INVALID_PIN)).rejects.toThrow(
       'Kode PIN salah'
@@ -88,10 +92,10 @@ describe('CRUD Proyek dengan Verifikasi NIM 6 Anggota', () => {
     expect(store.projects).toHaveLength(initialCount)
   })
 
-  it('mengizinkan Create & Update dengan NIM anggota, serta Delete & Reset dengan PIN', async () => {
+  it('mengizinkan Create, Update, Delete, dan Reset dengan PIN', async () => {
     const initialCount = store.projects.length
 
-    // Create dengan NIM Rayhan
+    // Create dengan PIN
     const created = await store.addProject(
       {
         title: 'KantinKu — Sistem Pesan Kantin',
@@ -106,15 +110,15 @@ describe('CRUD Proyek dengan Verifikasi NIM 6 Anggota', () => {
         },
         repoUrl: 'https://github.com/Garcia45/kantinku'
       },
-      RAYHAN_NIM
+      VALID_PIN
     )
 
     expect(created.id).toBe('kantinku-sistem-pesan-kantin')
     expect(store.projects).toHaveLength(initialCount + 1)
-    expect(store.toast.message).toContain('Muhammad Rayhan Garcia Lubis')
-    expect(apiService.createProject.mock.calls[0][1]).toBe(RAYHAN_NIM)
+    expect(store.toast.message).toContain('berhasil ditambahkan')
+    expect(apiService.createProject.mock.calls[0][1]).toBe(VALID_PIN)
 
-    // Update dengan NIM Farhan
+    // Update dengan PIN
     const updated = await store.updateProject(
       created.id,
       {
@@ -122,10 +126,10 @@ describe('CRUD Proyek dengan Verifikasi NIM 6 Anggota', () => {
         title: 'KantinKu v2 — Sistem Pesan Kantin',
         summary: 'Versi terbaru dengan pembayaran QRIS dan pelacakan status dapur.'
       },
-      FARHAN_NIM
+      VALID_PIN
     )
     expect(updated.title).toBe('KantinKu v2 — Sistem Pesan Kantin')
-    expect(store.toast.message).toContain('Farhan')
+    expect(store.toast.message).toContain('berhasil disimpan')
 
     // Delete dengan PIN
     expect(await store.deleteProject(created.id, VALID_PIN)).toBe(true)
@@ -157,14 +161,14 @@ describe('CRUD Proyek dengan Verifikasi NIM 6 Anggota', () => {
     )
   })
 
-  it('meminta verifikasi NIM setelah selesai Create, Edit, dan Delete di halaman /kelola', async () => {
+  it('meminta PIN setelah selesai Create, Edit, dan Delete di halaman /kelola', async () => {
     const router = makeRouter()
     await router.push('/kelola')
     await router.isReady()
 
     const wrapper = mount(ManageProjectsView, { global: { plugins: [pinia, router] } })
 
-    // 1. Isi form Create lalu submit -> muncul panel verifikasi NIM
+    // 1. Isi form Create lalu submit -> muncul panel verifikasi PIN
     await wrapper.get('[data-testid="open-create-btn"]').trigger('click')
     await flushPromises()
     await wrapper.get('#project-title').setValue('SIAKAD Mini — Portal Akademik')
@@ -174,55 +178,52 @@ describe('CRUD Proyek dengan Verifikasi NIM 6 Anggota', () => {
     await wrapper.get('[data-testid="project-form"]').trigger('submit')
     await flushPromises()
 
-    expect(wrapper.find('[data-testid="nim-verify-panel"]').exists()).toBe(true)
+    expect(wrapper.find('[data-testid="pin-verify-panel"]').exists()).toBe(true)
 
-    // Coba NIM salah -> ditolak & proyek belum ditambahkan
-    await wrapper.get('[data-testid="nim-verify-input"]').setValue(INVALID_NIM)
-    await wrapper.get('[data-testid="nim-verify-panel"] form').trigger('submit')
+    // Coba PIN salah -> ditolak & proyek belum ditambahkan
+    await wrapper.get('[data-testid="pin-verify-input"]').setValue(INVALID_PIN)
+    await wrapper.get('[data-testid="pin-verify-panel"] form').trigger('submit')
     await flushPromises()
-    expect(wrapper.get('[data-testid="nim-verify-error"]').text()).toContain('tidak terdaftar')
+    expect(wrapper.get('[data-testid="pin-verify-error"]').text()).toContain('Kode PIN salah')
 
     const createdId = 'siakad-mini-portal-akademik'
     expect(store.getProjectById(createdId)).toBeNull()
 
-    // Masukkan NIM Rayhan yang valid -> pratinjau nama muncul & proyek tersimpan
-    await wrapper.get('[data-testid="nim-verify-input"]').setValue(RAYHAN_NIM)
-    expect(wrapper.get('[data-testid="nim-matched-member"]').text()).toContain(
-      'Muhammad Rayhan Garcia Lubis'
-    )
-    await wrapper.get('[data-testid="nim-verify-panel"] form').trigger('submit')
+    // Masukkan PIN yang benar -> proyek tersimpan
+    await wrapper.get('[data-testid="pin-verify-input"]').setValue(VALID_PIN)
+    await wrapper.get('[data-testid="pin-verify-panel"] form').trigger('submit')
     await flushPromises()
     expect(wrapper.find(`[data-testid="manage-row-${createdId}"]`).exists()).toBe(true)
 
-    // 2. Edit proyek lalu konfirmasi dengan NIM Farhan
+    // 2. Edit proyek lalu konfirmasi dengan PIN
     await wrapper.get(`[data-testid="edit-btn-${createdId}"]`).trigger('click')
     await flushPromises()
     await wrapper.get('#project-title').setValue('SIAKAD Mini — Portal Akademik SI')
     await wrapper.get('[data-testid="project-form"]').trigger('submit')
     await flushPromises()
-    await wrapper.get('[data-testid="nim-verify-input"]').setValue(FARHAN_NIM)
-    await wrapper.get('[data-testid="nim-verify-panel"] form').trigger('submit')
+    await wrapper.get('[data-testid="pin-verify-input"]').setValue(VALID_PIN)
+    await wrapper.get('[data-testid="pin-verify-panel"] form').trigger('submit')
     await flushPromises()
     expect(store.getProjectById(createdId).title).toBe('SIAKAD Mini — Portal Akademik SI')
 
     // 3. Delete proyek -> tolak PIN salah, lalu konfirmasi dengan PIN yang benar
     await wrapper.get(`[data-testid="delete-btn-${createdId}"]`).trigger('click')
     await flushPromises()
-    await wrapper.get('[data-testid="nim-verify-input"]').setValue(INVALID_PIN)
-    await wrapper.get('[data-testid="nim-verify-panel"] form').trigger('submit')
+    await wrapper.get('[data-testid="pin-verify-input"]').setValue(INVALID_PIN)
+    await wrapper.get('[data-testid="pin-verify-panel"] form').trigger('submit')
     await flushPromises()
-    expect(wrapper.get('[data-testid="nim-verify-error"]').text()).toContain('Kode PIN salah')
+    expect(wrapper.get('[data-testid="pin-verify-error"]').text()).toContain('Kode PIN salah')
     expect(wrapper.find(`[data-testid="manage-row-${createdId}"]`).exists()).toBe(true)
 
-    await wrapper.get('[data-testid="nim-verify-input"]').setValue(VALID_PIN)
-    await wrapper.get('[data-testid="nim-verify-panel"] form').trigger('submit')
+    await wrapper.get('[data-testid="pin-verify-input"]').setValue(VALID_PIN)
+    await wrapper.get('[data-testid="pin-verify-panel"] form').trigger('submit')
     await flushPromises()
     expect(wrapper.find(`[data-testid="manage-row-${createdId}"]`).exists()).toBe(false)
   })
 
   it('mempertahankan alur sistem saat proyek diedit lewat form', async () => {
     const target = store.getProjectById('hrms-antara')
-    await store.updateProject(target.id, { ...target, flow: undefined, title: 'HRMS Baru' }, RAYHAN_NIM)
+    await store.updateProject(target.id, { ...target, flow: undefined, title: 'HRMS Baru' }, VALID_PIN)
     expect(store.getProjectById('hrms-antara').flow).toEqual(target.flow)
   })
 
@@ -239,11 +240,11 @@ describe('CRUD Proyek dengan Verifikasi NIM 6 Anggota', () => {
     await wrapper.get('[data-testid="member-toggle-rayhan"]').trigger('click')
     await wrapper.get('[data-testid="project-form"]').trigger('submit')
     await flushPromises()
-    await wrapper.get('[data-testid="nim-verify-input"]').setValue(RAYHAN_NIM)
-    await wrapper.get('[data-testid="nim-verify-panel"] form').trigger('submit')
+    await wrapper.get('[data-testid="pin-verify-input"]').setValue(VALID_PIN)
+    await wrapper.get('[data-testid="pin-verify-panel"] form').trigger('submit')
     await flushPromises()
 
-    expect(wrapper.get('[data-testid="nim-verify-error"]').text()).toContain('Backend tidak terhubung')
+    expect(wrapper.get('[data-testid="pin-verify-error"]').text()).toContain('Backend tidak terhubung')
     expect(wrapper.get('#project-title').element.value).toBe('Proyek Gagal')
     expect(store.projects).toHaveLength(count)
     expect(store.toast.type).toBe('error')
@@ -253,7 +254,7 @@ describe('CRUD Proyek dengan Verifikasi NIM 6 Anggota', () => {
   it('menolak edit dari data bawaan supaya data di database tidak tertimpa', async () => {
     store.apiMeta.source = 'Data bawaan'
     const target = store.projects[0]
-    await expect(store.updateProject(target.id, target, RAYHAN_NIM)).rejects.toThrow('muat ulang')
+    await expect(store.updateProject(target.id, target, VALID_PIN)).rejects.toThrow('muat ulang')
     expect(apiService.updateProject).not.toHaveBeenCalled()
   })
 
@@ -297,7 +298,7 @@ describe('CRUD Proyek dengan Verifikasi NIM 6 Anggota', () => {
     await store.fetchPortfolioData({ simulateMode: 'error' })
 
     const target = store.projects[0]
-    await expect(store.updateProject(target.id, target, RAYHAN_NIM)).rejects.toThrow('muat ulang')
+    await expect(store.updateProject(target.id, target, VALID_PIN)).rejects.toThrow('muat ulang')
     expect(apiService.updateProject).not.toHaveBeenCalled()
   })
 
@@ -321,8 +322,8 @@ describe('CRUD Proyek dengan Verifikasi NIM 6 Anggota', () => {
     const wrapper = mount(ManageProjectsView, { global: { plugins: [pinia, router] } })
     await wrapper.get('[data-testid="project-form"]').trigger('submit')
     await flushPromises()
-    await wrapper.get('[data-testid="nim-verify-input"]').setValue(RAYHAN_NIM)
-    const form = wrapper.get('[data-testid="nim-verify-panel"] form')
+    await wrapper.get('[data-testid="pin-verify-input"]').setValue(VALID_PIN)
+    const form = wrapper.get('[data-testid="pin-verify-panel"] form')
     form.element.dispatchEvent(new Event('submit'))
     form.element.dispatchEvent(new Event('submit'))
     await flushPromises()

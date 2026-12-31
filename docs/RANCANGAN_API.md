@@ -56,16 +56,16 @@ Satu proyek bisa dikerjakan banyak anggota, dan satu anggota bisa punya banyak p
 | `GET /api/members` | Semua anggota | - |
 | `GET /api/projects` | Semua proyek | - |
 | `GET /api/projects/{id}` | Satu proyek | - |
-| `POST /api/projects` | Tambah proyek | NIM |
-| `PUT /api/projects/{id}` | Ubah proyek | NIM |
+| `POST /api/projects` | Tambah proyek | PIN |
+| `PUT /api/projects/{id}` | Ubah proyek | PIN |
 | `DELETE /api/projects/{id}` | Hapus proyek | PIN |
 | `POST /api/projects/reset` | Kembalikan ke data awal | PIN |
 
 - Hasil: `{ "data": ... }`, dengan nama isian yang sama seperti di frontend (`techStack`, `memberIds`, dan seterusnya).
-- Status: 200, 201 saat menambah, 403 kalau NIM atau PIN salah, 404 kalau tidak ada, dan 422 kalau isian tidak valid. Semua error berbentuk JSON.
-- NIM dikirim lewat header `X-Member-Nim`, PIN lewat `X-Admin-Pin`. Keduanya diperiksa Laravel, bukan hanya oleh tampilan.
+- Status: 200, 201 saat menambah, 403 kalau PIN salah, 404 kalau tidak ada, dan 422 kalau isian tidak valid. Semua error berbentuk JSON.
+- PIN dikirim lewat header `X-Admin-Pin` dan diperiksa Laravel, bukan oleh tampilan.
 - PIN baru disimpan di `backend/.env` yang tidak masuk Git. PIN lama dihapus dari frontend.
-- Ini cukup untuk demo di laptop. NIM tampil di situs, jadi bukan pengaman untuk situs yang di-deploy.
+- Satu PIN dipakai bersama. Ini cukup untuk demo di laptop, tetapi situs yang di-deploy perlu login.
 
 ## Bagian backend
 
@@ -76,7 +76,7 @@ Semua ada di folder `backend/`:
 - Form Request: memeriksa isian. Aturannya mengikuti `ProjectForm.vue`.
 - API Resource: mengubah data database menjadi bentuk JSON untuk frontend.
 - Model `Member` dan `Project`, migration, serta seeder.
-- Middleware untuk memeriksa NIM dan PIN.
+- Middleware untuk memeriksa PIN.
 
 Menyimpan proyek beserta anggotanya, dan reset, dilakukan dalam satu transaksi supaya tidak tersimpan setengah.
 
@@ -96,7 +96,7 @@ Setiap kali dipakai: `php artisan serve` di `backend/`, dan `npm run dev` di `fr
 
 ## Pengujian
 
-- Laravel: semua endpoint, NIM dan PIN salah, isian tidak valid, data tidak ada, dan reset. Memakai database sementara di memori supaya data asli tidak tersentuh.
+- Laravel: semua endpoint, PIN salah, isian tidak valid, data tidak ada, dan reset. Memakai database sementara di memori supaya data asli tidak tersentuh.
 - Frontend: data dari API, API mati, dan penyimpanan gagal. Tes CRUD yang memeriksa `localStorage` dan PIN lama disesuaikan.
 - Dicoba langsung di browser: tambah, ubah, dan hapus proyek, lalu muat ulang halaman.
 - Seluruh tes dan `npm run build` tetap lolos.

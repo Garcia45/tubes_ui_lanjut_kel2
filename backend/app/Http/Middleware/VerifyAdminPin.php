@@ -18,7 +18,7 @@ class VerifyAdminPin
 
         if (! hash_equals($pin, trim((string) $request->header('X-Admin-Pin')))) {
             return response()->json(
-                ['message' => 'Kode PIN salah. Masukkan PIN yang benar untuk menghapus atau mereset data.'],
+                ['message' => 'Kode PIN salah. Masukkan PIN yang benar untuk mengubah data.'],
                 403
             );
         }

@@ -95,8 +95,8 @@ Web ada di `http://localhost:5173`, dan API di `http://localhost:8000/api/projec
 | `GET /api/members` | Semua anggota | - |
 | `GET /api/projects` | Semua proyek | - |
 | `GET /api/projects/{id}` | Satu proyek | - |
-| `POST /api/projects` | Tambah proyek | `X-Member-Nim` |
-| `PUT /api/projects/{id}` | Ubah proyek | `X-Member-Nim` |
+| `POST /api/projects` | Tambah proyek | `X-Admin-Pin` |
+| `PUT /api/projects/{id}` | Ubah proyek | `X-Admin-Pin` |
 | `DELETE /api/projects/{id}` | Hapus proyek | `X-Admin-Pin` |
 | `POST /api/projects/reset` | Kembalikan ke data awal | `X-Admin-Pin` |
 

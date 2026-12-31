@@ -133,14 +133,6 @@ export const usePortfolioStore = defineStore('portfolio', {
       return (id) => state.members.find((member) => member.id === id) || null
     },
 
-    getMemberByNim(state) {
-      return (nim) => {
-        const cleaned = String(nim ?? '').trim()
-        if (!cleaned) return null
-        return state.members.find((member) => member.nim === cleaned) || null
-      }
-    },
-
     getProjectById(state) {
       return (id) => state.projects.find((project) => project.id === id) || null
     },
@@ -211,16 +203,6 @@ export const usePortfolioStore = defineStore('portfolio', {
       return true
     },
 
-    verifyMemberNim(nim) {
-      const member = this.getMemberByNim(nim)
-      if (!member) {
-        const message = 'NIM tidak terdaftar sebagai anggota Kelompok 2 (SI-23-02).'
-        this.showToast(message, 'error')
-        throw new Error(message)
-      }
-      return member
-    },
-
     /**
      * Menjalankan perubahan data lewat API. Data di layar baru berubah setelah API menyimpannya.
      * Kalau gagal, pesannya ditampilkan dan dilempar lagi supaya form tetap terbuka.
@@ -237,18 +219,16 @@ export const usePortfolioStore = defineStore('portfolio', {
       }
     },
 
-    async addProject(payload, verifierNim) {
-      const author = this.verifyMemberNim(verifierNim)
+    async addProject(payload, pin) {
       const project = await this.mutate(() =>
-        apiService.createProject(normalizeProjectPayload(payload), author.nim)
+        apiService.createProject(normalizeProjectPayload(payload), pin)
       )
       this.projects = [project, ...this.projects]
-      this.showToast(`Proyek "${project.title}" berhasil ditambahkan oleh ${author.name}.`, 'success')
+      this.showToast(`Proyek "${project.title}" berhasil ditambahkan.`, 'success')
       return project
     },
 
-    async updateProject(id, payload, verifierNim) {
-      const author = this.verifyMemberNim(verifierNim)
+    async updateProject(id, payload, pin) {
       const existing = this.getProjectById(id)
       if (!existing) {
         this.showToast('Proyek tidak ditemukan.', 'error')
@@ -260,10 +240,10 @@ export const usePortfolioStore = defineStore('portfolio', {
         if (this.apiMeta.source === LOCAL_SOURCE) {
           throw new Error('Data belum diambil dari API. Jalankan backend, lalu muat ulang halaman sebelum mengubah proyek.')
         }
-        return apiService.updateProject(id, normalizeProjectPayload(payload, existing), author.nim)
+        return apiService.updateProject(id, normalizeProjectPayload(payload, existing), pin)
       })
       this.projects = this.projects.map((item) => (item.id === id ? project : item))
-      this.showToast(`Perubahan pada "${project.title}" disimpan oleh ${author.name}.`, 'success')
+      this.showToast(`Perubahan pada "${project.title}" berhasil disimpan.`, 'success')
       return project
     },
 
