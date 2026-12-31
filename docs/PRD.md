@@ -6,9 +6,9 @@
 | **Nama Produk** | SI-23-02 Collective — Team Portfolio & Project Showcase |
 | **Kelompok / Kelas** | Kelompok 2 — Kelas SI-23-02 |
 | **Program Studi** | S1 Sistem Informasi |
-| **Tech Stack Utama** | Vue 3 (`<script setup>`), Vite, Tailwind CSS, Pinia, Vue Router, Axios, Vitest |
+| **Tech Stack Utama** | Vue 3 (`<script setup>`), Vite, Tailwind CSS, Pinia, Vue Router, Axios, Vitest, Laravel 12, SQLite |
 | **Repositori GitHub** | `https://github.com/Garcia45/tubes_ui_lanjut_kel2` |
-| **Status** | Build produksi berhasil · 87/87 tes lulus (23 Desember 2026) |
+| **Status** | Build produksi berhasil · 153/153 tes lulus (31 Desember 2026) |
 
 ---
 
@@ -48,7 +48,7 @@
 ## 3. UI Design & Prinsip Desain
 
 ### 3.1 Sistem Desain (Design System)
-Aturan lengkapnya ada di [`DESIGN.md`](../DESIGN.md).
+Aturan lengkapnya ada di [`DESIGN.md`](DESIGN.md).
 
 - **Ide utama:** Sistem Informasi mengurus ke mana data mengalir, jadi setiap proyek diwakili alur datanya sendiri. Beranda dibuka seperti layar pilih karakter di game.
 - **Tipografi:** Satu keluarga huruf. `Sofia Sans Extra Condensed` untuk nama, judul, dan kata pada alur. `Sofia Sans` untuk teks yang dibaca sebagai kalimat.
@@ -92,93 +92,51 @@ Aturan lengkapnya ada di [`DESIGN.md`](../DESIGN.md).
 
 ```text
 tubes_ui_lanjut_kel2/
-├── docs/
-│   ├── PANDUAN_BELAJAR.md
-│   ├── PITCH_DECK_OUTLINE.md
-│   └── PRD.md
-├── public/
-│   ├── foto/                  # Foto anggota
-│   ├── favicon.svg
-│   └── pratinjau.png          # Gambar saat tautan dibagikan
-├── src/
-│   ├── assets/
-│   │   ├── main.css
-│   │   └── motion.css
-│   ├── components/
-│   │   ├── common/
-│   │   │   ├── BackButton.vue
-│   │   │   ├── BaseButton.vue
-│   │   │   ├── EmptyState.vue
-│   │   │   ├── ErrorState.vue
-│   │   │   ├── FlowDiagram.vue
-│   │   │   ├── MemberFigure.vue
-│   │   │   ├── SkeletonCard.vue
-│   │   │   ├── SocialLink.vue
-│   │   │   └── ToastNotification.vue
-│   │   ├── features/
-│   │   │   ├── MemberCard.vue
-│   │   │   ├── MemberPicker.vue
-│   │   │   ├── ProjectCard.vue
-│   │   │   ├── ProjectFilterBar.vue
-│   │   │   └── ProjectRow.vue
-│   │   └── layout/
-│   │       ├── AppFooter.vue
-│   │       └── AppNavbar.vue
-│   ├── data/
-│   │   ├── projectsData.js
-│   │   └── teamData.js
-│   ├── router/
-│   │   └── index.js
-│   ├── services/
-│   │   └── apiService.js
-│   ├── stores/
-│   │   └── usePortfolioStore.js
-│   ├── utils/
-│   │   ├── motion.js
-│   │   ├── portfolio.js
-│   │   └── scroll.js
-│   ├── views/
-│   │   ├── HomeView.vue
-│   │   ├── MemberDetailView.vue
-│   │   ├── NotFoundView.vue
-│   │   ├── ProjectDetailView.vue
-│   │   └── ProjectsView.vue
-│   ├── App.vue
-│   └── main.js
-├── tests/
-│   ├── BaseButton.spec.js
-│   ├── data.spec.js
-│   ├── MemberCard.spec.js
-│   ├── motion.spec.js
-│   ├── portfolioStore.spec.js
-│   ├── scroll.spec.js
-│   └── views.spec.js
-├── DESIGN.md
-├── index.html
-├── package.json
-├── postcss.config.js
-├── tailwind.config.js
-├── vercel.json                # Alamat seperti /proyek tetap terbuka saat di-refresh
-└── vite.config.js
+├── frontend/                      # Tampilan web (Vue + Vite)
+│   ├── public/                    # Foto anggota, favicon, gambar pratinjau tautan
+│   ├── scripts/exportData.js      # Menyalin data awal ke backend
+│   ├── src/
+│   │   ├── assets/                # main.css dan motion.css
+│   │   ├── components/
+│   │   │   ├── common/            # Tombol, skeleton, error, toast, dan sejenisnya
+│   │   │   ├── features/          # Kartu anggota, kartu proyek, filter, dan form proyek
+│   │   │   └── layout/            # Navbar dan footer
+│   │   ├── data/                  # Data awal anggota dan proyek
+│   │   ├── router/                # Alamat halaman
+│   │   ├── services/              # apiService.js, penghubung ke API
+│   │   ├── stores/                # usePortfolioStore.js (Pinia)
+│   │   ├── utils/
+│   │   ├── views/                 # Halaman
+│   │   ├── App.vue
+│   │   └── main.js
+│   ├── tests/                     # Tes Vitest
+│   └── vercel.json                # Alamat seperti /proyek tetap terbuka saat di-refresh
+├── backend/                       # API Laravel
+│   ├── app/                       # Controller, model, pemeriksa isian, NIM, dan PIN
+│   ├── database/                  # Tabel, data awal, dan berkas SQLite
+│   ├── routes/api.php             # Daftar alamat API
+│   └── tests/                     # Tes PHPUnit
+├── docs/                          # PRD, pitch deck, panduan belajar, dan aturan desain
+└── README.md
 ```
 
 ### 4.2 Daftar Reusable & Feature Components
 
 | Komponen | Lokasi | Props Utama | Emits / Peran |
 | :--- | :--- | :--- | :--- |
-| `BaseButton` | `src/components/common/` | `variant` (`'primary' \| 'text'`), `isLoading`, `disabled`, `type` | `click` — Tombol standar dengan spinner loading & state disable |
-| `FlowDiagram` | `src/components/common/` | `shape` (`'stairs' \| 'line' \| 'box' \| 'split'`), `steps`, `source` | Gambar alur sistem tiap proyek |
-| `MemberFigure` | `src/components/common/` | `member` | Foto anggota, atau siluet selama fotonya kosong |
-| `SocialLink` | `src/components/common/` | `type` (`'github' \| 'linkedin' \| 'email' \| 'instagram'`), `member` | Tautan kontak berlogo |
-| `SkeletonCard` | `src/components/common/` | `variant` (`'members' \| 'rows' \| 'page'`) | Placeholder saat data dimuat |
-| `ErrorState` | `src/components/common/` | `title`, `message`, `retryLabel` | `retry` — Tampilan error + aksi pemulihan |
-| `EmptyState` | `src/components/common/` | `title`, `description`, `actionLabel` | `reset` — Tampilan saat hasil pencarian/filter kosong |
-| `ToastNotification` | `src/components/common/` | `show`, `message`, `type` | `close` — Notifikasi di sudut layar |
-| `MemberCard` | `src/components/features/` | `member`, `isSelected`, `isIdle` | `select` — Kotak foto dan nama satu anggota |
-| `MemberPicker` | `src/components/features/` | `members`, `selectedId` | `change` — Baris enam anggota, bisa dipilih dengan mouse atau keyboard |
-| `ProjectRow` | `src/components/features/` | `project`, `note` | Baris proyek di Beranda dan halaman profil |
-| `ProjectCard` | `src/components/features/` | `project`, `contributors` | Bidang proyek beserta alurnya di halaman Proyek |
-| `ProjectFilterBar` | `src/components/features/` | `searchQuery`, `selectedCategory`, `selectedMemberId`, `categories`, `members`, `resultCount`, `totalCount` | `update:*` — Pencarian & filter katalog proyek |
+| `BaseButton` | `frontend/src/components/common/` | `variant` (`'primary' \| 'text'`), `isLoading`, `disabled`, `type` | `click` — Tombol standar dengan spinner loading & state disable |
+| `FlowDiagram` | `frontend/src/components/common/` | `shape` (`'stairs' \| 'line' \| 'box' \| 'split'`), `steps`, `source` | Gambar alur sistem tiap proyek |
+| `MemberFigure` | `frontend/src/components/common/` | `member` | Foto anggota, atau siluet selama fotonya kosong |
+| `SocialLink` | `frontend/src/components/common/` | `type` (`'github' \| 'linkedin' \| 'email' \| 'instagram'`), `member` | Tautan kontak berlogo |
+| `SkeletonCard` | `frontend/src/components/common/` | `variant` (`'members' \| 'rows' \| 'page'`) | Placeholder saat data dimuat |
+| `ErrorState` | `frontend/src/components/common/` | `title`, `message`, `retryLabel` | `retry` — Tampilan error + aksi pemulihan |
+| `EmptyState` | `frontend/src/components/common/` | `title`, `description`, `actionLabel` | `reset` — Tampilan saat hasil pencarian/filter kosong |
+| `ToastNotification` | `frontend/src/components/common/` | `show`, `message`, `type` | `close` — Notifikasi di sudut layar |
+| `MemberCard` | `frontend/src/components/features/` | `member`, `isSelected`, `isIdle` | `select` — Kotak foto dan nama satu anggota |
+| `MemberPicker` | `frontend/src/components/features/` | `members`, `selectedId` | `change` — Baris enam anggota, bisa dipilih dengan mouse atau keyboard |
+| `ProjectRow` | `frontend/src/components/features/` | `project`, `note` | Baris proyek di Beranda dan halaman profil |
+| `ProjectCard` | `frontend/src/components/features/` | `project`, `contributors` | Bidang proyek beserta alurnya di halaman Proyek |
+| `ProjectFilterBar` | `frontend/src/components/features/` | `searchQuery`, `selectedCategory`, `selectedMemberId`, `categories`, `members`, `resultCount`, `totalCount` | `update:*` — Pencarian & filter katalog proyek |
 
 ---
 
@@ -213,7 +171,7 @@ flowchart TD
     A -- "Alamat tidak valid" --> T["/:pathMatch(.*)* (NotFoundView 404)"]
 ```
 
-### 5.2 Manajemen State Global dengan Pinia (`src/stores/usePortfolioStore.js`)
+### 5.2 Manajemen State Global dengan Pinia (`frontend/src/stores/usePortfolioStore.js`)
 
 | Kategori | Nama Properti / Method | Fungsi |
 | :--- | :--- | :--- |
@@ -233,25 +191,35 @@ flowchart TD
 
 ## 6. API Integration & Data
 
-### 6.1 Tabel Endpoint (`src/services/apiService.js`)
+### 6.1 Tabel Endpoint (`backend/routes/api.php`)
 
-| Operasi | Method & Endpoint | Timeout | Kegunaan |
-| :--- | :--- | :---: | :--- |
-| Sinkronisasi Data Portofolio | `GET https://jsonplaceholder.typicode.com/posts?_limit=6` | `3000 ms` | Menjalankan request-response HTTP nyata, mengukur latency, lalu menyajikannya bersama data 6 anggota dan proyek dari `src/data/` |
+API dibuat sendiri dengan Laravel, dan datanya disimpan di SQLite.
+
+| Method & Endpoint | Fungsi | Verifikasi |
+| :--- | :--- | :--- |
+| `GET /api/members` | Semua anggota | - |
+| `GET /api/projects` | Semua proyek | - |
+| `GET /api/projects/{id}` | Satu proyek | - |
+| `POST /api/projects` | Tambah proyek | NIM (`X-Member-Nim`) |
+| `PUT /api/projects/{id}` | Ubah proyek | NIM (`X-Member-Nim`) |
+| `DELETE /api/projects/{id}` | Hapus proyek | PIN (`X-Admin-Pin`) |
+| `POST /api/projects/reset` | Kembalikan ke data awal | PIN (`X-Admin-Pin`) |
+
+Batas waktu tiap permintaan 10 detik. PIN disimpan di `backend/.env`.
 
 ### 6.2 Contoh Hasil `fetchPortfolioData()`
 
 ```json
 {
-  "members": ["... 6 anggota dari teamData.js"],
-  "projects": ["... seluruh proyek dari projectsData.js"],
+  "members": ["... 6 anggota dari API"],
+  "projects": ["... seluruh proyek dari API"],
   "meta": {
     "status": "synced",
     "httpStatus": 200,
-    "remoteRecordsCount": 6,
-    "source": "JSONPlaceholder Public API + Curated SI-23-02 Dataset",
+    "remoteRecordsCount": 27,
+    "source": "API Laravel",
     "latencyMs": 240,
-    "syncedAt": "2026-12-23T03:50:00.000Z"
+    "syncedAt": "2026-12-31T03:50:00.000Z"
   }
 }
 ```
@@ -261,7 +229,7 @@ Nilai `latencyMs` dan `syncedAt` di atas hanya contoh.
 ### 6.3 Penanganan Loading, Error & Fitur Demo Presentasi
 - **Tanpa Menunggu:** Data anggota dan proyek langsung tampil saat halaman dibuka. API dipanggil di belakang layar, dan statusnya terlihat di footer.
 - **Loading State:** `SkeletonCard` seukuran isi aslinya tampil saat simulasi loading, supaya halaman tidak bergeser.
-- **Data Lokal:** Jika API publik tidak bisa dihubungi, data anggota dan proyek tetap tampil dan footer menulis `API: Data lokal`.
+- **Data Lokal:** Jika API tidak bisa dihubungi, data bawaan tetap tampil dan footer menulis `API: Data lokal`. Perubahan ditolak dengan pesan gagal, dan isian form tidak hilang.
 - **Error Handling:** Jika pengambilan data gagal atau simulasi error aktif, aplikasi menampilkan `ErrorState` dengan pesan yang jelas dan tombol **Coba Lagi** (`retry`).
 - **Panel Demo Presentasi di Footer (`AppFooter.vue`):** Terdapat tombol kecil **"Simulasi Loading / Error API"** di sudut kanan bawah footer. Saat presentasi kelas, presenter dapat langsung memicu:
   1. *Simulasi Loading (`SkeletonCard`)* selama 3 detik.
@@ -273,22 +241,25 @@ Nilai `latencyMs` dan `syncedAt` di atas hanya contoh.
 ## 7. Testing & Hasil Pengujian
 
 ### 7.1 Strategi Pengujian
-Pengujian otomatis dilakukan pada tingkat komponen, halaman, dan logika store menggunakan **Vitest** + **@vue/test-utils** dengan environment **jsdom**. Perintah eksekusi: `npm run test`.
+Pengujian otomatis dilakukan pada tingkat komponen, halaman, dan logika store menggunakan **Vitest** + **@vue/test-utils** dengan environment **jsdom**. Perintah eksekusi: `npm run test`. API diuji dengan **PHPUnit** lewat `php artisan test`, memakai database sementara di memori.
 
 ### 7.2 Hasil Pengujian
 
-*Dijalankan 23 Desember 2026 dengan `vitest run`: **8 file tes lulus (8/8), 87 tes lulus (87/87)**. Jumlahnya bertambah sendiri saat ada proyek baru, karena data dan halaman detail tiap proyek ikut dites.*
+*Dijalankan 31 Desember 2026 dengan `npm run test` dan `php artisan test`: **11 file tes lulus (11/11), 153 tes lulus (153/153)**. Jumlahnya bertambah sendiri saat ada proyek baru, karena data dan halaman detail tiap proyek ikut dites.*
 
 | File Tes | Jumlah | Yang Diuji | Hasil |
 | :--- | :-: | :--- | :-: |
-| `tests/BaseButton.spec.js` | 4 | Teks dan variant, tombol nonaktif, spinner dan `aria-busy` saat loading, event `click` | **PASS** |
-| `tests/BackButton.spec.js` | 2 | Tombol Kembali ke halaman sebelumnya, atau ke halaman induk saat dibuka langsung dari tautan | **PASS** |
-| `tests/data.spec.js` | 18 | ID, NIM, tautan, foto, kategori, dan alur, supaya salah ketik ketahuan sebelum sampai ke situs | **PASS** |
-| `tests/MemberCard.spec.js` | 9 | Nama, foto dan siluet, event `select`, kelengkapan NIM dan role 6 anggota, lima anggota lain menjadi abu-abu saat satu dipilih, Escape dan tombol panah | **PASS** |
-| `tests/portfolioStore.spec.js` | 10 | Pengambilan data, tampil tanpa menunggu API, error state, filter kategori/pencarian/anggota, reset filter, Dark Mode di `localStorage`, selalu mulai dari Light Mode, browser yang memblokir `localStorage`, simulasi yang ditekan bertumpuk | **PASS** |
-| `tests/motion.spec.js` | 3 | Pindah halaman di browser tanpa View Transitions, dan gerak yang mati saat perangkat meminta gerakan dikurangi | **PASS** |
-| `tests/scroll.spec.js` | 4 | Posisi halaman tetap saat refresh, menu dan tautan Kontak tetap membuka bagiannya, penyimpanan browser yang diblokir | **PASS** |
-| `tests/views.spec.js` | 37 | Beranda, pilihan anggota, pencarian dan Reset Filter, detail setiap proyek, proyek kelompok, judul tab, tautan kontak, halaman yang tidak ditemukan | **PASS** |
+| `frontend/tests/BaseButton.spec.js` | 4 | Teks dan variant, tombol nonaktif, spinner dan `aria-busy` saat loading, event `click` | **PASS** |
+| `frontend/tests/BackButton.spec.js` | 2 | Tombol Kembali ke halaman sebelumnya, atau ke halaman induk saat dibuka langsung dari tautan | **PASS** |
+| `frontend/tests/data.spec.js` | 30 | ID, NIM, tautan, foto, kategori, dan alur, supaya salah ketik ketahuan sebelum sampai ke situs | **PASS** |
+| `frontend/tests/MemberCard.spec.js` | 9 | Nama, foto dan siluet, event `select`, kelengkapan NIM dan role 6 anggota, lima anggota lain menjadi abu-abu saat satu dipilih, Escape dan tombol panah | **PASS** |
+| `frontend/tests/portfolioStore.spec.js` | 10 | Pengambilan data, tampil tanpa menunggu API, error state, filter kategori/pencarian/anggota, reset filter, Dark Mode di `localStorage`, selalu mulai dari Light Mode, browser yang memblokir `localStorage`, simulasi yang ditekan bertumpuk | **PASS** |
+| `frontend/tests/motion.spec.js` | 3 | Pindah halaman di browser tanpa View Transitions, dan gerak yang mati saat perangkat meminta gerakan dikurangi | **PASS** |
+| `frontend/tests/scroll.spec.js` | 4 | Posisi halaman tetap saat refresh, menu dan tautan Kontak tetap membuka bagiannya, penyimpanan browser yang diblokir | **PASS** |
+| `frontend/tests/views.spec.js` | 51 | Beranda, pilihan anggota, pencarian dan Reset Filter, detail setiap proyek, proyek kelompok, judul tab, tautan kontak, halaman yang tidak ditemukan | **PASS** |
+| `frontend/tests/apiService.spec.js` | 11 | Permintaan ke API, data cadangan saat API mati, pesan error, kesamaan data awal frontend dan backend | **PASS** |
+| `frontend/tests/crud.spec.js` | 13 | Tambah, ubah, hapus, reset, NIM dan PIN salah, kegagalan menyimpan, perlindungan data di database | **PASS** |
+| `backend/tests/Feature/PortfolioApiTest.php` | 16 | Semua endpoint, NIM, PIN, isian yang salah, ID ganda, reset, seeder | **PASS** |
 
 ---
 
@@ -303,7 +274,7 @@ Pengujian otomatis dilakukan pada tingkat komponen, halaman, dan logika store me
 | **Muhamad Fahry Ar Raafi** | `102042330159` | Lead Frontend Developer | Setup Vue 3 + Vite, seluruh reusable components (`BaseButton`, `SkeletonCard`, `ErrorState`, `EmptyState`, `ToastNotification`) dan feature cards |
 | **Yonathan Hezron** | `102042300161` | Frontend Developer (Pages & Routing) | Implementasi `HomeView`, `MemberDetailView`, `ProjectDetailView`, `NotFoundView`, `AppNavbar`, `AppFooter`, dan routing dinamis |
 | **Muhammad Fathir Arhaj** | `102042300162` | API & State Management Engineer | Pinia store (`usePortfolioStore.js`), integrasi Axios (`apiService.js`), data modeling (`teamData.js`, `projectsData.js`), fitur Simulasi Loading/Error API |
-| **Charles Prayoga Sanjaya** | `102042300166` | QA Engineer & DevOps | Suite unit test Vitest (`tests/*.spec.js`), verifikasi `npm run build`, pengecekan cross-viewport, Git branching & push ke GitHub |
+| **Charles Prayoga Sanjaya** | `102042300166` | QA Engineer & DevOps | Suite unit test Vitest (`frontend/tests/*.spec.js`), verifikasi `npm run build`, pengecekan cross-viewport, Git branching & push ke GitHub |
 
 ### 8.2 Workflow Git & Manajemen Tugas (Kanban)
 - **Papan Tugas (Kanban / Jira / GitHub Projects):** Kolom `Backlog` → `In Progress` → `Code Review / QA` → `Done`.

@@ -26,7 +26,7 @@ Dokumen ini berisi poin siap tempel untuk **PowerPoint / Canva / Google Slides**
 
 **Poin Isi Slide:**
 - **Kelompok:** Kelompok 2 — Kelas SI-23-02 (S1 Sistem Informasi)
-- **Tech Stack:** Vue 3 (`<script setup>`), Vite, Tailwind CSS, Pinia, Vue Router, Axios, Vitest
+- **Tech Stack:** Vue 3 (`<script setup>`), Vite, Tailwind CSS, Pinia, Vue Router, Axios, Vitest, Laravel, SQLite
 - **Anggota Tim (6 Orang):**
   1. Farhan (`102042300164`) — PM & Product Owner
   2. Muhammad Rayhan Garcia Lubis (`102042300187`) — UI/UX & Design System Lead
@@ -122,33 +122,36 @@ Dokumen ini berisi poin siap tempel untuk **PowerPoint / Canva / Google Slides**
   - **Getters:** `filteredProjects` (kombinasi search + kategori + anggota), `getMemberById`, `getProjectsByMemberId`.
   - **Actions:** `fetchPortfolioData()`, `toggleDarkMode()`, `resetFilters()`, `showToast()`.
 - **API Service (`apiService.js`):**
-  - Axios client terhubung ke JSONPlaceholder Public API (`GET /posts?_limit=6`) dengan timeout 3 detik, di belakang layar supaya isi web langsung tampil. Kalau API tidak bisa dihubungi, data lokal tetap tampil.
+  - Axios terhubung ke REST API Laravel buatan sendiri (`GET`, `POST`, `PUT`, `DELETE` di `/api/projects`) yang menyimpan data di SQLite. Batas waktunya 10 detik; kalau API mati, data bawaan tetap tampil.
   - **Fitur Khusus Presentasi:** Toggle *"Simulasi Loading / Error API"* di sudut footer untuk demo live `SkeletonCard` dan `ErrorState`.
 
 > **Speaker Notes (Muhammad Fathir Arhaj):**
-> "Seluruh data dan status antarmuka dikelola secara terpusat di Pinia. Untuk integrasi API, kami menggunakan Axios ke public endpoint agar request-response HTTP benar-benar terjadi dan terlihat di Network tab, lengkap dengan simulasi Loading dan Error di footer untuk kebutuhan demonstrasi hari ini."
+> "Seluruh data dan status antarmuka dikelola secara terpusat di Pinia. Untuk integrasi API, kami membuat REST API sendiri dengan Laravel dan SQLite. Axios memanggil API itu, dan request-nya bisa dilihat di Network tab, lengkap dengan simulasi Loading dan Error di footer untuk kebutuhan demonstrasi hari ini."
 
 ---
 
 ## Slide 7 — Automated Testing (Vitest) & Build Verification
-**Judul Slide:** `Kualitas Terjamin: 87/87 Tes Otomatis Lulus`
+**Judul Slide:** `Kualitas Terjamin: 153/153 Tes Otomatis Lulus`
 
 **Poin Isi Slide:**
-- **Stack Pengujian:** `Vitest` + `@vue/test-utils` + `jsdom` (`npm run test`).
+- **Stack Pengujian:** `Vitest` + `@vue/test-utils` + `jsdom` untuk frontend, dan `PHPUnit` untuk API (`php artisan test`).
 - **Hasil Pengujian Aktual:**
-  - `tests/BaseButton.spec.js` — **4/4** (variant, disabled, spinner loading, klik).
-  - `tests/BackButton.spec.js` — **2/2** (kembali ke halaman sebelumnya, atau ke halaman induk).
-  - `tests/data.spec.js` — **18/18** (ID, tautan, foto, dan isi setiap proyek).
-  - `tests/MemberCard.spec.js` — **9/9** (nama, foto, pilihan anggota, keyboard).
-  - `tests/portfolioStore.spec.js` — **10/10** (fetch API, tampil tanpa menunggu API, error state, simulasi bertumpuk, filter, reset, Dark Mode).
-  - `tests/motion.spec.js` — **3/3** (perpindahan halaman dan *reduced motion*).
-  - `tests/scroll.spec.js` — **4/4** (posisi halaman tetap saat refresh).
-  - `tests/views.spec.js` — **37/37** (Beranda, pencarian, detail setiap proyek, kontak, 404).
-- **Total:** **8 file tes, 87 tes lulus (100%)** & `npm run build` sukses tanpa error.
-- *(Jalankan `npm run test` sebelum presentasi, karena jumlah tes bertambah tiap ada proyek baru.)*
+  - `frontend/tests/BaseButton.spec.js` — **4/4** (variant, disabled, spinner loading, klik).
+  - `frontend/tests/BackButton.spec.js` — **2/2** (kembali ke halaman sebelumnya, atau ke halaman induk).
+  - `frontend/tests/data.spec.js` — **30/30** (ID, tautan, foto, dan isi setiap proyek).
+  - `frontend/tests/MemberCard.spec.js` — **9/9** (nama, foto, pilihan anggota, keyboard).
+  - `frontend/tests/portfolioStore.spec.js` — **10/10** (fetch API, tampil tanpa menunggu API, error state, simulasi bertumpuk, filter, reset, Dark Mode).
+  - `frontend/tests/motion.spec.js` — **3/3** (perpindahan halaman dan *reduced motion*).
+  - `frontend/tests/scroll.spec.js` — **4/4** (posisi halaman tetap saat refresh).
+  - `frontend/tests/views.spec.js` — **51/51** (Beranda, pencarian, detail setiap proyek, kontak, 404).
+  - `frontend/tests/apiService.spec.js` — **11/11** (permintaan ke API, data cadangan, pesan error).
+  - `frontend/tests/crud.spec.js` — **13/13** (tambah, ubah, hapus, reset, dan kegagalan menyimpan).
+  - `backend/tests/Feature/PortfolioApiTest.php` — **16/16** (semua endpoint, NIM, PIN, dan isian yang salah).
+- **Total:** **11 file tes, 153 tes lulus (100%)** & `npm run build` sukses tanpa error.
+- *(Jalankan `npm run test` dan `php artisan test` sebelum presentasi, karena jumlah tes bertambah tiap ada proyek baru.)*
 
 > **Speaker Notes (Charles Prayoga Sanjaya):**
-> "Sebagai QA & DevOps, saya memastikan setiap komponen kritis dan logika state Pinia teruji secara otomatis menggunakan Vitest. Hasil eksekusi terakhir menunjukkan 87 dari 87 tes lulus, dan production build Vite berjalan bersih tanpa error sebelum kami push ke GitHub."
+> "Sebagai QA & DevOps, saya memastikan setiap komponen kritis dan logika state Pinia teruji secara otomatis menggunakan Vitest, dan API-nya menggunakan PHPUnit. Hasil eksekusi terakhir menunjukkan 153 dari 153 tes lulus, dan production build Vite berjalan bersih tanpa error sebelum kami push ke GitHub."
 
 ---
 
